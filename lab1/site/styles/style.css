@@ -1,0 +1,187 @@
+:root {
+  --accent: #00ff00;        /* кислотний лаймовий*/
+  --bg: #000080;            /* navy класики */
+  --card: #000000;
+  --text: #ffff00;          /* жовтий текст на синьому */
+  --muted: #00ffff;         /* cyan */
+  --radius: 0px;            /* заокруглення? Не чули. Тільки прямі кути! */
+  --hot: #ff00ff;           /* magenta */
+}
+
+* { box-sizing: border-box; }
+
+html { scrollbar-color: #ff00ff #000080; }
+
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "Comic Sans", "Segoe UI Emoji", cursive, serif;
+  color: var(--text);
+  cursor: crosshair;
+  min-height: 100dvh;
+  /* Зоряне нічне небо тайлами */
+  background-color: #000000;
+  background-image:
+    radial-gradient(1px 1px at 25px 5px, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 110px 45px, #ffff66 50%, transparent 51%),
+    radial-gradient(2px 2px at 65px 90px, #66ffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 150px 130px, #ff9de2 50%, transparent 51%),
+    radial-gradient(1px 1px at 8px 160px, #ffffff 50%, transparent 51%),
+    radial-gradient(2px 2px at 175px 20px, #ffffff 50%, transparent 51%);
+  background-size: 200px 200px;
+  animation: starfield-drift 60s linear infinite;
+}
+
+@keyframes starfield-drift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px; }
+}
+
+::selection { background: #ff00ff; color: #000000; }
+
+/* Верхній і нижній колонтитули - центровано, як заведено */
+.site-header, .site-footer {
+  text-align: center;
+  padding: 20px 16px;
+}
+
+/* Головний заголовок - АНІМОВАНА РАЙДУГА + неонове світіння */
+.site-header h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg,
+    #ff0000, #ff9900, #ffff00, #00ff00, #00ccff, #6633ff, #ff00ff, #ff0000);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-slide 3s linear infinite;
+  filter: drop-shadow(2px 2px 0 #000080) drop-shadow(0 0 6px rgba(255, 0, 255, 0.8));
+}
+
+@keyframes rainbow-slide {
+  from { background-position: 0% 0; }
+  to   { background-position: 300% 0; }
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 8px auto 0;
+  max-width: 70ch;
+  border-top: 2px dashed var(--hot);
+  border-bottom: 2px dashed var(--hot);
+  padding: 4px 0;
+}
+
+main {
+  width: min(920px, 92%);
+  margin: 24px auto 40px;
+  display: grid;
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  border: 4px ridge var(--hot);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow:
+    inset 0 0 0 2px #000080,
+    6px 6px 0 #333333,
+    6px 6px 0 2px rgba(0, 255, 0, 0.35);
+}
+
+.profile {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.avatar {
+  flex: 0 0 130px;
+  max-width: 130px;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 4px double var(--accent);
+  outline: 3px dashed var(--hot);
+  outline-offset: 3px;
+  object-fit: cover;
+  background: #000080;
+  filter: saturate(1.4) contrast(1.1);
+  animation: avatar-rainbow 6s linear infinite;
+}
+
+@keyframes avatar-rainbow {
+  0%   { border-color: #ff0000; outline-color: #00ff00; }
+  25%  { border-color: #ffff00; outline-color: #00ccff; }
+  50%  { border-color: #00ff00; outline-color: #ff00ff; }
+  75%  { border-color: #00ccff; outline-color: #ffff00; }
+  100% { border-color: #ff0000; outline-color: #00ff00; }
+}
+
+.info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.info h2, .about h2, .checklist h2 {
+  margin-top: 0;
+  color: var(--hot);
+  text-shadow:
+    1px 1px 0 var(--accent),
+    -1px -1px 0 var(--accent),
+    2px 2px 0 #000080;
+  letter-spacing: 1px;
+}
+
+.info li, .checklist li {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.info li::marker, .checklist li::marker { color: var(--accent); }
+
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #000000;
+  border: 3px outset var(--muted);
+  color: var(--accent);
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-shadow: 0 0 8px var(--accent);
+  box-shadow: inset 0 0 10px #003300;
+}
+
+.accent-preview {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-left: 4px;
+  border-radius: 6px;
+  background: color-mix(in hsl, var(--accent), #000 70%);
+  color: #ffffff;
+  border: 1px dashed var(--accent);
+  font-family: "Courier New", monospace;
+}
+
+.site-footer small {
+  display: inline-block;
+  color: var(--muted);
+  padding: 6px 12px;
+  border: 2px dashed var(--accent);
+  background: rgba(0, 0, 128, 0.65);
+}
+
+main section:hover {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
