@@ -1,35 +1,23 @@
-import { lookupItem } from './collection.js';
-import { items } from './data.js';
-import { renderTemplate } from './details.js';
+import { readDataSource } from './config.js';
+import { createService } from './create-service.js';
 import { requireElement } from './dom.js';
-import { fillForm } from './form-data.js';
-import { setupItemForm } from './item-form.js';
-import { renderPreview } from './preview.js';
-function setupEditForm(item) {
-    const form = requireElement('#item-form', HTMLFormElement);
-    setupItemForm(form, {
-        getItems: () => items,
-        getCurrent: () => item,
-        onSubmit: (edited) => {
-            renderPreview(requireElement('#preview', HTMLElement), { id: item.id, ...edited }, null, requireElement('#card-template', HTMLTemplateElement));
-        },
-        onReset: (event) => {
-            event.preventDefault();
-            fillForm(form, item);
-        },
-    });
-    requireElement('h1', HTMLHeadingElement).textContent = `Редагування: ${item.title}`;
-    fillForm(form, item);
-}
-const id = new URLSearchParams(window.location.search).get('id');
-const result = lookupItem(items, id);
-const title = result.status === 'found' ? `Редагування: ${result.item.title}` : 'Позицію не знайдено';
-document.title = `${title} - SPRT`;
-requireElement('.breadcrumbs [aria-current="page"]', HTMLLIElement).textContent = title;
-if (result.status === 'found') {
-    setupEditForm(result.item);
-}
-else {
-    renderTemplate(requireElement('#edit-content', HTMLDivElement), requireElement('#not-found-template', HTMLTemplateElement));
-}
+import { showEditPage } from './item-editor.js';
+import { readMockOptions } from './mock-service.js';
+const pageUrl = new URL(window.location.href);
+const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
+const view = {
+    content: requireElement('#edit-content', HTMLDivElement),
+    breadcrumb: requireElement('.breadcrumbs [aria-current="page"]', HTMLLIElement),
+    title: requireElement('#edit-title', HTMLHeadingElement),
+    status: requireElement('#edit-status', HTMLParagraphElement),
+    error: requireElement('#edit-error', HTMLDivElement),
+    errorText: requireElement('#edit-error-text', HTMLParagraphElement),
+    retryButton: requireElement('#edit-retry', HTMLButtonElement),
+    form: requireElement('#item-form', HTMLFormElement),
+    formStatus: requireElement('#item-form-status', HTMLParagraphElement),
+    notFound: requireElement('#not-found-template', HTMLTemplateElement),
+};
+const showPage = () => void showEditPage(service, view, pageUrl.searchParams.get('id'));
+view.retryButton.addEventListener('click', showPage);
+showPage();
 //# sourceMappingURL=admin-edit-page.js.map

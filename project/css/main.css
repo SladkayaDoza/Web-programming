@@ -765,19 +765,6 @@
     gap: var(--space-xs) var(--space-m);
   }
 
-  .preview {
-    margin-block-start: var(--space-l);
-  }
-
-  .preview__code {
-    max-inline-size: 60rem;
-    padding: var(--space-m);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    background-color: var(--color-surface);
-    overflow-x: auto;
-  }
-
   .table__link {
     display: inline-block;
     padding-block: var(--space-xs);

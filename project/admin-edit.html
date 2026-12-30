@@ -36,8 +36,16 @@
       </ol>
     </nav>
 
-    <div id="edit-content">
-      <h1>Редагування товару</h1>
+    <noscript><p>Для редагування товару потрібен JavaScript.</p></noscript>
+    <p id="edit-status" role="status"></p>
+    <div class="notice notice--error" id="edit-error" role="alert" hidden>
+      <h1>Не вдалося завантажити товар</h1>
+      <p id="edit-error-text"></p>
+      <button class="button" id="edit-retry" type="button">Спробувати ще раз</button>
+    </div>
+
+    <div id="edit-content" tabindex="-1" hidden>
+      <h1 id="edit-title">Редагування товару</h1>
       <div class="form__summary" id="item-form-summary" role="group" aria-label="Помилки у формі" tabindex="-1" hidden></div>
       <form class="form" id="item-form" method="get">
         <input type="hidden" name="id" value="">
@@ -83,7 +91,7 @@
           <div class="form__row">
             <label class="form__label" for="item-image">Зображення</label>
             <input class="form__field" id="item-image" name="image" type="file" accept="image/jpeg,image/webp,image/avif" aria-describedby="item-image-hint item-image-error">
-            <p class="form__hint" id="item-image-hint">Файл JPG, WebP або AVIF. Щоб не змінювати зображення, залиште поле порожнім.</p>
+            <p class="form__hint" id="item-image-hint">Файл JPG, WebP або AVIF. Файл має бути в папці images: зберігається лише його назва. Щоб не змінювати зображення, залиште поле порожнім.</p>
             <p class="form__error" id="item-image-error"></p>
           </div>
           <div class="form__row">
@@ -111,41 +119,14 @@
           <button class="button button--secondary" type="reset">Скасувати зміни</button>
         </p>
       </form>
-
-      <section class="preview" id="preview" aria-labelledby="preview-title" tabindex="-1" hidden>
-        <h2 id="preview-title">Попередній перегляд</h2>
-        <p>Дані правильні. Товар показано лише тут, у каталозі його не збережено.</p>
-        <ul class="catalog"></ul>
-        <pre class="preview__code"></pre>
-      </section>
+      <p class="form__status" id="item-form-status" role="status" tabindex="-1"></p>
 
       <p><a class="content__link" href="admin.html">Повернутися до адміністрування</a></p>
     </div>
 
-    <template id="card-template">
-      <li class="catalog__item">
-        <article class="card">
-          <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
-          <img class="card__image" sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy" alt="">
-          <p class="card__description"></p>
-          <div class="card__footer">
-            <div class="card__meta">
-              <p class="card__category"></p>
-              <p class="card__stock"></p>
-            </div>
-            <p class="card__date">Додано: <time datetime="2026-01-01"></time></p>
-            <div class="card__summary">
-              <p class="card__price">Ціна: <data class="card__value" value=""></data></p>
-              <a class="card__more" href="details.html">Докладніше</a>
-            </div>
-          </div>
-        </article>
-      </li>
-    </template>
-
     <template id="not-found-template">
       <h1>Позицію не знайдено</h1>
-      <p>Можливо, адресу введено з помилкою або товар прибрано з каталогу. <a href="admin.html">Перейти до адміністрування</a></p>
+      <p>Можливо, адресу введено з помилкою або товар прибрано з каталогу. <a href="index.html">Перейти до каталогу</a></p>
     </template>
   </main>
 
