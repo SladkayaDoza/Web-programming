@@ -32,21 +32,12 @@
 
     <section id="filters" aria-labelledby="filters-title">
       <h2 id="filters-title">Фільтри</h2>
-      <form class="filters form" id="filters-form" method="get">
-        <p class="form__row">
+      <form class="filters" id="filters-form" method="get">
+        <p class="filters__item">
           <label class="form__label" for="filter-query">Пошук за назвою</label>
           <input class="form__field" id="filter-query" name="query" type="search">
         </p>
-        <p class="form__row">
-          <label class="form__label" for="filter-category">Категорія</label>
-          <select class="form__field" id="filter-category" name="category">
-            <option value="all">Усі</option>
-            <option value="balls">М'ячі</option>
-            <option value="fitness">Фітнес</option>
-            <option value="running">Біг</option>
-          </select>
-        </p>
-        <p class="form__row">
+        <p class="filters__item">
           <label class="form__label" for="filter-sort">Сортування</label>
           <select class="form__field" id="filter-sort" name="sort">
             <option value="title-asc">За назвою</option>
@@ -55,11 +46,18 @@
             <option value="date-desc">Спочатку нові</option>
           </select>
         </p>
-        <p class="form__row">
+        <fieldset class="chips">
+          <legend class="chips__title">Категорія</legend>
+          <label class="chip"><input class="chip__input" type="radio" name="category" value="all" checked> Усі</label>
+          <label class="chip"><input class="chip__input" type="radio" name="category" value="balls"> М'ячі</label>
+          <label class="chip"><input class="chip__input" type="radio" name="category" value="fitness"> Фітнес</label>
+          <label class="chip"><input class="chip__input" type="radio" name="category" value="running"> Біг</label>
+        </fieldset>
+        <p class="filters__check">
           <input class="form__check" id="filter-in-stock" name="inStock" type="checkbox">
           <label for="filter-in-stock">Лише в наявності</label>
         </p>
-        <p class="form__actions">
+        <p class="filters__actions">
           <button class="button" type="submit">Застосувати</button>
           <button class="button button--secondary" type="reset">Скинути</button>
         </p>

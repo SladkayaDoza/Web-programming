@@ -318,6 +318,81 @@
   }
 }
 
+/* Панель фільтрів і чипи */
+@layer components {
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .filters__item {
+    flex: 1 1 16rem;
+    margin-block-end: 0;
+  }
+
+  .filters__check,
+  .filters__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-end: 0;
+  }
+
+  .chips {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .chips__title {
+    margin-block-end: var(--space-xs);
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .chip {
+    position: relative;
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-badge);
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+  }
+
+  .chip__input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .chip:has(.chip__input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
 /* Картка каталогу */
 @layer components {
   .catalog {
