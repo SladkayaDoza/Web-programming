@@ -5,6 +5,7 @@ import type { DetailsView } from './details-view.js';
 import { requireElement } from './dom.js';
 import { readMockOptions } from './mock-service.js';
 import { showNotice } from './notice.js';
+import { setupSiteHeader } from './site-header.js';
 
 const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
@@ -22,6 +23,7 @@ const view: DetailsView = {
     notFound: requireElement('#not-found-template', HTMLTemplateElement),
     skeleton: requireElement('#skeleton-template', HTMLTemplateElement),
   },
+  lists: setupSiteHeader(),
 };
 showNotice(requireElement('#notice', HTMLParagraphElement));
 

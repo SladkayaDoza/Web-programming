@@ -91,6 +91,7 @@ export function renderDetails(container: HTMLElement, data: DetailsData, templat
   const { item, reviews, related } = data;
   const content = document.importNode(templates.details.content, true);
   requireElement('h1', HTMLHeadingElement, content).textContent = item.title;
+  requireElement('.details__actions', HTMLParagraphElement, content).dataset.id = item.id;
   showPicture(requireElement('picture', HTMLPictureElement, content), item);
   setTransitionName(requireElement('.content__media', HTMLImageElement, content), item.id);
 

@@ -1,4 +1,3 @@
-import { handleCatalogClick } from './actions.js';
 import { pushQuery, replaceQuery } from './catalog-history.js';
 import { loadCatalog } from './catalog-loader.js';
 import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
@@ -13,6 +12,7 @@ import { createLatestRequest } from './latest-request.js';
 import { readMockOptions } from './mock-service.js';
 import { showNotice } from './notice.js';
 import { readLinkTarget } from './pagination-view.js';
+import { setupSiteHeader } from './site-header.js';
 import { DEFAULT_QUERY } from './types/catalog-query.js';
 import type { CatalogQuery } from './types/catalog-query.js';
 
@@ -30,13 +30,13 @@ const view: CatalogView = {
   skeletonTemplate: requireElement('#skeleton-template', HTMLTemplateElement),
   stats: requireElement('#stats', HTMLDListElement),
   status: requireElement('#catalog-status', HTMLParagraphElement),
-  favorites: requireElement('#favorites-count', HTMLParagraphElement),
   empty: requireElement('#catalog-empty', HTMLDivElement),
   emptyText: requireElement('#catalog-empty-text', HTMLParagraphElement),
   error: requireElement('#catalog-error', HTMLDivElement),
   errorText: requireElement('#catalog-error-text', HTMLParagraphElement),
   retryButton: requireElement('#catalog-retry', HTMLButtonElement),
   pagination: requireElement('#pagination', HTMLElement),
+  lists: setupSiteHeader(),
 };
 
 let shownAddress = '';
@@ -85,7 +85,6 @@ view.pagination.addEventListener('click', (event) => {
     openQuery(readCatalogQuery(target.searchParams));
   }
 });
-view.list.addEventListener('click', (event) => handleCatalogClick(event, view.list, view.favorites));
 view.retryButton.addEventListener('click', () => {
   title.focus();
   showCatalog(readCatalogQuery(new URLSearchParams(window.location.search)));

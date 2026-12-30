@@ -1,4 +1,3 @@
-import { updateFavoritesCounter } from './actions.js';
 import { hasCards, renderCatalog, renderSkeletons } from './catalog.js';
 import { buildCatalogUrl } from './catalog-query.js';
 import { calculateStats, countByCategory } from './collection.js';
@@ -9,6 +8,8 @@ import { renderStats } from './stats.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { FilterState } from './types/filter-state.js';
 import type { Product } from './types/product.js';
+import { updateListButtons } from './user-lists.js';
+import type { UserLists } from './user-lists.js';
 
 export interface CatalogView {
   list: HTMLUListElement;
@@ -16,13 +17,13 @@ export interface CatalogView {
   skeletonTemplate: HTMLTemplateElement;
   stats: HTMLDListElement;
   status: HTMLElement;
-  favorites: HTMLElement;
   empty: HTMLElement;
   emptyText: HTMLElement;
   error: HTMLElement;
   errorText: HTMLElement;
   retryButton: HTMLButtonElement;
   pagination: HTMLElement;
+  lists: UserLists;
 }
 
 export function describeEmptyResult(state: FilterState): string {
@@ -47,7 +48,7 @@ function describePage({ total, page, pages }: Page<unknown>): string {
 function showItems(view: CatalogView, items: readonly Product[], query: string): void {
   renderCatalog(view.list, items, view.cardTemplate, query);
   renderStats(view.stats, calculateStats(items), countByCategory(items));
-  updateFavoritesCounter(view.favorites, view.list);
+  updateListButtons(view.list, view.lists);
 }
 
 export function renderCatalogState(

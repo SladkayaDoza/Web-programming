@@ -359,6 +359,21 @@
     font-weight: 700;
   }
 
+  .site-header__status {
+    position: fixed;
+    inset: auto var(--space-m) var(--space-m) auto;
+    z-index: 1;
+    margin: 0;
+  }
+
+  .site-header__status:not(:empty) {
+    padding: var(--space-m);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    font-weight: 700;
+  }
+
   .site-search {
     display: flex;
     flex-wrap: wrap;
@@ -567,6 +582,12 @@
 
   .details__main > * {
     grid-column: 1 / -1;
+  }
+
+  .details__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
   }
 
   .details__title {

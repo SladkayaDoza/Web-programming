@@ -9,6 +9,8 @@ import type { LoadState } from './load-state.js';
 import type { ProductService } from './product-service.js';
 import { READ_RETRY, retry } from './retry.js';
 import { showProductJsonLd, updatePageMeta } from './seo.js';
+import { updateListButtons } from './user-lists.js';
+import type { UserLists } from './user-lists.js';
 
 export interface DetailsView {
   container: HTMLElement;
@@ -19,6 +21,7 @@ export interface DetailsView {
   errorText: HTMLElement;
   retryButton: HTMLButtonElement;
   templates: DetailsTemplates;
+  lists: UserLists;
 }
 
 function setPageTitle({ breadcrumb }: DetailsView, title: string): void {
@@ -42,6 +45,7 @@ export function renderDetailsState(view: DetailsView, state: LoadState<DetailsDa
       updatePageMeta(state.data.item);
       showProductJsonLd(state.data.item);
       renderDetails(container, state.data, templates);
+      updateListButtons(container, view.lists);
       break;
     case 'empty':
       setPageTitle(view, 'Позицію не знайдено');

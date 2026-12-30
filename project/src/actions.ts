@@ -1,5 +1,7 @@
 import { requireClosest, requireElement } from './dom.js';
-import { formatItemCount } from './format.js';
+import type { StoredSet } from './stored-set.js';
+import { readItemId } from './user-lists.js';
+import type { UserLists } from './user-lists.js';
 
 export const CARD_ACTIONS = ['favorite', 'toggle-description'] as const;
 
@@ -9,31 +11,25 @@ export function isCardAction(value: string | undefined): value is CardAction {
   return CARD_ACTIONS.some((action) => action === value);
 }
 
-function toggleFavorite(button: HTMLButtonElement): void {
-  const isPressed = button.getAttribute('aria-pressed') === 'true';
-  button.setAttribute('aria-pressed', String(!isPressed));
+function toggleStored(set: StoredSet, id: string): string {
+  return set.toggle(id) ? '' : 'Браузер не дозволяє зберегти вибір, він діє лише на цій сторінці';
 }
 
-function toggleDescription(button: HTMLButtonElement, card: HTMLElement): void {
+function toggleDescription(button: HTMLButtonElement): void {
   const isExpanded = button.getAttribute('aria-expanded') === 'true';
+  const card = requireClosest(button, '.card', HTMLElement);
   button.setAttribute('aria-expanded', String(!isExpanded));
   button.textContent = isExpanded ? 'Показати опис' : 'Сховати опис';
   requireElement('.card__description', HTMLElement, card).hidden = isExpanded;
 }
 
-export function updateFavoritesCounter(counter: HTMLElement, list: HTMLElement): void {
-  const count = list.querySelectorAll('[data-action="favorite"][aria-pressed="true"]').length;
-  counter.textContent = `У вибраному ${formatItemCount(count)}`;
-}
-
-function runAction(action: CardAction, button: HTMLButtonElement, card: HTMLElement): void {
+function runAction(action: CardAction, button: HTMLButtonElement, lists: UserLists): string {
   switch (action) {
     case 'favorite':
-      toggleFavorite(button);
-      break;
+      return toggleStored(lists.favorites, readItemId(button));
     case 'toggle-description':
-      toggleDescription(button, card);
-      break;
+      toggleDescription(button);
+      return '';
     default: {
       const unreachable: never = action;
       throw new Error(`Невідома дія ${String(unreachable)}`);
@@ -41,17 +37,9 @@ function runAction(action: CardAction, button: HTMLButtonElement, card: HTMLElem
   }
 }
 
-export function handleCatalogClick(event: MouseEvent, list: HTMLElement, counter: HTMLElement): void {
-  if (!(event.target instanceof Element)) {
-    return;
-  }
-  const button = event.target.closest('[data-action]');
-  if (!(button instanceof HTMLButtonElement) || !list.contains(button)) {
-    return;
-  }
-  const action = button.dataset.action;
-  if (isCardAction(action)) {
-    runAction(action, button, requireClosest(button, '.card', HTMLElement));
-    updateFavoritesCounter(counter, list);
+export function handleActionClick(event: MouseEvent, lists: UserLists, status: HTMLElement): void {
+  const button = event.target instanceof Element ? event.target.closest('[data-action]') : null;
+  if (button instanceof HTMLButtonElement && isCardAction(button.dataset.action)) {
+    status.textContent = runAction(button.dataset.action, button, lists);
   }
 }

@@ -4,6 +4,7 @@ import { requireElement } from './dom.js';
 import type { EditView } from './edit-view.js';
 import { showEditPage } from './item-editor.js';
 import { readMockOptions } from './mock-service.js';
+import { setupSiteHeader } from './site-header.js';
 
 const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
@@ -24,5 +25,6 @@ const view: EditView = {
 };
 const showPage = (): void => void showEditPage(service, view, pageUrl.searchParams.get('id'));
 
+setupSiteHeader();
 view.retryButton.addEventListener('click', showPage);
 showPage();

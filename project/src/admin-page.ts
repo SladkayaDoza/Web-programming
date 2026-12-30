@@ -5,6 +5,7 @@ import { setupItemCreator } from './item-creator.js';
 import { loadItems } from './items-loader.js';
 import type { ItemsView } from './items-loader.js';
 import { readMockOptions } from './mock-service.js';
+import { setupSiteHeader } from './site-header.js';
 import type { Product } from './types/product.js';
 
 const pageUrl = new URL(window.location.href);
@@ -23,6 +24,7 @@ async function showItems(): Promise<void> {
   items = await loadItems(service, view);
 }
 
+setupSiteHeader();
 setupItemCreator(
   service,
   requireElement('#item-form', HTMLFormElement),
