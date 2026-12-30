@@ -4,13 +4,22 @@ import { renderTemplate } from './details.js';
 import { requireElement } from './dom.js';
 import { fillForm } from './form-data.js';
 import { setupItemForm } from './item-form.js';
+import { renderPreview } from './preview.js';
 import type { Product } from './types/product.js';
 
 function setupEditForm(item: Product): void {
   const form = requireElement('#item-form', HTMLFormElement);
   setupItemForm(form, {
-    current: item,
-    createId: () => item.id,
+    getItems: () => items,
+    getCurrent: () => item,
+    onSubmit: (edited) => {
+      renderPreview(
+        requireElement('#preview', HTMLElement),
+        { id: item.id, ...edited },
+        null,
+        requireElement('#card-template', HTMLTemplateElement),
+      );
+    },
     onReset: (event) => {
       event.preventDefault();
       fillForm(form, item);

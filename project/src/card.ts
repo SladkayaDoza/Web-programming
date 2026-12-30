@@ -1,9 +1,8 @@
 import { requireElement } from './dom.js';
-import { buildDetailsUrl, buildSrcset, categoryLabel, formatDate, formatPrice } from './format.js';
+import { buildDetailsUrl, categoryLabel, formatDate, formatPrice } from './format.js';
 import { createHighlightedText } from './highlight.js';
+import { showImage } from './image.js';
 import type { Product } from './types/product.js';
-
-export const NO_PHOTO = 'images/no-photo-800.jpg';
 
 export function createCard(item: Product, template: HTMLTemplateElement, query = ''): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
@@ -19,11 +18,7 @@ export function createCard(item: Product, template: HTMLTemplateElement, query =
   link.replaceChildren(...createHighlightedText(item.title, query));
   link.href = detailsUrl;
 
-  const image = requireElement('.card__image', HTMLImageElement, card);
-  const imagePath = item.image ?? NO_PHOTO;
-  image.srcset = buildSrcset(imagePath);
-  image.src = imagePath;
-  image.alt = item.imageAlt ?? 'Фото товару ще не додано';
+  showImage(requireElement('.card__image', HTMLImageElement, card), item.image, item.imageAlt);
 
   const description = requireElement('.card__description', HTMLParagraphElement, card);
   description.id = descriptionId;

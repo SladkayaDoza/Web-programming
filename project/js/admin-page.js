@@ -1,10 +1,23 @@
-import { renderItemsTable } from './admin-table.js';
-import { items } from './data.js';
+import { readDataSource } from './config.js';
+import { createService } from './create-service.js';
 import { requireElement } from './dom.js';
-import { setupItemForm } from './item-form.js';
-setupItemForm(requireElement('#item-form', HTMLFormElement), {
-    current: null,
-    createId: () => crypto.randomUUID(),
-});
-renderItemsTable(requireElement('#items-table-body', HTMLTableSectionElement), items);
+import { setupItemCreator } from './item-creator.js';
+import { loadItems } from './items-loader.js';
+import { readMockOptions } from './mock-service.js';
+const pageUrl = new URL(window.location.href);
+const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
+const view = {
+    body: requireElement('#items-table-body', HTMLTableSectionElement),
+    status: requireElement('#items-status', HTMLParagraphElement),
+    error: requireElement('#items-error', HTMLDivElement),
+    errorText: requireElement('#items-error-text', HTMLParagraphElement),
+    retryButton: requireElement('#items-retry', HTMLButtonElement),
+};
+let items = [];
+async function showItems() {
+    items = await loadItems(service, view);
+}
+setupItemCreator(service, requireElement('#item-form', HTMLFormElement), requireElement('#item-form-status', HTMLParagraphElement), () => items);
+view.retryButton.addEventListener('click', () => void showItems());
+void showItems();
 //# sourceMappingURL=admin-page.js.map

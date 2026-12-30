@@ -1,15 +1,13 @@
-import { categoryLabel, formatPrice } from './format.js';
+import { buildPageUrl, categoryLabel, formatPrice } from './format.js';
 function createCell(content) {
     const cell = document.createElement('td');
     cell.append(content);
     return cell;
 }
 function createEditLink(item) {
-    const url = new URL('admin-edit.html', document.baseURI);
-    url.searchParams.set('id', item.id);
     const link = document.createElement('a');
     link.className = 'table__link';
-    link.href = url.href;
+    link.href = buildPageUrl('admin-edit.html', { id: item.id }, document.baseURI);
     link.textContent = `Редагувати: ${item.title}`;
     const actions = document.createElement('div');
     actions.className = 'table__actions';

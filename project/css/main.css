@@ -981,6 +981,10 @@
     font-weight: 700;
   }
 
+  .form + .form__status {
+    margin-block-start: var(--space-m);
+  }
+
   .form__actions {
     grid-column: 1 / -1;
     margin-block-end: 0;

@@ -63,15 +63,20 @@ export function categoryLabel(category) {
     }
 }
 const DEBUG_PARAMS = ['source', 'delay', 'failureRate'];
-export function buildDetailsUrl(id, baseUrl) {
-    const url = new URL('details.html', baseUrl);
+export function buildPageUrl(path, params, baseUrl) {
+    const url = new URL(path, baseUrl);
     for (const [name, value] of new URL(baseUrl).searchParams) {
         if (DEBUG_PARAMS.includes(name)) {
             url.searchParams.set(name, value);
         }
     }
-    url.searchParams.set('id', id);
+    for (const [name, value] of Object.entries(params)) {
+        url.searchParams.set(name, value);
+    }
     return url.href;
+}
+export function buildDetailsUrl(id, baseUrl) {
+    return buildPageUrl('details.html', { id }, baseUrl);
 }
 export function buildSrcset(image) {
     return [400, 800, 1200]

@@ -84,15 +84,21 @@ export function categoryLabel(category: Category): string {
 
 const DEBUG_PARAMS = ['source', 'delay', 'failureRate'];
 
-export function buildDetailsUrl(id: string, baseUrl: string): string {
-  const url = new URL('details.html', baseUrl);
+export function buildPageUrl(path: string, params: Record<string, string>, baseUrl: string): string {
+  const url = new URL(path, baseUrl);
   for (const [name, value] of new URL(baseUrl).searchParams) {
     if (DEBUG_PARAMS.includes(name)) {
       url.searchParams.set(name, value);
     }
   }
-  url.searchParams.set('id', id);
+  for (const [name, value] of Object.entries(params)) {
+    url.searchParams.set(name, value);
+  }
   return url.href;
+}
+
+export function buildDetailsUrl(id: string, baseUrl: string): string {
+  return buildPageUrl('details.html', { id }, baseUrl);
 }
 
 export function buildSrcset(image: string): string {

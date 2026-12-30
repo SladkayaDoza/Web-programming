@@ -1,4 +1,4 @@
-import { categoryLabel, formatPrice } from './format.js';
+import { buildPageUrl, categoryLabel, formatPrice } from './format.js';
 import type { Product } from './types/product.js';
 
 function createCell(content: string | HTMLElement): HTMLTableCellElement {
@@ -8,11 +8,9 @@ function createCell(content: string | HTMLElement): HTMLTableCellElement {
 }
 
 function createEditLink(item: Product): HTMLDivElement {
-  const url = new URL('admin-edit.html', document.baseURI);
-  url.searchParams.set('id', item.id);
   const link = document.createElement('a');
   link.className = 'table__link';
-  link.href = url.href;
+  link.href = buildPageUrl('admin-edit.html', { id: item.id }, document.baseURI);
   link.textContent = `Редагувати: ${item.title}`;
   const actions = document.createElement('div');
   actions.className = 'table__actions';

@@ -1,7 +1,7 @@
 import { requireElement } from './dom.js';
-import { buildDetailsUrl, buildSrcset, categoryLabel, formatDate, formatPrice } from './format.js';
+import { buildDetailsUrl, categoryLabel, formatDate, formatPrice } from './format.js';
 import { createHighlightedText } from './highlight.js';
-export const NO_PHOTO = 'images/no-photo-800.jpg';
+import { showImage } from './image.js';
 export function createCard(item, template, query = '') {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.catalog__item', HTMLLIElement, fragment);
@@ -13,11 +13,7 @@ export function createCard(item, template, query = '') {
     const link = requireElement('.card__link', HTMLAnchorElement, card);
     link.replaceChildren(...createHighlightedText(item.title, query));
     link.href = detailsUrl;
-    const image = requireElement('.card__image', HTMLImageElement, card);
-    const imagePath = item.image ?? NO_PHOTO;
-    image.srcset = buildSrcset(imagePath);
-    image.src = imagePath;
-    image.alt = item.imageAlt ?? 'Фото товару ще не додано';
+    showImage(requireElement('.card__image', HTMLImageElement, card), item.image, item.imageAlt);
     const description = requireElement('.card__description', HTMLParagraphElement, card);
     description.id = descriptionId;
     description.textContent = item.description;
