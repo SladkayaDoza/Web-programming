@@ -6,12 +6,14 @@ import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { buildFilterUrl, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
 import { isFormField } from './form-fields.js';
+import { createLatestRequest } from './latest-request.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
 const service = createService();
+const nextSignal = createLatestRequest();
 const queryField = requireElement('#filter-query', HTMLInputElement);
 const view: CatalogView = {
   form: requireElement('#filters-form', HTMLFormElement),
@@ -25,7 +27,7 @@ const { form, list } = view;
 
 function update(state: FilterState): void {
   window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
-  void loadCatalog(service, view, state);
+  void loadCatalog(service, view, state, nextSignal());
 }
 
 const updateFromForm = (): void => update(readFilterState(new FormData(form)));
