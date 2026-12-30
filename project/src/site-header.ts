@@ -29,7 +29,7 @@ export function setupSiteHeader(onCompareChange: () => void = () => {}): UserLis
   };
 
   setupThemeSwitch(requireElement('#theme-switch', HTMLFieldSetElement), storage);
-  document.addEventListener('click', (event) => {
+  document.body.addEventListener('click', (event) => {
     handleActionClick(event, lists, status);
   });
   showLists();
