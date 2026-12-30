@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Футбольний м'яч - SPRT</title>
-  <meta name="description" content="Футбольний м'яч п'ятого розміру: опис, ціна, наявність і порівняння розмірів 3, 4 та 5 за віком, довжиною кола й вагою.">
+  <title>Товар - SPRT</title>
+  <meta name="description" content="Сторінка товару SPRT: фото, ціна, наявність, характеристики, порівняння варіантів і форма відгуку.">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/details-page.js"></script>
 </head>
 <body class="page">
   <header class="site-header">
@@ -27,97 +28,65 @@
     </form>
   </header>
 
-  <main class="content details prose">
+  <main class="content prose">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Каталог</a></li>
-        <li class="breadcrumbs__item" aria-current="page">Футбольний м'яч</li>
+        <li class="breadcrumbs__item" aria-current="page">Товар</li>
       </ol>
     </nav>
 
-    <h1>Футбольний м'яч</h1>
+    <noscript><p>Для перегляду товару потрібен JavaScript.</p></noscript>
+    <div class="details" id="details-content"></div>
 
-    <nav class="page-nav" aria-label="На цій сторінці">
-      <p class="page-nav__title">На цій сторінці:</p>
-      <ul class="page-nav__list">
-        <li class="page-nav__item"><a class="page-nav__link" href="#characteristics">Характеристики</a></li>
-        <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
-        <li class="page-nav__item"><a class="page-nav__link" href="#sizes">Порівняння розмірів</a></li>
-        <li class="page-nav__item"><a class="page-nav__link" href="#feedback">Відгук</a></li>
-      </ul>
-    </nav>
+    <template id="details-template">
+      <h1></h1>
+      <nav class="page-nav" aria-label="На цій сторінці">
+        <p class="page-nav__title">На цій сторінці:</p>
+        <ul class="page-nav__list">
+          <li class="page-nav__item"><a class="page-nav__link" href="#characteristics">Характеристики</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#variants">Порівняння варіантів</a></li>
+          <li class="page-nav__item"><a class="page-nav__link" href="#feedback">Відгук</a></li>
+        </ul>
+      </nav>
+      <figure class="details__media">
+        <picture>
+          <source type="image/avif" data-extension=".avif">
+          <source type="image/webp" data-extension=".webp">
+          <img class="content__media" sizes="(max-width: 900px) 100vw, 612px" width="800" height="600" fetchpriority="high" alt="">
+        </picture>
+      </figure>
+      <section class="details__specs" id="characteristics" aria-labelledby="characteristics-title">
+        <h2 class="details__title" id="characteristics-title">Характеристики</h2>
+        <dl class="specs"></dl>
+      </section>
+      <section id="description" aria-labelledby="description-title">
+        <h2 id="description-title">Опис</h2>
+        <p class="details__description"></p>
+      </section>
+      <section class="table-section" id="variants" aria-labelledby="variants-title">
+        <h2 id="variants-title">Порівняння варіантів</h2>
+        <table class="table">
+          <caption>Варіанти товару та їхні ціни</caption>
+          <thead>
+            <tr>
+              <th scope="col">Варіант</th>
+              <th scope="col">Особливість</th>
+              <th class="table__number" scope="col">Ціна</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </template>
 
-    <figure class="details__media">
-      <picture>
-        <source type="image/avif" srcset="images/football-800.avif">
-        <source type="image/webp" srcset="images/football-800.webp">
-        <img class="content__media" src="images/football-800.jpg" alt="Чорно-білий футбольний м'яч лежить на траві"
-          width="800" height="600" fetchpriority="high">
-      </picture>
-      <figcaption>Модель класичного забарвлення, розмір 5</figcaption>
-    </figure>
+    <template id="not-found-template">
+      <h1>Позицію не знайдено</h1>
+      <p>Можливо, адресу введено з помилкою або товар прибрано з каталогу. <a href="index.html">Перейти до каталогу</a></p>
+    </template>
 
-    <section class="details__specs" id="characteristics" aria-labelledby="characteristics-title">
-      <h2 class="details__title" id="characteristics-title">Характеристики</h2>
-      <dl class="specs">
-        <dt class="specs__name">Категорія</dt>
-        <dd class="specs__value">М'ячі</dd>
-        <dt class="specs__name">Ціна</dt>
-        <dd class="specs__value"><data value="899">899 грн</data></dd>
-        <dt class="specs__name">Дата додавання</dt>
-        <dd class="specs__value"><time datetime="2026-10-12">12 жовтня 2026</time></dd>
-        <dt class="specs__name">Наявність</dt>
-        <dd class="specs__value">Є в наявності</dd>
-      </dl>
-    </section>
-
-    <section id="description" aria-labelledby="description-title">
-      <h2 id="description-title">Опис</h2>
-      <p>Класичний м'яч п'ятого розміру для гри на траві та штучному покритті. Покришка з матеріалу <abbr title="поліуретан">ПУ</abbr> не вбирає воду, тому м'яч <strong>можна використовувати під дощем</strong>.</p>
-      <p>Розмір 5 призначений для гравців від 12 років і дорослих. За документом <cite>Правила гри</cite> такий м'яч має довжину кола 68-70 см і вагу 410-450 г. Для <em>молодших</em> гравців краще взяти менший розмір, їх порівняно в таблиці нижче.</p>
-      <p>Перед першою грою накачайте м'яч до тиску 0,6-1,1 <abbr title="атмосфери">атм</abbr>. Після гри протріть його вологою тканиною та <strong>не сушіть біля обігрівача</strong>.</p>
-    </section>
-
-    <section class="table-section" id="sizes" aria-labelledby="sizes-title">
-      <h2 id="sizes-title">Порівняння розмірів</h2>
-      <table class="table">
-        <caption>Розміри футбольного м'яча та їхні ціни</caption>
-        <thead>
-          <tr>
-            <th scope="col">Розмір</th>
-            <th scope="col">Вік гравців</th>
-            <th scope="col">Довжина кола</th>
-            <th scope="col">Вага</th>
-            <th class="table__number" scope="col">Ціна</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Розмір 3</th>
-            <td>до 8 років</td>
-            <td>57-60 см</td>
-            <td>300-320 г</td>
-            <td class="table__number"><data value="690">690 грн</data></td>
-          </tr>
-          <tr>
-            <th scope="row">Розмір 4</th>
-            <td>8-12 років</td>
-            <td>63-66 см</td>
-            <td>350-390 г</td>
-            <td class="table__number"><data value="790">790 грн</data></td>
-          </tr>
-          <tr>
-            <th scope="row">Розмір 5</th>
-            <td>від 12 років</td>
-            <td>68-70 см</td>
-            <td>410-450 г</td>
-            <td class="table__number"><data value="899">899 грн</data></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="feedback" aria-labelledby="feedback-title">
+    <section id="feedback" hidden aria-labelledby="feedback-title">
       <h2 id="feedback-title">Відгук</h2>
       <p>Форма навчальна: відгук ніде не зберігається, а введені дані з'являться в адресі сторінки.</p>
       <form class="form" id="feedback-form" method="get">
@@ -143,9 +112,10 @@
           <label class="form__option"><input type="radio" name="rating" value="5"> 5</label>
         </fieldset>
         <div class="form__row">
-          <label class="form__label" for="feedback-usage-place">Де ви граєте цим м'ячем</label>
+          <label class="form__label" for="feedback-usage-place">Де ви користуєтеся товаром</label>
           <input class="form__field" id="feedback-usage-place" name="usagePlace" type="text" list="usage-places" maxlength="40" aria-describedby="feedback-usage-place-hint">
           <datalist id="usage-places">
+            <option value="Вдома"></option>
             <option value="Стадіон"></option>
             <option value="Шкільний майданчик"></option>
             <option value="Двір"></option>
@@ -169,9 +139,8 @@
           <button class="button" type="submit">Надіслати відгук</button>
         </p>
       </form>
+      <p><a class="content__link" href="index.html">Повернутися до каталогу</a></p>
     </section>
-
-    <p><a class="content__link" href="index.html">Повернутися до каталогу</a></p>
   </main>
 
   <footer class="site-footer" id="contacts">
