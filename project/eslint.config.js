@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
-const nodeFiles = ['vite.config.ts', 'html-partials.ts', 'tests/node/**/*.ts'];
+const nodeFiles = ['vite.config.ts', 'html-partials.ts', 'csp-plugin.ts', 'tests/node/**/*.ts'];
 
 export default defineConfig(
   globalIgnores(['dist', 'coverage']),
