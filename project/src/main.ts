@@ -1,39 +1,31 @@
-import { handleCatalogClick, updateFavoritesCounter } from './actions.js';
-import { createEmptyState, createFilteredEmptyState, renderCatalog } from './catalog.js';
-import { applyFilters, calculateStats, countByCategory } from './collection.js';
-import { items } from './data.js';
+import { handleCatalogClick } from './actions.js';
+import { loadCatalog } from './catalog-loader.js';
+import type { CatalogView } from './catalog-view.js';
+import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { buildFilterUrl, describeEmptyResult, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
+import { buildFilterUrl, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
 import { isFormField } from './form-fields.js';
-import { formatItemCount } from './format.js';
-import { renderStats } from './stats.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
-const form = requireElement('#filters-form', HTMLFormElement);
+const service = createService();
 const queryField = requireElement('#filter-query', HTMLInputElement);
-const list = requireElement('#catalog-list', HTMLUListElement);
-const template = requireElement('#card-template', HTMLTemplateElement);
-const stats = requireElement('#stats', HTMLDListElement);
-const results = requireElement('#results-count', HTMLParagraphElement);
-const favorites = requireElement('#favorites-count', HTMLParagraphElement);
+const view: CatalogView = {
+  form: requireElement('#filters-form', HTMLFormElement),
+  list: requireElement('#catalog-list', HTMLUListElement),
+  template: requireElement('#card-template', HTMLTemplateElement),
+  stats: requireElement('#stats', HTMLDListElement),
+  status: requireElement('#catalog-status', HTMLParagraphElement),
+  favorites: requireElement('#favorites-count', HTMLParagraphElement),
+};
+const { form, list } = view;
 
-let state = parseFilterState(window.location.search);
-
-function update(nextState: FilterState): void {
-  state = nextState;
-  const visibleItems = applyFilters(items, state);
-  const emptyState = items.length === 0
-    ? createEmptyState('Товарів поки немає')
-    : createFilteredEmptyState(describeEmptyResult(state), form.id);
-  const count = renderCatalog(list, visibleItems, template, { query: state.query, emptyState });
-  renderStats(stats, calculateStats(visibleItems), countByCategory(visibleItems));
-  results.textContent = `Знайдено ${formatItemCount(count)}`;
-  updateFavoritesCounter(favorites, list);
+function update(state: FilterState): void {
   window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
+  void loadCatalog(service, view, state);
 }
 
 const updateFromForm = (): void => update(readFilterState(new FormData(form)));
@@ -59,7 +51,8 @@ form.addEventListener('reset', () => {
   }
   update(DEFAULT_STATE);
 });
-list.addEventListener('click', (event) => handleCatalogClick(event, list, favorites));
+list.addEventListener('click', (event) => handleCatalogClick(event, list, view.favorites));
 
-fillFilterForm(form, state);
-update(state);
+const initialState = parseFilterState(window.location.search);
+fillFilterForm(form, initialState);
+update(initialState);
