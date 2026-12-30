@@ -15,6 +15,9 @@ const view = {
     retryButton: requireElement('#edit-retry', HTMLButtonElement),
     form: requireElement('#item-form', HTMLFormElement),
     formStatus: requireElement('#item-form-status', HTMLParagraphElement),
+    deleteButton: requireElement('#item-delete', HTMLButtonElement),
+    dialog: requireElement('#delete-dialog', HTMLDialogElement),
+    dialogText: requireElement('#delete-text', HTMLParagraphElement),
     notFound: requireElement('#not-found-template', HTMLTemplateElement),
 };
 const showPage = () => void showEditPage(service, view, pageUrl.searchParams.get('id'));

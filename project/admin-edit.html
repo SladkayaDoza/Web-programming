@@ -117,12 +117,24 @@
         <p class="form__actions">
           <button class="button" type="submit">Зберегти зміни</button>
           <button class="button button--secondary" type="reset">Скасувати зміни</button>
+          <button class="button button--danger" id="item-delete" type="button">Видалити товар</button>
         </p>
       </form>
       <p class="form__status" id="item-form-status" role="status" tabindex="-1"></p>
 
       <p><a class="content__link" href="admin.html">Повернутися до адміністрування</a></p>
     </div>
+
+    <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+      <form method="dialog">
+        <h2 id="delete-title">Видалити позицію?</h2>
+        <p id="delete-text"></p>
+        <p class="form__actions">
+          <button class="button button--secondary" value="cancel">Скасувати</button>
+          <button class="button button--danger" value="confirm">Видалити</button>
+        </p>
+      </form>
+    </dialog>
 
     <template id="not-found-template">
       <h1>Позицію не знайдено</h1>

@@ -13,6 +13,9 @@ export interface EditView {
   retryButton: HTMLButtonElement;
   form: HTMLFormElement;
   formStatus: HTMLElement;
+  deleteButton: HTMLButtonElement;
+  dialog: HTMLDialogElement;
+  dialogText: HTMLElement;
   notFound: HTMLTemplateElement;
 }
 

@@ -1043,6 +1043,17 @@
     color: var(--color-accent-hover);
   }
 
+  .button--danger {
+    border-color: var(--color-error);
+    background-color: transparent;
+    color: var(--color-error);
+  }
+
+  .button--danger:hover {
+    border-color: var(--color-error);
+    background-color: var(--color-surface-alt);
+  }
+
   .button--small {
     padding: var(--space-xs) var(--space-s);
     font-size: var(--font-size-s);
@@ -1056,6 +1067,27 @@
   .button[aria-expanded="true"] {
     border-style: dashed;
     background-color: var(--color-surface-alt);
+  }
+}
+
+/* Діалог */
+@layer components {
+  .dialog {
+    max-inline-size: min(30rem, calc(100% - 2rem));
+    margin: auto;
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .dialog h2 {
+    margin-block-start: 0;
+  }
+
+  .dialog::backdrop {
+    background-color: rgb(0 0 0 / 60%);
   }
 }
 
