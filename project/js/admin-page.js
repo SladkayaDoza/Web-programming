@@ -6,34 +6,31 @@ import { setupValidation } from './form-validation.js';
 import { toIsoDate } from './format.js';
 import { renderPreview } from './preview.js';
 import { ITEM_RULES } from './validators.js';
-
 const form = requireElement('#item-form');
 const summary = requireElement('#item-form-summary');
 const preview = requireElement('#preview');
 const template = requireElement('#card-template');
-
 form.addEventListener('input', () => {
-  preview.hidden = true;
-});
-
-setupValidation(form, {
-  rules: ITEM_RULES,
-  summary,
-  dependencies: { category: ['sku'], image: ['imageAlt'] },
-  getContext: () => ({
-    items,
-    currentId: null,
-    today: toIsoDate(new Date()),
-    category: form.elements.category.value,
-    hasImage: form.elements.image.value !== '',
-  }),
-  onValid: (formData) => {
-    const item = formDataToItem(formData, { id: crypto.randomUUID(), image: null, variants: [] });
-    renderPreview(preview, item, formData.get('image'), template);
-  },
-  onReset: () => {
     preview.hidden = true;
-  },
 });
-
+setupValidation(form, {
+    rules: ITEM_RULES,
+    summary,
+    dependencies: { category: ['sku'], image: ['imageAlt'] },
+    getContext: () => ({
+        items,
+        currentId: null,
+        today: toIsoDate(new Date()),
+        category: form.elements.category.value,
+        hasImage: form.elements.image.value !== '',
+    }),
+    onValid: (formData) => {
+        const item = formDataToItem(formData, { id: crypto.randomUUID(), image: null, variants: [] });
+        renderPreview(preview, item, formData.get('image'), template);
+    },
+    onReset: () => {
+        preview.hidden = true;
+    },
+});
 renderItemsTable(requireElement('#items-table-body'), items);
+//# sourceMappingURL=admin-page.js.map

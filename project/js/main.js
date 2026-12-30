@@ -7,55 +7,49 @@ import { requireElement } from './dom.js';
 import { buildFilterUrl, DEFAULT_STATE, describeEmptyResult, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
 import { formatItemCount } from './format.js';
 import { renderStats } from './stats.js';
-
 const SEARCH_DELAY_MS = 250;
-
 const form = requireElement('#filters-form');
 const list = requireElement('#catalog-list');
 const template = requireElement('#card-template');
 const stats = requireElement('#stats');
 const results = requireElement('#results-count');
 const favorites = requireElement('#favorites-count');
-
 let state = parseFilterState(window.location.search);
-
 function update(nextState) {
-  state = nextState;
-  const visibleItems = applyFilters(items, state);
-  const emptyState = items.length === 0
-    ? createEmptyState('Товарів поки немає')
-    : createFilteredEmptyState(describeEmptyResult(state), form.id);
-  const count = renderCatalog(list, visibleItems, template, { query: state.query, emptyState });
-  renderStats(stats, calculateStats(visibleItems), countByCategory(visibleItems));
-  results.textContent = `Знайдено ${formatItemCount(count)}`;
-  updateFavoritesCounter(favorites, list);
-  window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
+    state = nextState;
+    const visibleItems = applyFilters(items, state);
+    const emptyState = items.length === 0
+        ? createEmptyState('Товарів поки немає')
+        : createFilteredEmptyState(describeEmptyResult(state), form.id);
+    const count = renderCatalog(list, visibleItems, template, { query: state.query, emptyState });
+    renderStats(stats, calculateStats(visibleItems), countByCategory(visibleItems));
+    results.textContent = `Знайдено ${formatItemCount(count)}`;
+    updateFavoritesCounter(favorites, list);
+    window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
 }
-
 const updateFromForm = () => update(readFilterState(form));
 const updateAfterPause = debounce(updateFromForm, SEARCH_DELAY_MS);
-
 form.addEventListener('input', (event) => {
-  if (event.target.name === 'query') {
-    updateAfterPause();
-  }
+    if (event.target.name === 'query') {
+        updateAfterPause();
+    }
 });
 form.addEventListener('change', (event) => {
-  if (event.target.name !== 'query') {
-    updateFromForm();
-  }
+    if (event.target.name !== 'query') {
+        updateFromForm();
+    }
 });
 form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  updateFromForm();
+    event.preventDefault();
+    updateFromForm();
 });
 form.addEventListener('reset', () => {
-  if (list.contains(document.activeElement)) {
-    form.elements.query.focus();
-  }
-  update(DEFAULT_STATE);
+    if (list.contains(document.activeElement)) {
+        form.elements.query.focus();
+    }
+    update(DEFAULT_STATE);
 });
 list.addEventListener('click', createCatalogClickHandler(favorites));
-
 fillFilterForm(form, state);
 update(state);
+//# sourceMappingURL=main.js.map
