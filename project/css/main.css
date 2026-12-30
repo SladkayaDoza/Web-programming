@@ -157,9 +157,24 @@
   }
 }
 
+/* Каркас сторінки */
+@layer components {
+  .page {
+    display: grid;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: 100dvh;
+  }
+}
+
 /* Шапка, навігація, підвал */
 @layer components {
   .site-header {
+    grid-area: header;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -233,6 +248,7 @@
   }
 
   .site-footer {
+    grid-area: footer;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -315,6 +331,8 @@
 /* Основний вміст */
 @layer components {
   .content {
+    grid-area: main;
+    inline-size: 100%;
     max-inline-size: 80rem;
     margin-inline: auto;
     padding: var(--space-m) var(--space-m) var(--space-xl);
