@@ -1,9 +1,5 @@
 import { buildSrcset, categoryLabel, formatDate, formatPrice } from './format.js';
 
-export function findById(items, id) {
-  return items.find((item) => item.id === id);
-}
-
 function createDataElement(value) {
   const element = document.createElement('data');
   element.value = value;

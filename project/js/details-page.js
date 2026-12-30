@@ -1,5 +1,6 @@
+import { findById } from './collection.js';
 import { items } from './data.js';
-import { findById, renderDetails, renderNotFound } from './details.js';
+import { renderDetails, renderNotFound } from './details.js';
 import { requireElement } from './dom.js';
 
 const container = requireElement('#details-content');
