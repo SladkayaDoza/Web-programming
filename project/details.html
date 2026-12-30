@@ -11,32 +11,32 @@
 <body>
   <header class="site-header">
     <p class="site-header__name">SPRT</p>
-    <p>Мінімагазин спортивних товарів для дому, залу та вулиці</p>
-    <nav aria-label="Основна навігація">
-      <ul>
-        <li><a href="index.html">Каталог</a></li>
-        <li><a href="about.html">Про проєкт</a></li>
+    <p class="site-header__tagline">Мінімагазин спортивних товарів для дому, залу та вулиці</p>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <nav aria-label="Хлібні крихти">
-      <ol>
-        <li><a href="index.html">Каталог</a></li>
-        <li aria-current="page">Футбольний м'яч</li>
+  <main class="content prose">
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Каталог</a></li>
+        <li class="breadcrumbs__item" aria-current="page">Футбольний м'яч</li>
       </ol>
     </nav>
 
     <h1>Футбольний м'яч</h1>
 
-    <nav aria-label="На цій сторінці">
-      <p>На цій сторінці:</p>
-      <ul>
-        <li><a href="#description">Опис</a></li>
-        <li><a href="#characteristics">Характеристики</a></li>
-        <li><a href="#sizes">Порівняння розмірів</a></li>
-        <li><a href="#feedback">Відгук</a></li>
+    <nav class="page-nav" aria-label="На цій сторінці">
+      <p class="page-nav__title">На цій сторінці:</p>
+      <ul class="page-nav__list">
+        <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
+        <li class="page-nav__item"><a class="page-nav__link" href="#characteristics">Характеристики</a></li>
+        <li class="page-nav__item"><a class="page-nav__link" href="#sizes">Порівняння розмірів</a></li>
+        <li class="page-nav__item"><a class="page-nav__link" href="#feedback">Відгук</a></li>
       </ul>
     </nav>
 
@@ -44,7 +44,7 @@
       <picture>
         <source type="image/avif" srcset="images/football-800.avif">
         <source type="image/webp" srcset="images/football-800.webp">
-        <img src="images/football-800.jpg" alt="Чорно-білий футбольний м'яч лежить на траві"
+        <img class="content__media" src="images/football-800.jpg" alt="Чорно-білий футбольний м'яч лежить на траві"
           width="800" height="600" fetchpriority="high">
       </picture>
       <figcaption>Модель класичного забарвлення, розмір 5</figcaption>
@@ -59,21 +59,21 @@
 
     <section id="characteristics" aria-labelledby="characteristics-title">
       <h2 id="characteristics-title">Характеристики</h2>
-      <dl>
-        <dt>Категорія</dt>
-        <dd>М'ячі</dd>
-        <dt>Ціна</dt>
-        <dd><data value="899">899 грн</data></dd>
-        <dt>Дата додавання</dt>
-        <dd><time datetime="2026-10-12">12 жовтня 2026</time></dd>
-        <dt>Наявність</dt>
-        <dd>Є в наявності</dd>
+      <dl class="specs">
+        <dt class="specs__name">Категорія</dt>
+        <dd class="specs__value">М'ячі</dd>
+        <dt class="specs__name">Ціна</dt>
+        <dd class="specs__value"><data value="899">899 грн</data></dd>
+        <dt class="specs__name">Дата додавання</dt>
+        <dd class="specs__value"><time datetime="2026-10-12">12 жовтня 2026</time></dd>
+        <dt class="specs__name">Наявність</dt>
+        <dd class="specs__value">Є в наявності</dd>
       </dl>
     </section>
 
-    <section id="sizes" aria-labelledby="sizes-title">
+    <section class="table-section" id="sizes" aria-labelledby="sizes-title">
       <h2 id="sizes-title">Порівняння розмірів</h2>
-      <table>
+      <table class="table">
         <caption>Розміри футбольного м'яча та їхні ціни</caption>
         <thead>
           <tr>
@@ -81,7 +81,7 @@
             <th scope="col">Вік гравців</th>
             <th scope="col">Довжина кола</th>
             <th scope="col">Вага</th>
-            <th scope="col">Ціна</th>
+            <th class="table__number" scope="col">Ціна</th>
           </tr>
         </thead>
         <tbody>
@@ -90,21 +90,21 @@
             <td>до 8 років</td>
             <td>57-60 см</td>
             <td>300-320 г</td>
-            <td><data value="690">690 грн</data></td>
+            <td class="table__number"><data value="690">690 грн</data></td>
           </tr>
           <tr>
             <th scope="row">Розмір 4</th>
             <td>8-12 років</td>
             <td>63-66 см</td>
             <td>350-390 г</td>
-            <td><data value="790">790 грн</data></td>
+            <td class="table__number"><data value="790">790 грн</data></td>
           </tr>
           <tr>
             <th scope="row">Розмір 5</th>
             <td>від 12 років</td>
             <td>68-70 см</td>
             <td>410-450 г</td>
-            <td><data value="899">899 грн</data></td>
+            <td class="table__number"><data value="899">899 грн</data></td>
           </tr>
         </tbody>
       </table>
@@ -162,14 +162,14 @@
       </form>
     </section>
 
-    <p><a href="index.html">Повернутися до каталогу</a></p>
+    <p><a class="content__link" href="index.html">Повернутися до каталогу</a></p>
   </main>
 
-  <footer id="contacts">
-    <h2>Контакти</h2>
-    <address>Email: <a href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a></address>
-    <p><a href="admin.html">Адміністрування</a></p>
-    <p><small>2026 SPRT, Владислав Мухін</small></p>
+  <footer class="site-footer" id="contacts">
+    <h2 class="site-footer__title">Контакти</h2>
+    <address class="site-footer__text">Email: <a class="site-footer__link" href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a></address>
+    <p class="site-footer__text"><a class="site-footer__link" href="admin.html">Адміністрування</a></p>
+    <p class="site-footer__text"><small>2026 SPRT, Владислав Мухін</small></p>
   </footer>
 </body>
 </html>

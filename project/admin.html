@@ -11,29 +11,29 @@
 <body>
   <header class="site-header">
     <p class="site-header__name">SPRT</p>
-    <p>Мінімагазин спортивних товарів для дому, залу та вулиці</p>
-    <nav aria-label="Основна навігація">
-      <ul>
-        <li><a href="index.html">Каталог</a></li>
-        <li><a href="about.html">Про проєкт</a></li>
+    <p class="site-header__tagline">Мінімагазин спортивних товарів для дому, залу та вулиці</p>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main class="content">
     <h1>Адміністрування каталогу</h1>
     <p>Ця сторінка - навчальна імітація адміністративного інтерфейсу. Вона не захищена: відкрити її може будь-хто, а введені дані ніде не зберігаються.</p>
 
-    <section aria-labelledby="items-title">
+    <section class="table-section" aria-labelledby="items-title">
       <h2 id="items-title">Товари каталогу</h2>
       <p>Поки що всі посилання в таблиці відкривають форму для футбольного м'яча.</p>
-      <table>
+      <table class="table">
         <caption>Товари каталогу SPRT</caption>
         <thead>
           <tr>
             <th scope="col">Назва</th>
             <th scope="col">Категорія</th>
-            <th scope="col">Ціна, грн</th>
+            <th class="table__number" scope="col">Ціна, грн</th>
             <th scope="col">Наявність</th>
             <th scope="col">Дії</th>
           </tr>
@@ -42,44 +42,44 @@
           <tr>
             <th scope="row">Футбольний м'яч</th>
             <td>м'ячі</td>
-            <td><data value="899">899</data></td>
+            <td class="table__number"><data value="899">899</data></td>
             <td>є в наявності</td>
-            <td><a href="admin-edit.html">Редагувати: Футбольний м'яч</a></td>
+            <td><a class="table__link" href="admin-edit.html">Редагувати: Футбольний м'яч</a></td>
           </tr>
           <tr>
             <th scope="row">Баскетбольний м'яч</th>
             <td>м'ячі</td>
-            <td><data value="1050">1050</data></td>
+            <td class="table__number"><data value="1050">1050</data></td>
             <td>є в наявності</td>
-            <td><a href="admin-edit.html">Редагувати: Баскетбольний м'яч</a></td>
+            <td><a class="table__link" href="admin-edit.html">Редагувати: Баскетбольний м'яч</a></td>
           </tr>
           <tr>
             <th scope="row">Килимок для йоги</th>
             <td>фітнес</td>
-            <td><data value="650">650</data></td>
+            <td class="table__number"><data value="650">650</data></td>
             <td>є в наявності</td>
-            <td><a href="admin-edit.html">Редагувати: Килимок для йоги</a></td>
+            <td><a class="table__link" href="admin-edit.html">Редагувати: Килимок для йоги</a></td>
           </tr>
           <tr>
             <th scope="row">Гантелі 2 по 5 кг</th>
             <td>фітнес</td>
-            <td><data value="1490">1490</data></td>
+            <td class="table__number"><data value="1490">1490</data></td>
             <td>немає в наявності</td>
-            <td><a href="admin-edit.html">Редагувати: Гантелі 2 по 5 кг</a></td>
+            <td><a class="table__link" href="admin-edit.html">Редагувати: Гантелі 2 по 5 кг</a></td>
           </tr>
           <tr>
             <th scope="row">Скакалка</th>
             <td>фітнес</td>
-            <td><data value="280">280</data></td>
+            <td class="table__number"><data value="280">280</data></td>
             <td>є в наявності</td>
-            <td><a href="admin-edit.html">Редагувати: Скакалка</a></td>
+            <td><a class="table__link" href="admin-edit.html">Редагувати: Скакалка</a></td>
           </tr>
           <tr>
             <th scope="row">Бігові кросівки</th>
             <td>біг</td>
-            <td><data value="3200">3200</data></td>
+            <td class="table__number"><data value="3200">3200</data></td>
             <td>є в наявності</td>
-            <td><a href="admin-edit.html">Редагувати: Бігові кросівки</a></td>
+            <td><a class="table__link" href="admin-edit.html">Редагувати: Бігові кросівки</a></td>
           </tr>
         </tbody>
       </table>
@@ -144,11 +144,11 @@
     </section>
   </main>
 
-  <footer id="contacts">
-    <h2>Контакти</h2>
-    <address>Email: <a href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a></address>
-    <p><a href="admin.html" aria-current="page">Адміністрування</a></p>
-    <p><small>2026 SPRT, Владислав Мухін</small></p>
+  <footer class="site-footer" id="contacts">
+    <h2 class="site-footer__title">Контакти</h2>
+    <address class="site-footer__text">Email: <a class="site-footer__link" href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a></address>
+    <p class="site-footer__text"><a class="site-footer__link" href="admin.html" aria-current="page">Адміністрування</a></p>
+    <p class="site-footer__text"><small>2026 SPRT, Владислав Мухін</small></p>
   </footer>
 </body>
 </html>
