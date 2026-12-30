@@ -12,18 +12,25 @@ import type { FilterState } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
-const service = createService(window.location.search);
+const pageUrl = new URL(window.location.href);
+const service = createService(pageUrl.search);
 const nextSignal = createLatestRequest();
+const form = requireElement('#filters-form', HTMLFormElement);
 const queryField = requireElement('#filter-query', HTMLInputElement);
+const title = requireElement('#catalog-title', HTMLHeadingElement);
 const view: CatalogView = {
-  form: requireElement('#filters-form', HTMLFormElement),
   list: requireElement('#catalog-list', HTMLUListElement),
-  template: requireElement('#card-template', HTMLTemplateElement),
+  cardTemplate: requireElement('#card-template', HTMLTemplateElement),
+  skeletonTemplate: requireElement('#skeleton-template', HTMLTemplateElement),
   stats: requireElement('#stats', HTMLDListElement),
   status: requireElement('#catalog-status', HTMLParagraphElement),
   favorites: requireElement('#favorites-count', HTMLParagraphElement),
+  empty: requireElement('#catalog-empty', HTMLDivElement),
+  emptyText: requireElement('#catalog-empty-text', HTMLParagraphElement),
+  error: requireElement('#catalog-error', HTMLDivElement),
+  errorText: requireElement('#catalog-error-text', HTMLParagraphElement),
+  retryButton: requireElement('#catalog-retry', HTMLButtonElement),
 };
-const { form, list } = view;
 
 function update(state: FilterState): void {
   window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
@@ -48,13 +55,17 @@ form.addEventListener('submit', (event) => {
   updateFromForm();
 });
 form.addEventListener('reset', () => {
-  if (list.contains(document.activeElement)) {
+  if (view.empty.contains(document.activeElement)) {
     queryField.focus();
   }
   update(DEFAULT_STATE);
 });
-list.addEventListener('click', (event) => handleCatalogClick(event, list, view.favorites));
+view.list.addEventListener('click', (event) => handleCatalogClick(event, view.list, view.favorites));
+view.retryButton.addEventListener('click', () => {
+  title.focus();
+  updateFromForm();
+});
 
-const initialState = parseFilterState(window.location.search);
+const initialState = parseFilterState(pageUrl.search);
 fillFilterForm(form, initialState);
 update(initialState);

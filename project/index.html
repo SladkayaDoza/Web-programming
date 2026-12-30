@@ -80,10 +80,27 @@
     </section>
 
     <section id="catalog" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Товари</h2>
+      <h2 id="catalog-title" tabindex="-1">Товари</h2>
       <p id="catalog-status" role="status"></p>
       <noscript><p>Для перегляду каталогу потрібен JavaScript.</p></noscript>
       <ul class="catalog" id="catalog-list"></ul>
+      <div class="notice" id="catalog-empty" hidden>
+        <p id="catalog-empty-text"></p>
+        <button class="button button--secondary" type="reset" form="filters-form">Скинути фільтри</button>
+      </div>
+      <div class="notice notice--error" id="catalog-error" role="alert" hidden>
+        <p id="catalog-error-text"></p>
+        <button class="button" id="catalog-retry" type="button">Спробувати ще раз</button>
+      </div>
+      <template id="skeleton-template">
+        <li class="catalog__item" aria-hidden="true">
+          <div class="card">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--image"></div>
+            <div class="skeleton card__footer skeleton--footer"></div>
+          </div>
+        </li>
+      </template>
       <template id="card-template">
         <li class="catalog__item">
           <article class="card">

@@ -1,28 +1,10 @@
 import { createCard } from './card.js';
-export function createEmptyState(message) {
-    const element = document.createElement('li');
-    element.className = 'catalog__empty';
-    element.textContent = message;
-    return element;
-}
-export function createFilteredEmptyState(message, formId) {
-    const text = document.createElement('p');
-    text.textContent = message;
-    const button = document.createElement('button');
-    button.className = 'button button--secondary';
-    button.type = 'reset';
-    button.setAttribute('form', formId);
-    button.textContent = 'Скинути фільтри';
-    const element = createEmptyState('');
-    element.append(text, button);
-    return element;
-}
-export function renderCatalog(list, items, template, { query, emptyState }) {
-    if (items.length === 0) {
-        list.replaceChildren(emptyState);
-        return 0;
-    }
+const SKELETON_COUNT = 6;
+export function renderCatalog(list, items, template, query) {
     list.replaceChildren(...items.map((item) => createCard(item, template, query)));
-    return items.length;
+}
+export function renderSkeletons(list, template) {
+    const skeletons = Array.from({ length: SKELETON_COUNT }, () => document.importNode(template.content, true));
+    list.replaceChildren(...skeletons);
 }
 //# sourceMappingURL=catalog.js.map

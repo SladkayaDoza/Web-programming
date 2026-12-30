@@ -1,17 +1,20 @@
-import { showError, showItems, showLoading } from './catalog-view.js';
-import { isAbortError } from './errors.js';
-import { REQUEST_TIMEOUT_MS, withTimeout } from './latest-request.js';
-export async function loadCatalog(service, view, state, signal) {
-    showLoading(view);
+import { renderCatalogState } from './catalog-view.js';
+import { applyFilters } from './collection.js';
+import { REQUEST_TIMEOUT_MS } from './config.js';
+import { withTimeout } from './latest-request.js';
+import { describeError, toListState } from './load-state.js';
+import { READ_RETRY, retry } from './retry.js';
+export async function loadCatalog(service, view, filter, signal) {
+    renderCatalogState(view, { status: 'loading' }, filter);
     try {
-        const items = await service.searchItems(state.query, withTimeout(signal, REQUEST_TIMEOUT_MS));
-        showItems(view, state, items);
+        const items = await retry(() => service.searchItems(filter.query, withTimeout(signal, REQUEST_TIMEOUT_MS)), { ...READ_RETRY, signal });
+        renderCatalogState(view, toListState(applyFilters(items, filter)), filter);
     }
     catch (error) {
-        if (isAbortError(error) && signal.aborted) {
+        if (signal.aborted) {
             return;
         }
-        showError(view);
+        renderCatalogState(view, { status: 'error', ...describeError(error) }, filter);
         console.error(error);
     }
 }

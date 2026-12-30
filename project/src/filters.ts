@@ -63,6 +63,9 @@ export function describeEmptyResult(state: FilterState): string {
     state.category === 'all' ? '' : `у категорії "${categoryLabel(state.category)}"`,
     state.inStock ? 'серед товарів у наявності' : '',
   ].filter((condition) => condition !== '');
+  if (conditions.length === 0) {
+    return 'Товарів поки немає';
+  }
   const message = `${conditions.join(' ')} нічого не знайдено`;
   return message.charAt(0).toLocaleUpperCase('uk-UA') + message.slice(1);
 }

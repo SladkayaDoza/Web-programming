@@ -497,16 +497,6 @@
     margin-block-end: 0;
   }
 
-  .catalog__empty {
-    grid-column: 1 / -1;
-    margin-block-end: 0;
-    padding: var(--space-xl) var(--space-m);
-    border: 1px dashed var(--color-border);
-    border-radius: var(--radius-card);
-    color: var(--color-muted);
-    text-align: center;
-  }
-
   .card {
     position: relative;
     display: grid;
@@ -657,6 +647,61 @@
 
   .card:has([data-in-stock="false"]) .card__value {
     color: var(--color-muted);
+  }
+}
+
+/* Стани завантаження */
+@layer components {
+  .notice {
+    padding: var(--space-l) var(--space-m);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    text-align: center;
+  }
+
+  .notice p {
+    margin-inline: auto;
+  }
+
+  .notice--error {
+    border: 2px solid var(--color-error);
+    border-inline-start-width: 0.5rem;
+    background-color: var(--color-surface);
+  }
+
+  .skeleton {
+    border-radius: var(--radius-field);
+    background-color: var(--color-surface-alt);
+    animation: skeleton-pulse 1.2s ease-in-out infinite alternate;
+  }
+
+  .skeleton--title {
+    inline-size: 70%;
+    block-size: 1.5625rem;
+  }
+
+  .details > .skeleton--title {
+    margin-block-end: var(--space-m);
+  }
+
+  .skeleton--image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .skeleton--footer {
+    block-size: 9.0625rem;
+  }
+
+  @keyframes skeleton-pulse {
+    to {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
   }
 }
 
