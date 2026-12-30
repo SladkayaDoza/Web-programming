@@ -1,4 +1,4 @@
-import { CATEGORIES } from './format.js';
+import { CATEGORIES } from './types/product.js';
 export function normalize(text) {
     return text.trim().toLocaleLowerCase('uk-UA');
 }

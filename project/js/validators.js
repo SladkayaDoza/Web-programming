@@ -1,6 +1,5 @@
 import { normalize } from './collection.js';
-import { categoryLabel } from './format.js';
-import { minLengthMessage } from './messages.js';
+import { categoryLabel, minLengthMessage } from './format.js';
 const SKU_PREFIXES = { balls: 'BL', fitness: 'FT', running: 'RN', swimming: 'SW' };
 const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.webp', '.avif'];
 export function validateTrimmedLength(value, { minLength }) {

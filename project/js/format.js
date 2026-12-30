@@ -10,9 +10,8 @@ const roundedPriceFormat = new Intl.NumberFormat('uk-UA', {
 });
 const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
 const pluralRules = new Intl.PluralRules('uk-UA');
-const CATEGORY_LABELS = { balls: "М'ячі", fitness: 'Фітнес', running: 'Біг', swimming: 'Плавання' };
-export const CATEGORIES = Object.keys(CATEGORY_LABELS);
 const ITEM_FORMS = { one: 'товар', few: 'товари', many: 'товарів', other: 'товару' };
+const SYMBOL_FORMS = { one: 'символ', few: 'символи', many: 'символів', other: 'символу' };
 export function formatPrice(value) {
     return priceFormat.format(value);
 }
@@ -28,13 +27,40 @@ export function toIsoDate(date) {
     return `${date.getFullYear()}-${month}-${day}`;
 }
 export function pluralize(count, forms) {
-    return forms[pluralRules.select(count)];
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case 'one':
+        case 'few':
+        case 'many':
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
 export function formatItemCount(count) {
     return `${count} ${pluralize(count, ITEM_FORMS)}`;
 }
+export function formatSymbolCount(count) {
+    return `${count} ${pluralize(count, SYMBOL_FORMS)}`;
+}
+export function minLengthMessage(minLength) {
+    return `Введіть щонайменше ${formatSymbolCount(minLength)}, крім пробілів на краях`;
+}
 export function categoryLabel(category) {
-    return CATEGORY_LABELS[category] ?? category;
+    switch (category) {
+        case 'balls':
+            return "М'ячі";
+        case 'fitness':
+            return 'Фітнес';
+        case 'running':
+            return 'Біг';
+        case 'swimming':
+            return 'Плавання';
+        default: {
+            const unreachable = category;
+            throw new Error(`Невідома категорія ${String(unreachable)}`);
+        }
+    }
 }
 export function buildDetailsUrl(id, baseUrl) {
     const url = new URL('details.html', baseUrl);

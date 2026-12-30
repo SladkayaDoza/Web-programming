@@ -1,5 +1,6 @@
 import { SORT_KEYS } from './collection.js';
-import { CATEGORIES, categoryLabel } from './format.js';
+import { categoryLabel } from './format.js';
+import { CATEGORIES } from './types/product.js';
 
 export const DEFAULT_STATE = { query: '', category: 'all', sort: 'title-asc', inStock: false };
 
