@@ -123,9 +123,11 @@
     color: var(--color-accent);
   }
 
-  a:hover {
-    color: var(--color-accent-hover);
-    text-decoration-thickness: 2px;
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent-hover);
+      text-decoration-thickness: 2px;
+    }
   }
 
   mark {
@@ -255,8 +257,10 @@
     border-radius: var(--radius-field);
   }
 
-  .site-nav__link:hover {
-    background-color: var(--color-surface-alt);
+  @media (hover: hover) {
+    .site-nav__link:hover {
+      background-color: var(--color-surface-alt);
+    }
   }
 
   .site-nav__link[aria-current="page"] {
@@ -567,9 +571,11 @@
     cursor: pointer;
   }
 
-  .chip:hover {
-    border-color: var(--color-accent);
-    background-color: var(--color-surface-alt);
+  @media (hover: hover) {
+    .chip:hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-surface-alt);
+    }
   }
 
   .chip__input {
@@ -1014,8 +1020,10 @@
     content: "- ";
   }
 
-  .faq__question:hover {
-    color: var(--color-accent);
+  @media (hover: hover) {
+    .faq__question:hover {
+      color: var(--color-accent);
+    }
   }
 
   .faq__answer {
@@ -1090,8 +1098,10 @@
     color: var(--color-text);
   }
 
-  .form__field:hover {
-    border-color: var(--color-accent);
+  @media (hover: hover) {
+    .form__field:hover {
+      border-color: var(--color-accent);
+    }
   }
 
   .form__hint {
@@ -1208,9 +1218,11 @@
     cursor: pointer;
   }
 
-  .button:hover {
-    border-color: var(--color-accent-hover);
-    background-color: var(--color-accent-hover);
+  @media (hover: hover) {
+    .button:hover {
+      border-color: var(--color-accent-hover);
+      background-color: var(--color-accent-hover);
+    }
   }
 
   .button--secondary {
@@ -1218,9 +1230,11 @@
     color: var(--color-accent);
   }
 
-  .button--secondary:hover {
-    background-color: var(--color-surface-alt);
-    color: var(--color-accent-hover);
+  @media (hover: hover) {
+    .button--secondary:hover {
+      background-color: var(--color-surface-alt);
+      color: var(--color-accent-hover);
+    }
   }
 
   .button--danger {
@@ -1229,9 +1243,11 @@
     color: var(--color-error);
   }
 
-  .button--danger:hover {
-    border-color: var(--color-error);
-    background-color: var(--color-surface-alt);
+  @media (hover: hover) {
+    .button--danger:hover {
+      border-color: var(--color-error);
+      background-color: var(--color-surface-alt);
+    }
   }
 
   .button--small {
@@ -1268,6 +1284,25 @@
 
   .dialog::backdrop {
     background-color: rgb(0 0 0 / 60%);
+  }
+}
+
+/* Сенсорне введення */
+@layer components {
+  @media (pointer: coarse) {
+    .chip,
+    .button,
+    .site-nav__link,
+    .pagination__link,
+    .faq__question {
+      align-content: center;
+      min-block-size: 2.75rem;
+    }
+
+    .pagination__link {
+      min-inline-size: 2.75rem;
+      text-align: center;
+    }
   }
 }
 
