@@ -4,7 +4,7 @@ import { renderDetails, renderTemplate } from './details.js';
 import { NotFoundError } from './errors.js';
 import { describeError } from './load-state.js';
 import { READ_RETRY, retry } from './retry.js';
-import { updatePageMeta } from './seo.js';
+import { showProductJsonLd, updatePageMeta } from './seo.js';
 function setPageTitle({ breadcrumb }, title) {
     document.title = `${title} - SPRT`;
     breadcrumb.textContent = title;
@@ -22,6 +22,7 @@ export function renderDetailsState(view, state) {
         case 'success':
             setPageTitle(view, state.data.item.title);
             updatePageMeta(state.data.item);
+            showProductJsonLd(state.data.item);
             renderDetails(container, state.data, templates);
             break;
         case 'empty':
