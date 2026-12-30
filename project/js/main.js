@@ -1,15 +1,17 @@
 import { handleCatalogClick } from './actions.js';
 import { loadCatalog } from './catalog-loader.js';
+import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { buildFilterUrl, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
 import { isFormField } from './form-fields.js';
 import { createLatestRequest } from './latest-request.js';
+import { readMockOptions } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 const SEARCH_DELAY_MS = 250;
 const pageUrl = new URL(window.location.href);
-const service = createService(pageUrl.search);
+const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
 const nextSignal = createLatestRequest();
 const form = requireElement('#filters-form', HTMLFormElement);
 const queryField = requireElement('#filter-query', HTMLInputElement);

@@ -1,8 +1,10 @@
+import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
 import { showDetailsPage } from './details-view.js';
 import { requireElement } from './dom.js';
+import { readMockOptions } from './mock-service.js';
 const pageUrl = new URL(window.location.href);
-const service = createService(pageUrl.search);
+const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
 const view = {
     container: requireElement('#details-content', HTMLDivElement),
     breadcrumb: requireElement('.breadcrumbs [aria-current="page"]', HTMLLIElement),

@@ -62,8 +62,14 @@ export function categoryLabel(category) {
         }
     }
 }
+const DEBUG_PARAMS = ['source', 'delay', 'failureRate'];
 export function buildDetailsUrl(id, baseUrl) {
     const url = new URL('details.html', baseUrl);
+    for (const [name, value] of new URL(baseUrl).searchParams) {
+        if (DEBUG_PARAMS.includes(name)) {
+            url.searchParams.set(name, value);
+        }
+    }
     url.searchParams.set('id', id);
     return url.href;
 }
