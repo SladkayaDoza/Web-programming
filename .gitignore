@@ -1,3 +1,5 @@
 завдання/
 node_modules/
+dist/
+coverage/
 project/api/db.json
