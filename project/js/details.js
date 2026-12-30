@@ -1,6 +1,7 @@
-import { NO_PHOTO } from './card.js';
+import { createCard, NO_PHOTO } from './card.js';
 import { requireElement } from './dom.js';
 import { buildSrcset, categoryLabel, formatDate, formatPrice } from './format.js';
+const RELATED_LIMIT = 3;
 function createDataElement(value) {
     const element = document.createElement('data');
     element.value = String(value);
@@ -35,8 +36,36 @@ function createVariantRow(variant) {
     row.append(name, feature, price);
     return row;
 }
-function renderDetails(container, item, template) {
-    const content = document.importNode(template.content, true);
+function createReviewItem(review) {
+    const author = document.createElement('p');
+    author.className = 'review__author';
+    author.append(`${review.userName}, оцінка ${review.rating} з 5, `, createTimeElement(review.createdAt));
+    const comment = document.createElement('p');
+    comment.className = 'review__comment';
+    comment.textContent = review.comment;
+    const element = document.createElement('li');
+    element.className = 'review';
+    element.append(author, comment);
+    return element;
+}
+function describeReviews(reviews) {
+    if (reviews === null) {
+        return 'Відгуки тимчасово недоступні';
+    }
+    return reviews.length === 0 ? 'Відгуків поки немає' : `Усього відгуків: ${reviews.length}`;
+}
+function fillReviews(content, reviews) {
+    requireElement('.reviews__status', HTMLParagraphElement, content).textContent = describeReviews(reviews);
+    requireElement('.reviews__list', HTMLUListElement, content).append(...(reviews ?? []).map(createReviewItem));
+}
+function fillRelated(content, related, template) {
+    const cards = related.slice(0, RELATED_LIMIT).map((item) => createCard(item, template));
+    requireElement('#related', HTMLElement, content).hidden = cards.length === 0;
+    requireElement('#related .catalog', HTMLUListElement, content).append(...cards);
+}
+export function renderDetails(container, data, templates) {
+    const { item, reviews, related } = data;
+    const content = document.importNode(templates.details.content, true);
     requireElement('h1', HTMLHeadingElement, content).textContent = item.title;
     const imagePath = item.image ?? NO_PHOTO;
     for (const source of content.querySelectorAll('source')) {
@@ -49,19 +78,11 @@ function renderDetails(container, item, template) {
     requireElement('.specs', HTMLDListElement, content).append(...createSpec('Артикул', item.sku), ...createSpec('Категорія', categoryLabel(item.category)), ...createSpec('Ціна', createDataElement(item.price)), ...createSpec('Дата додавання', createTimeElement(item.addedAt)), ...createSpec('Наявність', item.inStock ? 'Є в наявності' : 'Немає в наявності'));
     requireElement('.details__description', HTMLParagraphElement, content).textContent = item.description;
     requireElement('tbody', HTMLTableSectionElement, content).append(...item.variants.map(createVariantRow));
+    fillReviews(content, reviews);
+    fillRelated(content, related, templates.card);
     container.replaceChildren(content);
 }
 export function renderNotFound(container, template) {
     container.replaceChildren(document.importNode(template.content, true));
-}
-export function renderLookupResult(container, result, templates) {
-    switch (result.status) {
-        case 'found':
-            renderDetails(container, result.item, templates.found);
-            break;
-        case 'not-found':
-            renderNotFound(container, templates.notFound);
-            break;
-    }
 }
 //# sourceMappingURL=details.js.map

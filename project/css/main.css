@@ -733,6 +733,29 @@
     border-block-start: 1px solid var(--color-border);
   }
 
+  .reviews__list {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .review {
+    max-inline-size: 65ch;
+    margin-block-end: var(--space-s);
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .review__author {
+    margin-block-end: var(--space-xs);
+    font-weight: 700;
+  }
+
+  .review__comment {
+    margin-block-end: 0;
+  }
+
   .faq {
     max-inline-size: 65ch;
     margin-block-end: var(--space-s);
