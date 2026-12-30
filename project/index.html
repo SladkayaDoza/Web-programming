@@ -29,11 +29,11 @@
     </form>
   </header>
 
-  <main class="content">
-    <h1>Каталог спортивних товарів</h1>
-    <p class="form__status" id="notice" role="status"></p>
+  <main class="content content--catalog">
+    <h1 class="content__title">Каталог спортивних товарів</h1>
+    <p class="form__status content__notice" id="notice" role="status"></p>
 
-    <section id="filters" aria-labelledby="filters-title">
+    <section class="content__filters" id="filters" aria-labelledby="filters-title">
       <h2 id="filters-title">Фільтри</h2>
       <form class="filters" id="filters-form" method="get">
         <p class="filters__item">
@@ -68,7 +68,7 @@
       </form>
     </section>
 
-    <section id="statistics" aria-labelledby="stats-title">
+    <section class="content__stats" id="statistics" aria-labelledby="stats-title">
       <h2 id="stats-title">Статистика сторінки</h2>
       <dl class="stats" id="stats">
         <div class="stats__item"><dt class="stats__name">Товарів</dt><dd class="stats__value" data-stat="count">-</dd></div>
@@ -80,7 +80,7 @@
       </dl>
     </section>
 
-    <section id="catalog" aria-labelledby="catalog-title">
+    <section class="content__list" id="catalog" aria-labelledby="catalog-title">
       <h2 id="catalog-title" tabindex="-1">Товари</h2>
       <p id="catalog-status" role="status"></p>
       <noscript><p>Для перегляду каталогу потрібен JavaScript.</p></noscript>

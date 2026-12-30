@@ -49,52 +49,54 @@
     </div>
 
     <template id="details-template">
-      <h1></h1>
-      <nav class="page-nav" aria-label="На цій сторінці">
-        <p class="page-nav__title">На цій сторінці:</p>
-        <ul class="page-nav__list">
-          <li class="page-nav__item"><a class="page-nav__link" href="#characteristics">Характеристики</a></li>
-          <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
-          <li class="page-nav__item"><a class="page-nav__link" href="#variants">Порівняння варіантів</a></li>
-          <li class="page-nav__item"><a class="page-nav__link" href="#reviews">Відгуки</a></li>
-          <li class="page-nav__item"><a class="page-nav__link" href="#feedback">Залишити відгук</a></li>
-        </ul>
-      </nav>
-      <figure class="details__media">
-        <picture>
-          <source type="image/avif" data-extension=".avif">
-          <source type="image/webp" data-extension=".webp">
-          <img class="content__media" sizes="(max-width: 900px) 100vw, 612px" width="800" height="600" fetchpriority="high" alt="">
-        </picture>
-      </figure>
-      <section class="details__specs" id="characteristics" aria-labelledby="characteristics-title">
-        <h2 class="details__title" id="characteristics-title">Характеристики</h2>
-        <dl class="specs"></dl>
-      </section>
-      <section id="description" aria-labelledby="description-title">
-        <h2 id="description-title">Опис</h2>
-        <p class="details__description"></p>
-      </section>
-      <section class="table-section" id="variants" aria-labelledby="variants-title">
-        <h2 id="variants-title">Порівняння варіантів</h2>
-        <table class="table">
-          <caption>Варіанти товару та їхні ціни</caption>
-          <thead>
-            <tr>
-              <th scope="col">Варіант</th>
-              <th scope="col">Особливість</th>
-              <th class="table__number" scope="col">Ціна</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </section>
-      <section id="reviews" aria-labelledby="reviews-title">
-        <h2 id="reviews-title">Відгуки</h2>
-        <p class="reviews__status"></p>
-        <ul class="reviews__list"></ul>
-      </section>
-      <section id="related" aria-labelledby="related-title">
+      <div class="details__main">
+        <h1></h1>
+        <nav class="page-nav" aria-label="На цій сторінці">
+          <p class="page-nav__title">На цій сторінці:</p>
+          <ul class="page-nav__list">
+            <li class="page-nav__item"><a class="page-nav__link" href="#characteristics">Характеристики</a></li>
+            <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
+            <li class="page-nav__item"><a class="page-nav__link" href="#variants">Порівняння варіантів</a></li>
+            <li class="page-nav__item"><a class="page-nav__link" href="#reviews">Відгуки</a></li>
+            <li class="page-nav__item"><a class="page-nav__link" href="#feedback">Залишити відгук</a></li>
+          </ul>
+        </nav>
+        <figure class="details__media">
+          <picture>
+            <source type="image/avif" data-extension=".avif">
+            <source type="image/webp" data-extension=".webp">
+            <img class="content__media" sizes="(max-width: 900px) 100vw, 612px" width="800" height="600" fetchpriority="high" alt="">
+          </picture>
+        </figure>
+        <section class="details__specs" id="characteristics" aria-labelledby="characteristics-title">
+          <h2 class="details__title" id="characteristics-title">Характеристики</h2>
+          <dl class="specs"></dl>
+        </section>
+        <section id="description" aria-labelledby="description-title">
+          <h2 id="description-title">Опис</h2>
+          <p class="details__description"></p>
+        </section>
+        <section class="table-section" id="variants" aria-labelledby="variants-title">
+          <h2 id="variants-title">Порівняння варіантів</h2>
+          <table class="table">
+            <caption>Варіанти товару та їхні ціни</caption>
+            <thead>
+              <tr>
+                <th scope="col">Варіант</th>
+                <th scope="col">Особливість</th>
+                <th class="table__number" scope="col">Ціна</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section id="reviews" aria-labelledby="reviews-title">
+          <h2 id="reviews-title">Відгуки</h2>
+          <p class="reviews__status"></p>
+          <ul class="reviews__list"></ul>
+        </section>
+      </div>
+      <section class="details__related" id="related" aria-labelledby="related-title">
         <h2 id="related-title">Схожі товари</h2>
         <ul class="catalog"></ul>
       </section>
@@ -127,9 +129,11 @@
     </template>
 
     <template id="skeleton-template">
-      <div class="skeleton skeleton--title" aria-hidden="true"></div>
-      <div class="skeleton skeleton--image details__media" aria-hidden="true"></div>
-      <div class="skeleton skeleton--footer details__specs" aria-hidden="true"></div>
+      <div class="details__main" aria-hidden="true">
+        <div class="skeleton skeleton--title"></div>
+        <div class="skeleton skeleton--image details__media"></div>
+        <div class="skeleton skeleton--footer details__specs"></div>
+      </div>
     </template>
 
     <section id="feedback" hidden aria-labelledby="feedback-title">
