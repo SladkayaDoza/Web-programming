@@ -1,0 +1,42 @@
+const priceFormat = new Intl.NumberFormat('uk-UA', {
+  style: 'currency',
+  currency: 'UAH',
+  trailingZeroDisplay: 'stripIfInteger',
+});
+const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
+const pluralRules = new Intl.PluralRules('uk-UA');
+
+const CATEGORY_LABELS = { balls: "М'ячі", fitness: 'Фітнес', running: 'Біг' };
+const ITEM_FORMS = { one: 'товар', few: 'товари', many: 'товарів', other: 'товару' };
+
+export function formatPrice(value) {
+  return priceFormat.format(value);
+}
+
+export function formatDate(isoDate) {
+  return dateFormat.format(new Date(isoDate));
+}
+
+export function pluralize(count, forms) {
+  return forms[pluralRules.select(count)];
+}
+
+export function formatItemCount(count) {
+  return `${count} ${pluralize(count, ITEM_FORMS)}`;
+}
+
+export function categoryLabel(category) {
+  return CATEGORY_LABELS[category] ?? category;
+}
+
+export function buildDetailsUrl(id, baseUrl) {
+  const url = new URL('details.html', baseUrl);
+  url.searchParams.set('id', id);
+  return url.href;
+}
+
+export function buildSrcset(image) {
+  return [400, 800, 1200]
+    .map((width) => `${image.replace('-800.', `-${width}.`)} ${width}w`)
+    .join(', ');
+}
