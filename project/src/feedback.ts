@@ -24,6 +24,6 @@ setupValidation(form, {
   getContext: () => context,
   onValid: () => {
     form.reset();
-    status.textContent = 'Дякуємо! Відгук перевірено. Після появи сервера він зберігатиметься на сайті.';
+    status.textContent = 'Дякуємо! Форму заповнено правильно. Вона навчальна, тому відгук не надіслано й не збережено.';
   },
 });
