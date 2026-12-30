@@ -10,38 +10,39 @@
   :root {
     color-scheme: light dark;
 
-    --color-bg: #f3f5f6;
-    --color-surface: #ffffff;
-    --color-surface-alt: #e9edef;
-    --color-text: #1b2227;
-    --color-muted: #55606a;
-    --color-accent: #17693b;
-    --color-accent-hover: #0f4d2a;
-    --color-on-accent: #ffffff;
-    --color-border: #75818b;
-    --color-focus: #1d4ed8;
-    --color-error: #b3261e;
-    --color-mark: #ffe28a;
-    --color-badge-balls: #fde2c8;
-    --color-badge-fitness: #d3e6fb;
-    --color-badge-running: #e6dcf8;
+    --color-bg: light-dark(#f3f5f6, #13181b);
+    --color-surface: light-dark(#ffffff, #1d2428);
+    --color-surface-alt: light-dark(#e9edef, #2a3339);
+    --color-text: light-dark(#1b2227, #e7ebed);
+    --color-muted: light-dark(#55606a, #aab5bd);
+    --color-accent: light-dark(#17693b, #62cf8d);
+    --color-accent-hover: light-dark(#0f4d2a, #8be0ab);
+    --color-on-accent: light-dark(#ffffff, #0c1f14);
+    --color-border: light-dark(#75818b, #81909b);
+    --color-focus: light-dark(#1d4ed8, #8ab4ff);
+    --color-error: light-dark(#b3261e, #ff8f85);
+    --color-mark: light-dark(#ffe28a, #6b5310);
+    --color-badge-balls: light-dark(#fde2c8, #5c3a17);
+    --color-badge-fitness: light-dark(#d3e6fb, #1f4468);
+    --color-badge-running: light-dark(#e6dcf8, #473569);
 
     --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
     --font-size-s: 0.875rem;
     --font-size-m: 1rem;
     --font-size-l: 1.25rem;
-    --font-size-xl: 2rem;
+    --font-size-h2: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+    --font-size-xl: clamp(1.5rem, 1.25rem + 1.25vw, 2rem);
 
     --space-xs: 0.25rem;
     --space-s: 0.5rem;
     --space-m: 1rem;
-    --space-l: 1.5rem;
-    --space-xl: 2.5rem;
+    --space-l: clamp(1rem, 0.75rem + 1.2vw, 1.5rem);
+    --space-xl: clamp(1.5rem, 1rem + 2.4vw, 2.5rem);
 
     --radius-field: 6px;
     --radius-card: 12px;
     --radius-badge: 999px;
-    --shadow-card: 0 2px 6px rgb(0 0 0 / 0.12);
+    --shadow-card: 0 2px 6px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
   }
 }
 
@@ -94,7 +95,7 @@
   }
 
   h2 {
-    font-size: 1.5rem;
+    font-size: var(--font-size-h2);
   }
 
   h3 {
@@ -1274,29 +1275,5 @@
   .prose p a,
   .prose li a {
     display: inline-block;
-  }
-}
-
-/* Темна тема */
-@layer base {
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #13181b;
-      --color-surface: #1d2428;
-      --color-surface-alt: #2a3339;
-      --color-text: #e7ebed;
-      --color-muted: #aab5bd;
-      --color-accent: #62cf8d;
-      --color-accent-hover: #8be0ab;
-      --color-on-accent: #0c1f14;
-      --color-border: #81909b;
-      --color-focus: #8ab4ff;
-      --color-error: #ff8f85;
-      --color-mark: #6b5310;
-      --color-badge-balls: #5c3a17;
-      --color-badge-fitness: #1f4468;
-      --color-badge-running: #473569;
-      --shadow-card: 0 2px 6px rgb(0 0 0 / 0.5);
-    }
   }
 }
