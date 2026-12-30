@@ -8,6 +8,7 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="css/main.css">
   <script type="module" src="js/details-page.js"></script>
+  <script type="module" src="js/feedback.js"></script>
 </head>
 <body class="page">
   <header class="site-header">
@@ -88,7 +89,7 @@
 
     <section id="feedback" hidden aria-labelledby="feedback-title">
       <h2 id="feedback-title">Відгук</h2>
-      <p>Форма навчальна: відгук ніде не зберігається, а введені дані з'являться в адресі сторінки.</p>
+      <p>Форма навчальна: відгук ніде не зберігається.</p>
       <div class="form__summary" id="feedback-form-summary" role="group" aria-label="Помилки у формі" tabindex="-1" hidden></div>
       <form class="form" id="feedback-form" method="get">
         <div class="form__row">
@@ -147,6 +148,7 @@
           <button class="button" type="submit">Надіслати відгук</button>
         </p>
       </form>
+      <p class="form__status" id="feedback-status" aria-live="polite"></p>
       <p><a class="content__link" href="index.html">Повернутися до каталогу</a></p>
     </section>
   </main>
