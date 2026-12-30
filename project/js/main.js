@@ -1,10 +1,10 @@
 import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
-import { renderCatalog } from './catalog.js';
+import { createEmptyState, createFilteredEmptyState, renderCatalog } from './catalog.js';
 import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { items } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { buildFilterUrl, DEFAULT_STATE, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
+import { buildFilterUrl, DEFAULT_STATE, describeEmptyResult, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
 import { formatItemCount } from './format.js';
 import { renderStats } from './stats.js';
 
@@ -22,7 +22,10 @@ let state = parseFilterState(window.location.search);
 function update(nextState) {
   state = nextState;
   const visibleItems = applyFilters(items, state);
-  const count = renderCatalog(list, visibleItems, template);
+  const emptyState = items.length === 0
+    ? createEmptyState('Товарів поки немає')
+    : createFilteredEmptyState(describeEmptyResult(state), form.id);
+  const count = renderCatalog(list, visibleItems, template, { query: state.query, emptyState });
   renderStats(stats, calculateStats(visibleItems), countByCategory(visibleItems));
   results.textContent = `Знайдено ${formatItemCount(count)}`;
   updateFavoritesCounter(favorites, list);

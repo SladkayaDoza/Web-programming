@@ -16,6 +16,7 @@
     --color-border: #75818b;
     --color-focus: #1d4ed8;
     --color-error: #b3261e;
+    --color-mark: #ffe28a;
     --color-badge-balls: #fde2c8;
     --color-badge-fitness: #d3e6fb;
     --color-badge-running: #e6dcf8;
@@ -119,6 +120,11 @@
   a:hover {
     color: var(--color-accent-hover);
     text-decoration-thickness: 2px;
+  }
+
+  mark {
+    background-color: var(--color-mark);
+    color: inherit;
   }
 
   address {
@@ -930,6 +936,7 @@
       --color-border: #81909b;
       --color-focus: #8ab4ff;
       --color-error: #ff8f85;
+      --color-mark: #6b5310;
       --color-badge-balls: #5c3a17;
       --color-badge-fitness: #1f4468;
       --color-badge-running: #473569;

@@ -1,5 +1,5 @@
 import { SORT_KEYS } from './collection.js';
-import { CATEGORIES } from './format.js';
+import { CATEGORIES, categoryLabel } from './format.js';
 
 export const DEFAULT_STATE = { query: '', category: 'all', sort: 'title-asc', inStock: false };
 
@@ -44,4 +44,15 @@ export function buildFilterUrl(state, baseUrl) {
     url.searchParams.set('inStock', 'on');
   }
   return url.href;
+}
+
+export function describeEmptyResult(state) {
+  const query = state.query.trim();
+  const conditions = [
+    query === '' ? '' : `за запитом "${query}"`,
+    state.category === 'all' ? '' : `у категорії "${categoryLabel(state.category)}"`,
+    state.inStock ? 'серед товарів у наявності' : '',
+  ].filter((condition) => condition !== '');
+  const message = `${conditions.join(' ')} нічого не знайдено`;
+  return message[0].toLocaleUpperCase('uk-UA') + message.slice(1);
 }
