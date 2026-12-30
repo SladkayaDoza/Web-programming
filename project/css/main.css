@@ -1,0 +1,66 @@
+@layer reset, base, components, utilities;
+
+/* Токени */
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    --color-bg: #f3f5f6;
+    --color-surface: #ffffff;
+    --color-surface-alt: #e9edef;
+    --color-text: #1b2227;
+    --color-muted: #55606a;
+    --color-accent: #17693b;
+    --color-accent-hover: #0f4d2a;
+    --color-on-accent: #ffffff;
+    --color-border: #75818b;
+    --color-focus: #1d4ed8;
+    --color-error: #b3261e;
+    --color-badge-balls: #fde2c8;
+    --color-badge-fitness: #d3e6fb;
+    --color-badge-running: #e6dcf8;
+
+    --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
+    --font-size-s: 0.875rem;
+    --font-size-m: 1rem;
+    --font-size-l: 1.25rem;
+    --font-size-xl: 2rem;
+
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    --radius-field: 6px;
+    --radius-card: 12px;
+    --radius-badge: 999px;
+    --shadow-card: 0 2px 6px rgb(0 0 0 / 0.12);
+  }
+}
+
+/* Скидання */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
