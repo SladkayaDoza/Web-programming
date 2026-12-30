@@ -129,11 +129,11 @@
           <label class="form__label" for="feedback-email">Електронна пошта</label>
           <input class="form__field" id="feedback-email" name="email" type="email" autocomplete="email" required>
         </p>
-        <p class="form__row">
+        <div class="form__row">
           <label class="form__label" for="feedback-phone">Телефон</label>
           <input class="form__field" id="feedback-phone" name="phone" type="tel" pattern="\+380\d{9}" autocomplete="tel" aria-describedby="feedback-phone-hint">
-        </p>
-        <p class="form__hint" id="feedback-phone-hint">Необов'язково. Формат: +380 і дев'ять цифр, наприклад +380501234567.</p>
+          <p class="form__hint" id="feedback-phone-hint">Необов'язково. Формат: +380 і дев'ять цифр, наприклад +380501234567.</p>
+        </div>
         <fieldset class="form__fieldset form__options">
           <legend class="form__legend">Оцінка</legend>
           <label class="form__option"><input type="radio" name="rating" value="1" required> 1</label>
@@ -142,7 +142,7 @@
           <label class="form__option"><input type="radio" name="rating" value="4"> 4</label>
           <label class="form__option"><input type="radio" name="rating" value="5"> 5</label>
         </fieldset>
-        <p class="form__row">
+        <div class="form__row">
           <label class="form__label" for="feedback-usage-place">Де ви граєте цим м'ячем</label>
           <input class="form__field" id="feedback-usage-place" name="usagePlace" type="text" list="usage-places" maxlength="40" aria-describedby="feedback-usage-place-hint">
           <datalist id="usage-places">
@@ -151,18 +151,20 @@
             <option value="Двір"></option>
             <option value="Спортзал"></option>
           </datalist>
-        </p>
-        <p class="form__hint" id="feedback-usage-place-hint">Необов'язково. Оберіть зі списку або введіть своє місце.</p>
-        <p class="form__row">
+          <p class="form__hint" id="feedback-usage-place-hint">Необов'язково. Оберіть зі списку або введіть своє місце.</p>
+        </div>
+        <div class="form__row">
           <label class="form__label" for="feedback-comment">Коментар</label>
           <textarea class="form__field" id="feedback-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500" aria-describedby="feedback-comment-hint"></textarea>
-        </p>
-        <p class="form__hint" id="feedback-comment-hint">Необов'язково. Від 10 до 500 символів.</p>
-        <p class="form__row form__row--check">
-          <input class="form__check" id="feedback-consent" name="consent" type="checkbox" required aria-describedby="feedback-consent-hint">
-          <label for="feedback-consent">Погоджуюся з правилами публікації відгуків</label>
-        </p>
-        <p class="form__hint" id="feedback-consent-hint">Правила: без образ, реклами та чужих персональних даних.</p>
+          <p class="form__hint" id="feedback-comment-hint">Необов'язково. Від 10 до 500 символів.</p>
+        </div>
+        <div class="form__row">
+          <p class="form__row--check">
+            <input class="form__check" id="feedback-consent" name="consent" type="checkbox" required aria-describedby="feedback-consent-hint">
+            <label for="feedback-consent">Погоджуюся з правилами публікації відгуків</label>
+          </p>
+          <p class="form__hint" id="feedback-consent-hint">Правила: без образ, реклами та чужих персональних даних.</p>
+        </div>
         <p class="form__actions">
           <button class="button" type="submit">Надіслати відгук</button>
         </p>
