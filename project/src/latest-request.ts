@@ -1,5 +1,3 @@
-export const REQUEST_TIMEOUT_MS = 5000;
-
 export function createLatestRequest(): () => AbortSignal {
   let controller: AbortController | null = null;
   return () => {

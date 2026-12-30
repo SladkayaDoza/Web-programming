@@ -1,42 +1,63 @@
+import { REQUEST_TIMEOUT_MS } from './config.js';
 import { loadDetails } from './details-loader.js';
-import { renderDetails, renderNotFound } from './details.js';
+import { renderDetails, renderTemplate } from './details.js';
 import { NotFoundError } from './errors.js';
-import { REQUEST_TIMEOUT_MS } from './latest-request.js';
+import { describeError } from './load-state.js';
+import { READ_RETRY, retry } from './retry.js';
 function setPageTitle({ breadcrumb }, title) {
     document.title = `${title} - SPRT`;
     breadcrumb.textContent = title;
 }
-function showNotFound(view) {
-    setPageTitle(view, 'Позицію не знайдено');
-    renderNotFound(view.container, view.templates.notFound);
+export function renderDetailsState(view, state) {
+    const { container, templates } = view;
+    container.setAttribute('aria-busy', String(state.status === 'loading'));
+    view.status.textContent = state.status === 'loading' ? 'Завантаження...' : '';
+    view.feedback.hidden = state.status !== 'success';
+    view.error.hidden = state.status !== 'error';
+    switch (state.status) {
+        case 'loading':
+            renderTemplate(container, templates.skeleton);
+            break;
+        case 'success':
+            setPageTitle(view, state.data.item.title);
+            renderDetails(container, state.data, templates);
+            break;
+        case 'empty':
+            setPageTitle(view, 'Позицію не знайдено');
+            renderTemplate(container, templates.notFound);
+            break;
+        case 'error':
+            setPageTitle(view, 'Помилка завантаження');
+            container.replaceChildren();
+            view.errorText.textContent = state.message;
+            view.retryButton.hidden = !state.canRetry;
+            break;
+        default: {
+            const unreachable = state;
+            throw new Error(`Невідомий стан ${String(unreachable)}`);
+        }
+    }
 }
 export async function showDetailsPage(service, view, id) {
     if (id === null) {
-        showNotFound(view);
+        renderDetailsState(view, { status: 'empty' });
         return;
     }
     const startedAt = performance.now();
-    view.status.textContent = 'Завантаження...';
+    renderDetailsState(view, { status: 'loading' });
     try {
-        const data = await loadDetails(service, id, AbortSignal.timeout(REQUEST_TIMEOUT_MS));
-        setPageTitle(view, data.item.title);
-        renderDetails(view.container, data, view.templates);
-        view.feedback.hidden = false;
+        const data = await retry(() => loadDetails(service, id, AbortSignal.timeout(REQUEST_TIMEOUT_MS)), READ_RETRY);
+        renderDetailsState(view, { status: 'success', data });
         document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
         console.info(`Сторінку товару завантажено за ${Math.round(performance.now() - startedAt)} мс`);
     }
     catch (error) {
         if (error instanceof NotFoundError) {
-            showNotFound(view);
+            renderDetailsState(view, { status: 'empty' });
+            return;
         }
-        else {
-            setPageTitle(view, 'Помилка завантаження');
-            view.container.replaceChildren(document.importNode(view.templates.error.content, true));
-            console.error(error);
-        }
-    }
-    finally {
-        view.status.textContent = '';
+        renderDetailsState(view, { status: 'error', ...describeError(error) });
+        console.error(error);
     }
 }
 //# sourceMappingURL=details-view.js.map

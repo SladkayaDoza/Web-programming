@@ -1,6 +1,6 @@
 import { lookupItem } from './collection.js';
 import { items } from './data.js';
-import { renderNotFound } from './details.js';
+import { renderTemplate } from './details.js';
 import { requireElement } from './dom.js';
 import { fillForm } from './form-data.js';
 import { setupItemForm } from './item-form.js';
@@ -30,7 +30,7 @@ requireElement('.breadcrumbs [aria-current="page"]', HTMLLIElement).textContent 
 if (result.status === 'found') {
   setupEditForm(result.item);
 } else {
-  renderNotFound(
+  renderTemplate(
     requireElement('#edit-content', HTMLDivElement),
     requireElement('#not-found-template', HTMLTemplateElement),
   );

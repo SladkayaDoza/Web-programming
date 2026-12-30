@@ -82,7 +82,7 @@ export function renderDetails(container, data, templates) {
     fillRelated(content, related, templates.card);
     container.replaceChildren(content);
 }
-export function renderNotFound(container, template) {
+export function renderTemplate(container, template) {
     container.replaceChildren(document.importNode(template.content, true));
 }
 //# sourceMappingURL=details.js.map

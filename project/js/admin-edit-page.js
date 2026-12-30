@@ -1,6 +1,6 @@
 import { lookupItem } from './collection.js';
 import { items } from './data.js';
-import { renderNotFound } from './details.js';
+import { renderTemplate } from './details.js';
 import { requireElement } from './dom.js';
 import { fillForm } from './form-data.js';
 import { setupItemForm } from './item-form.js';
@@ -26,6 +26,6 @@ if (result.status === 'found') {
     setupEditForm(result.item);
 }
 else {
-    renderNotFound(requireElement('#edit-content', HTMLDivElement), requireElement('#not-found-template', HTMLTemplateElement));
+    renderTemplate(requireElement('#edit-content', HTMLDivElement), requireElement('#not-found-template', HTMLTemplateElement));
 }
 //# sourceMappingURL=admin-edit-page.js.map

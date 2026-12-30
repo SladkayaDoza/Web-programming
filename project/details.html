@@ -39,7 +39,13 @@
 
     <noscript><p>Для перегляду товару потрібен JavaScript.</p></noscript>
     <p id="details-status" role="status"></p>
-    <div class="details" id="details-content"></div>
+    <div class="details" id="details-content" tabindex="-1"></div>
+    <div class="notice notice--error" id="details-error" role="alert" hidden>
+      <h1>Не вдалося завантажити товар</h1>
+      <p id="details-error-text"></p>
+      <button class="button" id="details-retry" type="button">Спробувати ще раз</button>
+      <p><a class="content__link" href="index.html">Перейти до каталогу</a></p>
+    </div>
 
     <template id="details-template">
       <h1></h1>
@@ -119,9 +125,10 @@
       <p>Можливо, адресу введено з помилкою або товар прибрано з каталогу. <a href="index.html">Перейти до каталогу</a></p>
     </template>
 
-    <template id="error-template">
-      <h1>Не вдалося завантажити товар</h1>
-      <p>Спробуйте оновити сторінку трохи пізніше. <a href="index.html">Перейти до каталогу</a></p>
+    <template id="skeleton-template">
+      <div class="skeleton skeleton--title" aria-hidden="true"></div>
+      <div class="skeleton skeleton--image details__media" aria-hidden="true"></div>
+      <div class="skeleton skeleton--footer details__specs" aria-hidden="true"></div>
     </template>
 
     <section id="feedback" hidden aria-labelledby="feedback-title">

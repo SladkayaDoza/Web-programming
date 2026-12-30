@@ -11,7 +11,7 @@ export interface DetailsTemplates {
   details: HTMLTemplateElement;
   card: HTMLTemplateElement;
   notFound: HTMLTemplateElement;
-  error: HTMLTemplateElement;
+  skeleton: HTMLTemplateElement;
 }
 
 function createDataElement(value: number): HTMLDataElement {
@@ -113,6 +113,6 @@ export function renderDetails(container: HTMLElement, data: DetailsData, templat
   container.replaceChildren(content);
 }
 
-export function renderNotFound(container: HTMLElement, template: HTMLTemplateElement): void {
+export function renderTemplate(container: HTMLElement, template: HTMLTemplateElement): void {
   container.replaceChildren(document.importNode(template.content, true));
 }
