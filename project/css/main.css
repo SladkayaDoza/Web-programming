@@ -448,8 +448,8 @@
 /* Картка каталогу */
 @layer components {
   .catalog {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-l);
     padding-inline-start: 0;
     list-style: none;
@@ -457,9 +457,18 @@
 
   .catalog__item {
     display: flex;
-    flex: 1 1 18rem;
     min-inline-size: 0;
     margin-block-end: 0;
+  }
+
+  .catalog__empty {
+    grid-column: 1 / -1;
+    margin-block-end: 0;
+    padding: var(--space-xl) var(--space-m);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-muted);
+    text-align: center;
   }
 
   .card {
@@ -486,6 +495,8 @@
   }
 
   .card__image {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
     inline-size: 100%;
     border-radius: var(--radius-field);
   }
