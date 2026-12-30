@@ -40,42 +40,44 @@
     <nav class="page-nav" aria-label="На цій сторінці">
       <p class="page-nav__title">На цій сторінці:</p>
       <ul class="page-nav__list">
-        <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
         <li class="page-nav__item"><a class="page-nav__link" href="#characteristics">Характеристики</a></li>
+        <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
         <li class="page-nav__item"><a class="page-nav__link" href="#sizes">Порівняння розмірів</a></li>
         <li class="page-nav__item"><a class="page-nav__link" href="#feedback">Відгук</a></li>
       </ul>
     </nav>
 
-    <figure>
-      <picture>
-        <source type="image/avif" srcset="images/football-800.avif">
-        <source type="image/webp" srcset="images/football-800.webp">
-        <img class="content__media" src="images/football-800.jpg" alt="Чорно-білий футбольний м'яч лежить на траві"
-          width="800" height="600" fetchpriority="high">
-      </picture>
-      <figcaption>Модель класичного забарвлення, розмір 5</figcaption>
-    </figure>
+    <div class="overview">
+      <figure class="overview__media">
+        <picture>
+          <source type="image/avif" srcset="images/football-800.avif">
+          <source type="image/webp" srcset="images/football-800.webp">
+          <img class="content__media" src="images/football-800.jpg" alt="Чорно-білий футбольний м'яч лежить на траві"
+            width="800" height="600" fetchpriority="high">
+        </picture>
+        <figcaption>Модель класичного забарвлення, розмір 5</figcaption>
+      </figure>
+
+      <section class="overview__specs" id="characteristics" aria-labelledby="characteristics-title">
+        <h2 class="overview__title" id="characteristics-title">Характеристики</h2>
+        <dl class="specs">
+          <dt class="specs__name">Категорія</dt>
+          <dd class="specs__value">М'ячі</dd>
+          <dt class="specs__name">Ціна</dt>
+          <dd class="specs__value"><data value="899">899 грн</data></dd>
+          <dt class="specs__name">Дата додавання</dt>
+          <dd class="specs__value"><time datetime="2026-10-12">12 жовтня 2026</time></dd>
+          <dt class="specs__name">Наявність</dt>
+          <dd class="specs__value">Є в наявності</dd>
+        </dl>
+      </section>
+    </div>
 
     <section id="description" aria-labelledby="description-title">
       <h2 id="description-title">Опис</h2>
       <p>Класичний м'яч п'ятого розміру для гри на траві та штучному покритті. Покришка з матеріалу <abbr title="поліуретан">ПУ</abbr> не вбирає воду, тому м'яч <strong>можна використовувати під дощем</strong>.</p>
       <p>Розмір 5 призначений для гравців від 12 років і дорослих. За документом <cite>Правила гри</cite> такий м'яч має довжину кола 68-70 см і вагу 410-450 г. Для <em>молодших</em> гравців краще взяти менший розмір, їх порівняно в таблиці нижче.</p>
       <p>Перед першою грою накачайте м'яч до тиску 0,6-1,1 <abbr title="атмосфери">атм</abbr>. Після гри протріть його вологою тканиною та <strong>не сушіть біля обігрівача</strong>.</p>
-    </section>
-
-    <section id="characteristics" aria-labelledby="characteristics-title">
-      <h2 id="characteristics-title">Характеристики</h2>
-      <dl class="specs">
-        <dt class="specs__name">Категорія</dt>
-        <dd class="specs__value">М'ячі</dd>
-        <dt class="specs__name">Ціна</dt>
-        <dd class="specs__value"><data value="899">899 грн</data></dd>
-        <dt class="specs__name">Дата додавання</dt>
-        <dd class="specs__value"><time datetime="2026-10-12">12 жовтня 2026</time></dd>
-        <dt class="specs__name">Наявність</dt>
-        <dd class="specs__value">Є в наявності</dd>
-      </dl>
     </section>
 
     <section class="table-section" id="sizes" aria-labelledby="sizes-title">
