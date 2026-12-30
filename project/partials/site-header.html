@@ -4,13 +4,21 @@
     <p class="site-header__name">SPRT</p>
     <p class="site-header__tagline">Мінімагазин спортивних товарів для дому, залу та вулиці</p>
   </div>
-  <button class="button button--secondary site-header__menu-button" type="button" popovertarget="site-nav">Меню</button>
-  <nav class="site-nav" id="site-nav" popover aria-label="Основна навігація">
-    <ul class="site-nav__list">
-      <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
-      <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
-    </ul>
-  </nav>
+  <button class="button button--secondary site-header__menu-button" type="button" popovertarget="site-menu">Меню</button>
+  <div class="site-menu" id="site-menu" popover>
+    <nav aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <fieldset class="theme-switch" id="theme-switch">
+      <legend class="theme-switch__title">Тема</legend>
+      <label class="theme-switch__option"><input type="radio" name="theme" value="system" checked> Як у системі</label>
+      <label class="theme-switch__option"><input type="radio" name="theme" value="light"> Світла</label>
+      <label class="theme-switch__option"><input type="radio" name="theme" value="dark"> Темна</label>
+    </fieldset>
+  </div>
   <p class="site-header__favorites" id="favorites-count" aria-live="polite">У вибраному 0 товарів</p>
   <form class="site-search" action="index.html" method="get" role="search">
     <label class="site-search__label" for="header-query">Пошук товару</label>
