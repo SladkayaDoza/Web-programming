@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SPRT - каталог спортивних товарів</title>
+  <title>Каталог спортивних товарів - SPRT</title>
   <meta name="description" content="SPRT - мінімагазин спортивних товарів: м'ячі, фітнес, біг. Каталог із цінами, описом і наявністю.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 </head>
 <body>
   <header class="site-header">
@@ -12,10 +13,8 @@
     <p>Мінімагазин спортивних товарів для дому, залу та вулиці</p>
     <nav aria-label="Основна навігація">
       <ul>
-        <li><a href="#catalog">Каталог</a></li>
-        <li><a href="#filters">Фільтри</a></li>
-        <li><a href="#author">Про автора</a></li>
-        <li><a href="#contacts">Контакти</a></li>
+        <li><a href="index.html" aria-current="page">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
   </header>
@@ -64,7 +63,7 @@
       <ul class="catalog">
         <li>
           <article class="card" id="item-1">
-            <h3 class="card__title">Футбольний м'яч</h3>
+            <h3 class="card__title"><a href="details.html">Футбольний м'яч</a></h3>
             <img class="card__image" src="images/football-800.jpg"
               srcset="images/football-400.jpg 400w, images/football-800.jpg 800w, images/football-1200.jpg 1200w"
               sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" fetchpriority="high"
@@ -78,7 +77,7 @@
         </li>
         <li>
           <article class="card" id="item-2">
-            <h3 class="card__title">Баскетбольний м'яч</h3>
+            <h3 class="card__title"><a href="details.html">Баскетбольний м'яч</a></h3>
             <img class="card__image" src="images/basketball-800.jpg"
               srcset="images/basketball-400.jpg 400w, images/basketball-800.jpg 800w, images/basketball-1200.jpg 1200w"
               sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
@@ -92,7 +91,7 @@
         </li>
         <li>
           <article class="card" id="item-3">
-            <h3 class="card__title">Килимок для йоги</h3>
+            <h3 class="card__title"><a href="details.html">Килимок для йоги</a></h3>
             <img class="card__image" src="images/yoga-mat-800.jpg"
               srcset="images/yoga-mat-400.jpg 400w, images/yoga-mat-800.jpg 800w, images/yoga-mat-1200.jpg 1200w"
               sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
@@ -106,7 +105,7 @@
         </li>
         <li>
           <article class="card" id="item-4">
-            <h3 class="card__title">Гантелі 2 по 5 кг</h3>
+            <h3 class="card__title"><a href="details.html">Гантелі 2 по 5 кг</a></h3>
             <img class="card__image" src="images/dumbbells-800.jpg"
               srcset="images/dumbbells-400.jpg 400w, images/dumbbells-800.jpg 800w, images/dumbbells-1200.jpg 1200w"
               sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
@@ -120,7 +119,7 @@
         </li>
         <li>
           <article class="card" id="item-5">
-            <h3 class="card__title">Скакалка</h3>
+            <h3 class="card__title"><a href="details.html">Скакалка</a></h3>
             <img class="card__image" src="images/jump-rope-800.jpg"
               srcset="images/jump-rope-400.jpg 400w, images/jump-rope-800.jpg 800w, images/jump-rope-1200.jpg 1200w"
               sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
@@ -134,7 +133,7 @@
         </li>
         <li>
           <article class="card" id="item-6">
-            <h3 class="card__title">Бігові кросівки</h3>
+            <h3 class="card__title"><a href="details.html">Бігові кросівки</a></h3>
             <img class="card__image" src="images/running-shoes-800.jpg"
               srcset="images/running-shoes-400.jpg 400w, images/running-shoes-800.jpg 800w, images/running-shoes-1200.jpg 1200w"
               sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
@@ -150,15 +149,10 @@
     </section>
   </main>
 
-  <aside id="author" aria-labelledby="author-title">
-    <h2 id="author-title">Про автора</h2>
-    <p>Мене звати Владислав Мухін, я студент групи ІН-41/2 Сумського державного університету. SPRT - мій навчальний проєкт з курсу "Клієнтські технології Web-програмування".</p>
-  </aside>
-
   <footer id="contacts">
     <h2>Контакти</h2>
     <address>Email: <a href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a></address>
-    <p><small>&copy; 2026 SPRT, Владислав Мухін</small></p>
+    <p><small>2026 SPRT, Владислав Мухін</small></p>
   </footer>
 </body>
 </html>
