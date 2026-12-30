@@ -8,6 +8,7 @@ import { describeError } from './load-state.js';
 import type { LoadState } from './load-state.js';
 import type { ProductService } from './product-service.js';
 import { READ_RETRY, retry } from './retry.js';
+import { updatePageMeta } from './seo.js';
 
 export interface DetailsView {
   container: HTMLElement;
@@ -38,6 +39,7 @@ export function renderDetailsState(view: DetailsView, state: LoadState<DetailsDa
       break;
     case 'success':
       setPageTitle(view, state.data.item.title);
+      updatePageMeta(state.data.item);
       renderDetails(container, state.data, templates);
       break;
     case 'empty':
