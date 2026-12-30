@@ -15,6 +15,34 @@ export class NotFoundError extends ServiceError {
   }
 }
 
+export class HttpError extends ServiceError {
+  readonly status: number;
+
+  constructor(status: number, path: string) {
+    super(`Сервер відповів ${status} на запит ${path}`);
+    this.name = 'HttpError';
+    this.status = status;
+  }
+}
+
+export class NetworkError extends ServiceError {
+  constructor(options?: ErrorOptions) {
+    super('Немає відповіді від сервера', options);
+    this.name = 'NetworkError';
+  }
+}
+
+export class ParseError extends ServiceError {
+  constructor(options?: ErrorOptions) {
+    super('Відповідь сервера має неправильний формат', options);
+    this.name = 'ParseError';
+  }
+}
+
+export function isTimeoutError(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'TimeoutError';
+}
+
 export function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && (error.name === 'AbortError' || error.name === 'TimeoutError');
+  return isTimeoutError(error) || (error instanceof DOMException && error.name === 'AbortError');
 }
