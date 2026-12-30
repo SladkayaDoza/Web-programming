@@ -1,14 +1,17 @@
 import { handleCatalogClick } from './actions.js';
+import { pushQuery, replaceQuery } from './catalog-history.js';
 import { loadCatalog } from './catalog-loader.js';
+import { readCatalogQuery } from './catalog-query.js';
 import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { buildFilterUrl, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
+import { fillFilterForm, readQueryFromForm } from './filter-form.js';
 import { isFormField } from './form-fields.js';
 import { createLatestRequest } from './latest-request.js';
 import { readMockOptions } from './mock-service.js';
-import { DEFAULT_STATE } from './types/filter-state.js';
+import { readLinkTarget } from './pagination-view.js';
+import { DEFAULT_QUERY } from './types/catalog-query.js';
 const SEARCH_DELAY_MS = 250;
 const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
@@ -28,13 +31,18 @@ const view = {
     error: requireElement('#catalog-error', HTMLDivElement),
     errorText: requireElement('#catalog-error-text', HTMLParagraphElement),
     retryButton: requireElement('#catalog-retry', HTMLButtonElement),
+    pagination: requireElement('#pagination', HTMLElement),
 };
-function update(state) {
-    window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
-    void loadCatalog(service, view, state, nextSignal());
+const showCatalog = (query) => void loadCatalog(service, view, query, nextSignal());
+function openQuery(query) {
+    pushQuery(query);
+    showCatalog(query);
 }
-const updateFromForm = () => update(readFilterState(new FormData(form)));
-const updateAfterPause = debounce(updateFromForm, SEARCH_DELAY_MS);
+const updateAfterPause = debounce(() => {
+    const query = readQueryFromForm(form);
+    replaceQuery(query);
+    showCatalog(query);
+}, SEARCH_DELAY_MS);
 form.addEventListener('input', (event) => {
     if (event.target === queryField) {
         updateAfterPause();
@@ -42,25 +50,38 @@ form.addEventListener('input', (event) => {
 });
 form.addEventListener('change', (event) => {
     if (isFormField(event.target) && event.target !== queryField) {
-        updateFromForm();
+        openQuery(readQueryFromForm(form));
     }
 });
 form.addEventListener('submit', (event) => {
     event.preventDefault();
-    updateFromForm();
+    openQuery(readQueryFromForm(form));
 });
 form.addEventListener('reset', () => {
     if (view.empty.contains(document.activeElement)) {
         queryField.focus();
     }
-    update(DEFAULT_STATE);
+    openQuery(DEFAULT_QUERY);
+});
+view.pagination.addEventListener('click', (event) => {
+    const target = readLinkTarget(event);
+    if (target !== null) {
+        event.preventDefault();
+        title.focus();
+        openQuery(readCatalogQuery(target.searchParams));
+    }
 });
 view.list.addEventListener('click', (event) => handleCatalogClick(event, view.list, view.favorites));
 view.retryButton.addEventListener('click', () => {
     title.focus();
-    updateFromForm();
+    showCatalog(readCatalogQuery(new URLSearchParams(window.location.search)));
 });
-const initialState = parseFilterState(pageUrl.search);
-fillFilterForm(form, initialState);
-update(initialState);
+function showFromAddress() {
+    const query = readCatalogQuery(new URLSearchParams(window.location.search));
+    fillFilterForm(form, query);
+    replaceQuery(query);
+    showCatalog(query);
+}
+window.addEventListener('popstate', showFromAddress);
+showFromAddress();
 //# sourceMappingURL=main.js.map

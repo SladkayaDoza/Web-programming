@@ -1,4 +1,5 @@
 import { HttpError, isTimeoutError, NetworkError, NotFoundError, ParseError } from './errors.js';
+import type { Page } from './types/catalog-query.js';
 
 export interface ErrorInfo {
   message: string;
@@ -11,8 +12,8 @@ export type LoadState<T> =
   | { status: 'empty' }
   | ({ status: 'error' } & ErrorInfo);
 
-export function toListState<T>(items: readonly T[]): LoadState<readonly T[]> {
-  return items.length === 0 ? { status: 'empty' } : { status: 'success', data: items };
+export function toPageState<T>(page: Page<T>): LoadState<Page<T>> {
+  return page.total === 0 ? { status: 'empty' } : { status: 'success', data: page };
 }
 
 export function describeError(error: unknown): ErrorInfo {

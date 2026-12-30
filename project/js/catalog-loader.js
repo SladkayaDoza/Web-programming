@@ -1,20 +1,23 @@
+import { replaceQuery } from './catalog-history.js';
 import { renderCatalogState } from './catalog-view.js';
-import { applyFilters } from './collection.js';
 import { REQUEST_TIMEOUT_MS } from './config.js';
 import { withTimeout } from './latest-request.js';
-import { describeError, toListState } from './load-state.js';
+import { describeError, toPageState } from './load-state.js';
 import { READ_RETRY, retry } from './retry.js';
-export async function loadCatalog(service, view, filter, signal) {
-    renderCatalogState(view, { status: 'loading' }, filter);
+export async function loadCatalog(service, view, query, signal) {
+    renderCatalogState(view, { status: 'loading' }, query);
     try {
-        const items = await retry(() => service.searchItems(filter.query, withTimeout(signal, REQUEST_TIMEOUT_MS)), { ...READ_RETRY, signal });
-        renderCatalogState(view, toListState(applyFilters(items, filter)), filter);
+        const page = await retry(() => service.getPage(query, withTimeout(signal, REQUEST_TIMEOUT_MS)), { ...READ_RETRY, signal });
+        renderCatalogState(view, toPageState(page), query);
+        if (page.page !== query.page) {
+            replaceQuery({ ...query, page: page.page });
+        }
     }
     catch (error) {
         if (signal.aborted) {
             return;
         }
-        renderCatalogState(view, { status: 'error', ...describeError(error) }, filter);
+        renderCatalogState(view, { status: 'error', ...describeError(error) }, query);
         console.error(error);
     }
 }

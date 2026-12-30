@@ -24,7 +24,7 @@
     <p class="site-header__favorites" id="favorites-count" aria-live="polite">У вибраному 0 товарів</p>
     <form class="site-search" action="index.html" method="get" role="search">
       <label class="site-search__label" for="header-query">Пошук товару</label>
-      <input class="form__field site-search__field" id="header-query" name="query" type="search">
+      <input class="form__field site-search__field" id="header-query" name="q" type="search">
       <button class="button" type="submit">Знайти</button>
     </form>
   </header>
@@ -37,7 +37,7 @@
       <form class="filters" id="filters-form" method="get">
         <p class="filters__item">
           <label class="form__label" for="filter-query">Пошук за назвою або описом</label>
-          <input class="form__field" id="filter-query" name="query" type="search">
+          <input class="form__field" id="filter-query" name="q" type="search">
         </p>
         <p class="filters__item">
           <label class="form__label" for="filter-sort">Сортування</label>
@@ -68,7 +68,7 @@
     </section>
 
     <section id="statistics" aria-labelledby="stats-title">
-      <h2 id="stats-title">Статистика</h2>
+      <h2 id="stats-title">Статистика сторінки</h2>
       <dl class="stats" id="stats">
         <div class="stats__item"><dt class="stats__name">Товарів</dt><dd class="stats__value" data-stat="count">-</dd></div>
         <div class="stats__item"><dt class="stats__name">Середня ціна</dt><dd class="stats__value" data-stat="average">-</dd></div>
@@ -92,6 +92,9 @@
         <p id="catalog-error-text"></p>
         <button class="button" id="catalog-retry" type="button">Спробувати ще раз</button>
       </div>
+      <nav class="pagination" id="pagination" aria-label="Сторінки каталогу" hidden>
+        <ul class="pagination__list"></ul>
+      </nav>
       <template id="skeleton-template">
         <li class="catalog__item" aria-hidden="true">
           <div class="card">

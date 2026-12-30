@@ -1,6 +1,6 @@
 import { HttpError, isTimeoutError, NetworkError, NotFoundError, ParseError } from './errors.js';
-export function toListState(items) {
-    return items.length === 0 ? { status: 'empty' } : { status: 'success', data: items };
+export function toPageState(page) {
+    return page.total === 0 ? { status: 'empty' } : { status: 'success', data: page };
 }
 export function describeError(error) {
     if (error instanceof NotFoundError) {

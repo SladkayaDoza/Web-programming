@@ -1,10 +1,12 @@
 import { updateFavoritesCounter } from './actions.js';
 import { renderCatalog, renderSkeletons } from './catalog.js';
+import { buildCatalogUrl } from './catalog-query.js';
 import { calculateStats, countByCategory } from './collection.js';
-import { describeEmptyResult } from './filters.js';
-import { formatItemCount } from './format.js';
+import { categoryLabel, formatItemCount } from './format.js';
 import type { LoadState } from './load-state.js';
+import { renderPagination } from './pagination-view.js';
 import { renderStats } from './stats.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { FilterState } from './types/filter-state.js';
 import type { Product } from './types/product.js';
 
@@ -20,6 +22,26 @@ export interface CatalogView {
   error: HTMLElement;
   errorText: HTMLElement;
   retryButton: HTMLButtonElement;
+  pagination: HTMLElement;
+}
+
+export function describeEmptyResult(state: FilterState): string {
+  const query = state.query.trim();
+  const conditions = [
+    query === '' ? '' : `за запитом "${query}"`,
+    state.category === 'all' ? '' : `у категорії "${categoryLabel(state.category)}"`,
+    state.inStock ? 'серед товарів у наявності' : '',
+  ].filter((condition) => condition !== '');
+  if (conditions.length === 0) {
+    return 'Товарів поки немає';
+  }
+  const message = `${conditions.join(' ')} нічого не знайдено`;
+  return message.charAt(0).toLocaleUpperCase('uk-UA') + message.slice(1);
+}
+
+function describePage({ total, page, pages }: Page<unknown>): string {
+  const count = `Знайдено ${formatItemCount(total)}`;
+  return pages === 1 ? count : `${count}, сторінка ${page} з ${pages}`;
 }
 
 function showItems(view: CatalogView, items: readonly Product[], query: string): void {
@@ -30,12 +52,13 @@ function showItems(view: CatalogView, items: readonly Product[], query: string):
 
 export function renderCatalogState(
   view: CatalogView,
-  state: LoadState<readonly Product[]>,
-  filter: FilterState,
+  state: LoadState<Page<Product>>,
+  query: CatalogQuery,
 ): void {
   view.list.setAttribute('aria-busy', String(state.status === 'loading'));
   view.empty.hidden = state.status !== 'empty';
   view.error.hidden = state.status !== 'error';
+  view.pagination.hidden = state.status === 'empty' || state.status === 'error';
 
   switch (state.status) {
     case 'loading':
@@ -43,16 +66,17 @@ export function renderCatalogState(
       view.status.textContent = 'Завантаження...';
       break;
     case 'success':
-      showItems(view, state.data, filter.query);
-      view.status.textContent = `Знайдено ${formatItemCount(state.data.length)}`;
+      showItems(view, state.data.data, query.query);
+      renderPagination(view.pagination, state.data, (page) => buildCatalogUrl({ ...query, page }, window.location.href));
+      view.status.textContent = describePage(state.data);
       break;
     case 'empty':
-      showItems(view, [], filter.query);
-      view.emptyText.textContent = describeEmptyResult(filter);
+      showItems(view, [], query.query);
+      view.emptyText.textContent = describeEmptyResult(query);
       view.status.textContent = 'Знайдено 0 товарів';
       break;
     case 'error':
-      showItems(view, [], filter.query);
+      showItems(view, [], query.query);
       view.errorText.textContent = state.message;
       view.retryButton.hidden = !state.canRetry;
       view.status.textContent = '';
