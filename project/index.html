@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPRT - каталог спортивних товарів</title>
+  <meta name="description" content="SPRT - мінімагазин спортивних товарів: м'ячі, фітнес, біг. Каталог із цінами, описом і наявністю.">
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-header__name">SPRT</p>
+    <p>Мінімагазин спортивних товарів для дому, залу та вулиці</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#filters">Фільтри</a></li>
+        <li><a href="#author">Про автора</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Каталог спортивних товарів</h1>
+
+    <section id="filters" aria-labelledby="filters-title">
+      <h2 id="filters-title">Фільтри</h2>
+      <form id="filters-form" class="filters" method="get">
+        <p>
+          <label for="filter-query">Пошук за назвою</label>
+          <input id="filter-query" name="query" type="search">
+        </p>
+        <p>
+          <label for="filter-category">Категорія</label>
+          <select id="filter-category" name="category">
+            <option value="all">Усі</option>
+            <option value="balls">М'ячі</option>
+            <option value="fitness">Фітнес</option>
+            <option value="running">Біг</option>
+          </select>
+        </p>
+        <p>
+          <label for="filter-sort">Сортування</label>
+          <select id="filter-sort" name="sort">
+            <option value="title-asc">За назвою</option>
+            <option value="price-asc">Від дешевих до дорогих</option>
+            <option value="price-desc">Від дорогих до дешевих</option>
+            <option value="date-desc">Спочатку нові</option>
+          </select>
+        </p>
+        <p>
+          <input id="filter-in-stock" name="inStock" type="checkbox">
+          <label for="filter-in-stock">Лише в наявності</label>
+        </p>
+        <p>
+          <button type="submit">Застосувати</button>
+          <button type="reset">Скинути</button>
+        </p>
+      </form>
+    </section>
+
+    <section id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Товари</h2>
+      <ul class="catalog">
+        <li>
+          <article class="card" id="item-1">
+            <h3 class="card__title">Футбольний м'яч</h3>
+            <img class="card__image" src="images/football-800.jpg"
+              srcset="images/football-400.jpg 400w, images/football-800.jpg 800w, images/football-1200.jpg 1200w"
+              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" fetchpriority="high"
+              alt="Чорно-білий футбольний м'яч лежить на траві" title="Футбольний м'яч">
+            <p class="card__category">Категорія: м'ячі</p>
+            <p class="card__price">Ціна: <data value="899">899 грн</data></p>
+            <p class="card__date">Додано: <time datetime="2026-10-12">12 жовтня 2026</time></p>
+            <p class="card__description">Класичний м'яч п'ятого розміру для гри на траві та штучному покритті.</p>
+            <p class="card__stock">Є в наявності</p>
+          </article>
+        </li>
+        <li>
+          <article class="card" id="item-2">
+            <h3 class="card__title">Баскетбольний м'яч</h3>
+            <img class="card__image" src="images/basketball-800.jpg"
+              srcset="images/basketball-400.jpg 400w, images/basketball-800.jpg 800w, images/basketball-1200.jpg 1200w"
+              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
+              alt="Помаранчевий баскетбольний м'яч із чорними лініями на білому тлі" title="Баскетбольний м'яч">
+            <p class="card__category">Категорія: м'ячі</p>
+            <p class="card__price">Ціна: <data value="1050">1050 грн</data></p>
+            <p class="card__date">Додано: <time datetime="2026-10-20">20 жовтня 2026</time></p>
+            <p class="card__description">Гумовий м'яч із рельєфною поверхнею, що не ковзає в руках.</p>
+            <p class="card__stock">Є в наявності</p>
+          </article>
+        </li>
+        <li>
+          <article class="card" id="item-3">
+            <h3 class="card__title">Килимок для йоги</h3>
+            <img class="card__image" src="images/yoga-mat-800.jpg"
+              srcset="images/yoga-mat-400.jpg 400w, images/yoga-mat-800.jpg 800w, images/yoga-mat-1200.jpg 1200w"
+              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
+              alt="Різнокольорові килимки для йоги, згорнуті в рулони" title="Килимок для йоги">
+            <p class="card__category">Категорія: фітнес</p>
+            <p class="card__price">Ціна: <data value="650">650 грн</data></p>
+            <p class="card__date">Додано: <time datetime="2026-11-03">3 листопада 2026</time></p>
+            <p class="card__description">М'який неслизький килимок для йоги та розтяжки, є кілька кольорів.</p>
+            <p class="card__stock">Є в наявності</p>
+          </article>
+        </li>
+        <li>
+          <article class="card" id="item-4">
+            <h3 class="card__title">Гантелі 2 по 5 кг</h3>
+            <img class="card__image" src="images/dumbbells-800.jpg"
+              srcset="images/dumbbells-400.jpg 400w, images/dumbbells-800.jpg 800w, images/dumbbells-1200.jpg 1200w"
+              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
+              alt="Дві чорні шестигранні гантелі з металевими ручками" title="Гантелі 2 по 5 кг">
+            <p class="card__category">Категорія: фітнес</p>
+            <p class="card__price">Ціна: <data value="1490">1490 грн</data></p>
+            <p class="card__date">Додано: <time datetime="2026-11-15">15 листопада 2026</time></p>
+            <p class="card__description">Пара гантелей для силових вправ, шестигранна форма не дає їм котитися.</p>
+            <p class="card__stock">Немає в наявності</p>
+          </article>
+        </li>
+        <li>
+          <article class="card" id="item-5">
+            <h3 class="card__title">Скакалка</h3>
+            <img class="card__image" src="images/jump-rope-800.jpg"
+              srcset="images/jump-rope-400.jpg 400w, images/jump-rope-800.jpg 800w, images/jump-rope-1200.jpg 1200w"
+              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
+              alt="Скакалки різних кольорів висять на темній стіні" title="Скакалка">
+            <p class="card__category">Категорія: фітнес</p>
+            <p class="card__price">Ціна: <data value="280">280 грн</data></p>
+            <p class="card__date">Додано: <time datetime="2026-12-01">1 грудня 2026</time></p>
+            <p class="card__description">Легка швидкісна скакалка для розминки та кардіотренувань.</p>
+            <p class="card__stock">Є в наявності</p>
+          </article>
+        </li>
+        <li>
+          <article class="card" id="item-6">
+            <h3 class="card__title">Бігові кросівки</h3>
+            <img class="card__image" src="images/running-shoes-800.jpg"
+              srcset="images/running-shoes-400.jpg 400w, images/running-shoes-800.jpg 800w, images/running-shoes-1200.jpg 1200w"
+              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
+              alt="Пара сіро-блакитних бігових кросівок із помаранчевою підошвою" title="Бігові кросівки">
+            <p class="card__category">Категорія: біг</p>
+            <p class="card__price">Ціна: <data value="3200">3200 грн</data></p>
+            <p class="card__date">Додано: <time datetime="2026-12-10">10 грудня 2026</time></p>
+            <p class="card__description">Кросівки з м'якою підошвою та сітчастим верхом для бігу по асфальту.</p>
+            <p class="card__stock">Є в наявності</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <aside id="author" aria-labelledby="author-title">
+    <h2 id="author-title">Про автора</h2>
+    <p>Мене звати Владислав Мухін, я студент групи ІН-41/2 Сумського державного університету. SPRT - мій навчальний проєкт з курсу "Клієнтські технології Web-програмування".</p>
+  </aside>
+
+  <footer id="contacts">
+    <h2>Контакти</h2>
+    <address>Email: <a href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a></address>
+    <p><small>&copy; 2026 SPRT, Владислав Мухін</small></p>
+  </footer>
+</body>
+</html>
