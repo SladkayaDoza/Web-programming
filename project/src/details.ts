@@ -2,7 +2,7 @@ import { createCard } from './card.js';
 import type { DetailsData } from './details-loader.js';
 import { requireElement } from './dom.js';
 import { categoryLabel, formatDate, formatPrice } from './format.js';
-import { showCardImage } from './image.js';
+import { showPicture } from './image.js';
 import type { Product, ProductVariant } from './types/product.js';
 import type { Review } from './types/review.js';
 
@@ -88,7 +88,7 @@ export function renderDetails(container: HTMLElement, data: DetailsData, templat
   const { item, reviews, related } = data;
   const content = document.importNode(templates.details.content, true);
   requireElement('h1', HTMLHeadingElement, content).textContent = item.title;
-  showCardImage(requireElement('.content__media', HTMLImageElement, content), item);
+  showPicture(requireElement('picture', HTMLPictureElement, content), item);
 
   requireElement('.specs', HTMLDListElement, content).append(
     ...createSpec('Артикул', item.sku),

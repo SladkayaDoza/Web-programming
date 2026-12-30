@@ -1,7 +1,7 @@
 import { createCard } from './card.js';
 import { requireElement } from './dom.js';
 import { categoryLabel, formatDate, formatPrice } from './format.js';
-import { showCardImage } from './image.js';
+import { showPicture } from './image.js';
 const RELATED_LIMIT = 3;
 function createDataElement(value) {
     const element = document.createElement('data');
@@ -68,7 +68,7 @@ export function renderDetails(container, data, templates) {
     const { item, reviews, related } = data;
     const content = document.importNode(templates.details.content, true);
     requireElement('h1', HTMLHeadingElement, content).textContent = item.title;
-    showCardImage(requireElement('.content__media', HTMLImageElement, content), item);
+    showPicture(requireElement('picture', HTMLPictureElement, content), item);
     requireElement('.specs', HTMLDListElement, content).append(...createSpec('Артикул', item.sku), ...createSpec('Категорія', categoryLabel(item.category)), ...createSpec('Ціна', createDataElement(item.price)), ...createSpec('Дата додавання', createTimeElement(item.addedAt)), ...createSpec('Наявність', item.inStock ? 'Є в наявності' : 'Немає в наявності'));
     requireElement('.details__description', HTMLParagraphElement, content).textContent = item.description;
     requireElement('tbody', HTMLTableSectionElement, content).append(...item.variants.map(createVariantRow));

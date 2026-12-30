@@ -1,4 +1,5 @@
-import { buildImagePath, buildSrcset, CARD_SIZES, IMAGE_WIDTHS } from './image-path.js';
+import { requireElement } from './dom.js';
+import { buildImagePath, buildSrcset, CARD_SIZES, IMAGE_WIDTHS, SQUARE_WIDTHS } from './image-path.js';
 import type { Product } from './types/product.js';
 
 type ImageSource = Pick<Product, 'id' | 'image' | 'imageAlt'>;
@@ -32,5 +33,27 @@ export function showCardImage(image: HTMLImageElement, item: ImageSource): void 
     showSingleImage(image, item.image ?? '');
   } else {
     showImageSet(image, set);
+  }
+}
+
+export function showPicture(picture: HTMLPictureElement, item: ImageSource): void {
+  const image = requireElement('img', HTMLImageElement, picture);
+  const wide = requireElement('source[media]', HTMLSourceElement, picture);
+  const square = requireElement('source:not([media])', HTMLSourceElement, picture);
+  const set = findImageSet(item);
+  const showSources = (id: string): void => {
+    wide.srcset = buildSrcset(id, IMAGE_WIDTHS);
+    square.srcset = buildSrcset(`${id}-square`, SQUARE_WIDTHS);
+    picture.prepend(wide, square);
+    image.src = buildImagePath(`${id}-square`, SQUARE_WIDTHS[0]);
+  };
+  image.addEventListener('error', () => showSources(NO_PHOTO), { once: true });
+  image.alt = item.imageAlt ?? 'Фото товару ще не додано';
+  if (set === null) {
+    wide.remove();
+    square.remove();
+    showSingleImage(image, item.image ?? '');
+  } else {
+    showSources(set);
   }
 }

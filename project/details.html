@@ -64,7 +64,9 @@
         </nav>
         <figure class="details__media">
           <picture>
-            <img class="content__media" width="640" height="480" fetchpriority="high" alt="">
+            <source media="(width >= 40rem)" type="image/webp" sizes="(width >= 80rem) 31rem, (width >= 44rem) 50vw, 100vw" width="960" height="720">
+            <source type="image/webp" sizes="100vw" width="480" height="480">
+            <img class="content__media" width="480" height="480" fetchpriority="high" alt="">
           </picture>
         </figure>
         <section class="details__specs" id="characteristics" aria-labelledby="characteristics-title">
@@ -130,7 +132,7 @@
     <template id="skeleton-template">
       <div class="details__main" aria-hidden="true">
         <div class="skeleton skeleton--title"></div>
-        <div class="skeleton skeleton--image details__media"></div>
+        <div class="skeleton skeleton--square details__media"></div>
         <div class="skeleton skeleton--footer details__specs"></div>
       </div>
     </template>

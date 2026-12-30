@@ -881,6 +881,16 @@
     aspect-ratio: 4 / 3;
   }
 
+  .skeleton--square {
+    aspect-ratio: 1;
+  }
+
+  @media (width >= 40rem) {
+    .skeleton--square {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
   .skeleton--footer {
     block-size: 9.0625rem;
   }
