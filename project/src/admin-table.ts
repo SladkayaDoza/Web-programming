@@ -1,7 +1,7 @@
 import { buildPageUrl, categoryLabel, formatPrice } from './format.js';
 import type { Product } from './types/product.js';
 
-function createCell(content: string | HTMLElement): HTMLTableCellElement {
+export function createCell(content: string | HTMLElement): HTMLTableCellElement {
   const cell = document.createElement('td');
   cell.append(content);
   return cell;

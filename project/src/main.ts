@@ -2,6 +2,8 @@ import { pushQuery, replaceQuery } from './catalog-history.js';
 import { loadCatalog } from './catalog-loader.js';
 import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
 import type { CatalogView } from './catalog-view.js';
+import { showCompare } from './compare-view.js';
+import type { CompareView } from './compare-view.js';
 import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
@@ -24,6 +26,14 @@ const nextSignal = createLatestRequest();
 const form = requireElement('#filters-form', HTMLFormElement);
 const queryField = requireElement('#filter-query', HTMLInputElement);
 const title = requireElement('#catalog-title', HTMLHeadingElement);
+const compareView: CompareView = {
+  section: requireElement('#compare', HTMLElement),
+  title: requireElement('#compare-title', HTMLHeadingElement),
+  status: requireElement('#compare-status', HTMLParagraphElement),
+  body: requireElement('#compare-body', HTMLTableSectionElement),
+};
+const lists = setupSiteHeader(() => updateCompare());
+const updateCompare = (): void => void showCompare(service, compareView, lists.compare);
 const view: CatalogView = {
   list: requireElement('#catalog-list', HTMLUListElement),
   cardTemplate: requireElement('#card-template', HTMLTemplateElement),
@@ -36,7 +46,7 @@ const view: CatalogView = {
   errorText: requireElement('#catalog-error-text', HTMLParagraphElement),
   retryButton: requireElement('#catalog-retry', HTMLButtonElement),
   pagination: requireElement('#pagination', HTMLElement),
-  lists: setupSiteHeader(),
+  lists,
 };
 
 let shownAddress = '';
@@ -106,3 +116,4 @@ window.addEventListener('popstate', () => {
   }
 });
 showFromAddress();
+updateCompare();

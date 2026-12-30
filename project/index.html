@@ -252,12 +252,31 @@
               </div>
               <div class="card__actions">
                 <button class="button button--secondary button--small" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+                <button class="button button--secondary button--small" type="button" data-action="compare" aria-pressed="false">Порівняти</button>
                 <button class="button button--secondary button--small" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
               </div>
             </div>
           </article>
         </li>
       </template>
+    </section>
+
+    <section class="table-section content__compare" id="compare" tabindex="0" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title" tabindex="-1">Порівняння товарів</h2>
+      <p id="compare-status" role="status"></p>
+      <table class="table">
+        <caption>Обрані товари, не більше трьох</caption>
+        <thead>
+          <tr>
+            <th scope="col">Назва</th>
+            <th scope="col">Категорія</th>
+            <th class="table__number" scope="col">Ціна</th>
+            <th scope="col">Наявність</th>
+            <th scope="col">Дія</th>
+          </tr>
+        </thead>
+        <tbody id="compare-body"></tbody>
+      </table>
     </section>
   </main>
 

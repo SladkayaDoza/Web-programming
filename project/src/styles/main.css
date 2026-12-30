@@ -515,7 +515,8 @@
       "notice"
       "filters"
       "stats"
-      "list";
+      "list"
+      "compare";
     align-content: start;
     column-gap: var(--space-l);
   }
@@ -527,8 +528,9 @@
         "title title"
         "notice notice"
         "filters stats"
-        "filters list";
-      grid-template-rows: auto auto auto 1fr;
+        "filters list"
+        "filters compare";
+      grid-template-rows: auto auto auto 1fr auto;
     }
   }
 
@@ -550,6 +552,10 @@
 
   .content__list {
     grid-area: list;
+  }
+
+  .content__compare {
+    grid-area: compare;
   }
 
   .details {
@@ -1466,7 +1472,8 @@
     scale: 0.97;
   }
 
-  .button:disabled {
+  .button:disabled,
+  .button[aria-disabled="true"] {
     opacity: 0.6;
     cursor: not-allowed;
   }

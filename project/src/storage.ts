@@ -1,6 +1,7 @@
 export const FAVORITES_KEY = 'sprt:favorites:v1';
 export const COMPARE_KEY = 'sprt:compare:v1';
 export const THEME_KEY = 'sprt:theme:v1';
+export const COMPARE_LIMIT = 3;
 export const THEMES = ['system', 'light', 'dark'] as const;
 
 export type Theme = (typeof THEMES)[number];

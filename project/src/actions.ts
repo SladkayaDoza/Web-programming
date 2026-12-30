@@ -1,9 +1,10 @@
 import { requireClosest, requireElement } from './dom.js';
+import { COMPARE_LIMIT } from './storage.js';
 import type { StoredSet } from './stored-set.js';
-import { readItemId } from './user-lists.js';
+import { isCompareFull, readItemId } from './user-lists.js';
 import type { UserLists } from './user-lists.js';
 
-export const CARD_ACTIONS = ['favorite', 'toggle-description'] as const;
+export const CARD_ACTIONS = ['favorite', 'compare', 'remove', 'toggle-description'] as const;
 
 export type CardAction = (typeof CARD_ACTIONS)[number];
 
@@ -13,6 +14,12 @@ export function isCardAction(value: string | undefined): value is CardAction {
 
 function toggleStored(set: StoredSet, id: string): string {
   return set.toggle(id) ? '' : 'Браузер не дозволяє зберегти вибір, він діє лише на цій сторінці';
+}
+
+function toggleCompare(compare: StoredSet, id: string): string {
+  return isCompareFull(compare) && !compare.getIds().has(id)
+    ? `Порівняти можна не більше ніж ${COMPARE_LIMIT} товари`
+    : toggleStored(compare, id);
 }
 
 function toggleDescription(button: HTMLButtonElement): void {
@@ -27,6 +34,9 @@ function runAction(action: CardAction, button: HTMLButtonElement, lists: UserLis
   switch (action) {
     case 'favorite':
       return toggleStored(lists.favorites, readItemId(button));
+    case 'compare':
+    case 'remove':
+      return toggleCompare(lists.compare, readItemId(button));
     case 'toggle-description':
       toggleDescription(button);
       return '';
