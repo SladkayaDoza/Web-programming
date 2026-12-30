@@ -27,7 +27,7 @@
     </form>
   </header>
 
-  <main class="content prose">
+  <main class="content details prose">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Каталог</a></li>
@@ -47,31 +47,29 @@
       </ul>
     </nav>
 
-    <div class="overview">
-      <figure class="overview__media">
-        <picture>
-          <source type="image/avif" srcset="images/football-800.avif">
-          <source type="image/webp" srcset="images/football-800.webp">
-          <img class="content__media" src="images/football-800.jpg" alt="Чорно-білий футбольний м'яч лежить на траві"
-            width="800" height="600" fetchpriority="high">
-        </picture>
-        <figcaption>Модель класичного забарвлення, розмір 5</figcaption>
-      </figure>
+    <figure class="details__media">
+      <picture>
+        <source type="image/avif" srcset="images/football-800.avif">
+        <source type="image/webp" srcset="images/football-800.webp">
+        <img class="content__media" src="images/football-800.jpg" alt="Чорно-білий футбольний м'яч лежить на траві"
+          width="800" height="600" fetchpriority="high">
+      </picture>
+      <figcaption>Модель класичного забарвлення, розмір 5</figcaption>
+    </figure>
 
-      <section class="overview__specs" id="characteristics" aria-labelledby="characteristics-title">
-        <h2 class="overview__title" id="characteristics-title">Характеристики</h2>
-        <dl class="specs">
-          <dt class="specs__name">Категорія</dt>
-          <dd class="specs__value">М'ячі</dd>
-          <dt class="specs__name">Ціна</dt>
-          <dd class="specs__value"><data value="899">899 грн</data></dd>
-          <dt class="specs__name">Дата додавання</dt>
-          <dd class="specs__value"><time datetime="2026-10-12">12 жовтня 2026</time></dd>
-          <dt class="specs__name">Наявність</dt>
-          <dd class="specs__value">Є в наявності</dd>
-        </dl>
-      </section>
-    </div>
+    <section class="details__specs" id="characteristics" aria-labelledby="characteristics-title">
+      <h2 class="details__title" id="characteristics-title">Характеристики</h2>
+      <dl class="specs">
+        <dt class="specs__name">Категорія</dt>
+        <dd class="specs__value">М'ячі</dd>
+        <dt class="specs__name">Ціна</dt>
+        <dd class="specs__value"><data value="899">899 грн</data></dd>
+        <dt class="specs__name">Дата додавання</dt>
+        <dd class="specs__value"><time datetime="2026-10-12">12 жовтня 2026</time></dd>
+        <dt class="specs__name">Наявність</dt>
+        <dd class="specs__value">Є в наявності</dd>
+      </dl>
+    </section>
 
     <section id="description" aria-labelledby="description-title">
       <h2 id="description-title">Опис</h2>
