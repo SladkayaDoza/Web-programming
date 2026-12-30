@@ -1,4 +1,4 @@
-import { findById } from './collection.js';
+import { lookupItem } from './collection.js';
 import { items } from './data.js';
 import { renderNotFound } from './details.js';
 import { requireElement } from './dom.js';
@@ -9,8 +9,8 @@ import { renderPreview } from './preview.js';
 import { ITEM_RULES } from './validators.js';
 const container = requireElement('#edit-content');
 const breadcrumb = requireElement('.breadcrumbs [aria-current="page"]');
-const item = findById(items, new URLSearchParams(window.location.search).get('id'));
-function setupEditForm() {
+const result = lookupItem(items, new URLSearchParams(window.location.search).get('id'));
+function setupEditForm(item) {
     const form = requireElement('#item-form');
     const summary = requireElement('#item-form-summary');
     const preview = requireElement('#preview');
@@ -41,13 +41,13 @@ function setupEditForm() {
     requireElement('h1').textContent = `Редагування: ${item.title}`;
     fillForm(form, item);
 }
-const title = item === undefined ? 'Позицію не знайдено' : `Редагування: ${item.title}`;
+const title = result.status === 'found' ? `Редагування: ${result.item.title}` : 'Позицію не знайдено';
 document.title = `${title} - SPRT`;
 breadcrumb.textContent = title;
-if (item === undefined) {
-    renderNotFound(container, requireElement('#not-found-template'));
+if (result.status === 'found') {
+    setupEditForm(result.item);
 }
 else {
-    setupEditForm();
+    renderNotFound(container, requireElement('#not-found-template'));
 }
 //# sourceMappingURL=admin-edit-page.js.map

@@ -1,4 +1,3 @@
-import { CATEGORIES } from './types/product.js';
 export function normalize(text) {
     return text.trim().toLocaleLowerCase('uk-UA');
 }
@@ -18,6 +17,10 @@ export function filterByStock(items, onlyInStock) {
 export function findById(items, id) {
     return items.find((item) => item.id === id);
 }
+export function lookupItem(items, id) {
+    const item = id === null ? undefined : findById(items, id);
+    return item === undefined ? { status: 'not-found', id } : { status: 'found', item };
+}
 const collator = new Intl.Collator('uk-UA');
 export function compareByTitle(a, b) {
     return collator.compare(a.title, b.title);
@@ -34,9 +37,8 @@ const COMPARATORS = {
     'price-desc': (a, b) => compareByPriceAsc(b, a),
     'date-desc': compareByDateDesc,
 };
-export const SORT_KEYS = Object.keys(COMPARATORS);
 export function getComparator(sortKey) {
-    return COMPARATORS[sortKey] ?? compareByTitle;
+    return COMPARATORS[sortKey];
 }
 export function applyFilters(items, state) {
     const found = filterByQuery(items, state.query);
@@ -61,11 +63,14 @@ export function calculateStats(items) {
         inStock: result.inStock,
     };
 }
+function createEmptyCounts() {
+    return { balls: 0, fitness: 0, running: 0, swimming: 0 };
+}
 export function countByCategory(items) {
-    const zeros = Object.fromEntries(CATEGORIES.map((category) => [category, 0]));
-    return items.reduce((counts, item) => ({
-        ...counts,
-        [item.category]: counts[item.category] + 1,
-    }), zeros);
+    const counts = createEmptyCounts();
+    for (const item of items) {
+        counts[item.category] += 1;
+    }
+    return counts;
 }
 //# sourceMappingURL=collection.js.map

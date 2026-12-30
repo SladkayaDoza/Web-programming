@@ -4,9 +4,10 @@ import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { items } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { buildFilterUrl, DEFAULT_STATE, describeEmptyResult, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
+import { buildFilterUrl, describeEmptyResult, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
 import { formatItemCount } from './format.js';
 import { renderStats } from './stats.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 

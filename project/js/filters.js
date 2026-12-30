@@ -1,7 +1,6 @@
-import { SORT_KEYS } from './collection.js';
 import { categoryLabel } from './format.js';
+import { DEFAULT_STATE, SORT_KEYS } from './types/filter-state.js';
 import { CATEGORIES } from './types/product.js';
-export const DEFAULT_STATE = { query: '', category: 'all', sort: 'title-asc', inStock: false };
 export function readFilterState(form) {
     const data = new FormData(form);
     return {
