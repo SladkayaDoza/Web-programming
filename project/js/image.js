@@ -1,25 +1,30 @@
-import { buildSrcset } from './format.js';
-const NO_PHOTO = 'images/no-photo-800.jpg';
-function setSource(image, path) {
-    image.srcset = buildSrcset(path);
+import { buildImagePath, buildSrcset, CARD_SIZES, IMAGE_WIDTHS } from './image-path.js';
+const NO_PHOTO = 'no-photo';
+const CARD_WIDTH = 640;
+function findImageSet({ id, image }) {
+    if (image === null) {
+        return NO_PHOTO;
+    }
+    return image === buildImagePath(id, CARD_WIDTH) ? id : null;
+}
+function showImageSet(image, id) {
+    image.srcset = buildSrcset(id, IMAGE_WIDTHS);
+    image.sizes = CARD_SIZES;
+    image.src = buildImagePath(id, CARD_WIDTH);
+}
+function showSingleImage(image, path) {
+    image.removeAttribute('srcset');
     image.src = path;
 }
-export function showImage(image, path, alt) {
-    const sources = image.closest('picture')?.querySelectorAll('source') ?? [];
-    const imagePath = path ?? NO_PHOTO;
-    for (const source of sources) {
-        if (imagePath.endsWith('-800.jpg')) {
-            source.srcset = imagePath.replace('.jpg', source.dataset.extension ?? '.jpg');
-        }
-        else {
-            source.remove();
-        }
+export function showCardImage(image, item) {
+    const set = findImageSet(item);
+    image.addEventListener('error', () => showImageSet(image, NO_PHOTO), { once: true });
+    image.alt = item.imageAlt ?? 'Фото товару ще не додано';
+    if (set === null) {
+        showSingleImage(image, item.image ?? '');
     }
-    image.addEventListener('error', () => {
-        sources.forEach((source) => source.remove());
-        setSource(image, NO_PHOTO);
-    }, { once: true });
-    setSource(image, imagePath);
-    image.alt = alt ?? 'Фото товару ще не додано';
+    else {
+        showImageSet(image, set);
+    }
 }
 //# sourceMappingURL=image.js.map

@@ -78,9 +78,4 @@ export function buildPageUrl(path, params, baseUrl) {
 export function buildDetailsUrl(id, baseUrl) {
     return buildPageUrl('details.html', { id }, baseUrl);
 }
-export function buildSrcset(image) {
-    return [400, 800, 1200]
-        .map((width) => `${image.replace('-800.', `-${width}.`)} ${width}w`)
-        .join(', ');
-}
 //# sourceMappingURL=format.js.map

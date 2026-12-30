@@ -1,7 +1,7 @@
 import { requireElement } from './dom.js';
 import { buildDetailsUrl, categoryLabel, formatDate, formatPrice } from './format.js';
 import { createHighlightedText } from './highlight.js';
-import { showImage } from './image.js';
+import { showCardImage } from './image.js';
 export function createCard(item, template, query = '') {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.catalog__item', HTMLLIElement, fragment);
@@ -13,7 +13,7 @@ export function createCard(item, template, query = '') {
     const link = requireElement('.card__link', HTMLAnchorElement, card);
     link.replaceChildren(...createHighlightedText(item.title, query));
     link.href = detailsUrl;
-    showImage(requireElement('.card__image', HTMLImageElement, card), item.image, item.imageAlt);
+    showCardImage(requireElement('.card__image', HTMLImageElement, card), item);
     const description = requireElement('.card__description', HTMLParagraphElement, card);
     description.id = descriptionId;
     description.textContent = item.description;

@@ -100,9 +100,3 @@ export function buildPageUrl(path: string, params: Record<string, string>, baseU
 export function buildDetailsUrl(id: string, baseUrl: string): string {
   return buildPageUrl('details.html', { id }, baseUrl);
 }
-
-export function buildSrcset(image: string): string {
-  return [400, 800, 1200]
-    .map((width) => `${image.replace('-800.', `-${width}.`)} ${width}w`)
-    .join(', ');
-}

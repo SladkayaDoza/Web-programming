@@ -1,0 +1,10 @@
+export const IMAGE_WIDTHS = [320, 480, 640, 960];
+export const SQUARE_WIDTHS = [480, 720];
+export const CARD_SIZES = '(width >= 64rem) 20rem, (width >= 53rem) 33vw, (width >= 36rem) 50vw, 100vw';
+export function buildImagePath(id, width) {
+    return `images/${encodeURIComponent(id)}-${width}.webp`;
+}
+export function buildSrcset(id, widths) {
+    return widths.map((width) => `${buildImagePath(id, width)} ${width}w`).join(', ');
+}
+//# sourceMappingURL=image-path.js.map

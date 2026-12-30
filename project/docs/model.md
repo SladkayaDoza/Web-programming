@@ -14,7 +14,7 @@
 | `category` | категорія | рядок: `balls`, `fitness`, `running`, `swimming` | `Category` | `select` | обов'язкове, одне зі значень списку | після зміни повторно перевіряється `sku` |
 | `price` | ціна, грн | число | `number` | `input type="number"` | обов'язкове, від 1 до 100000, крок 0.01 | немає |
 | `addedAt` | дата додавання | дата, РРРР-ММ-ДД | `string` | `input type="date"` | обов'язкове, від 2026-01-01 до 2027-12-31 | не пізніше поточної дати |
-| `image` | зображення | файл, у даних - лише шлях до нього в папці `images` або `null` | `string \| null` | `input type="file"` | необов'язкове, JPG, WebP або AVIF | файл має розширення jpg, jpeg, webp або avif |
+| `image` | зображення | файл, у даних - шлях `images/<id>-640.webp`, шлях до окремого файлу або `null` | `string \| null` | `input type="file"` | необов'язкове, JPG, WebP або AVIF | файл має розширення jpg, jpeg, webp або avif |
 | `imageAlt` | опис вмісту зображення | рядок або `null` | `string \| null` | `input type="text"` | до 120 символів | обов'язкове, якщо є зображення |
 | `description` | опис | рядок | `string` | `textarea` | обов'язкове, 10-300 символів | довжина без пробілів на краях |
 | `inStock` | є в наявності | логічний | `boolean` | `input type="checkbox"` | необов'язкове | немає |
