@@ -6,7 +6,8 @@ const priceFormat = new Intl.NumberFormat('uk-UA', {
 const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
 const pluralRules = new Intl.PluralRules('uk-UA');
 
-const CATEGORY_LABELS = { balls: "М'ячі", fitness: 'Фітнес', running: 'Біг' };
+const CATEGORY_LABELS = { balls: "М'ячі", fitness: 'Фітнес', running: 'Біг', swimming: 'Плавання' };
+export const CATEGORIES = Object.keys(CATEGORY_LABELS);
 const ITEM_FORMS = { one: 'товар', few: 'товари', many: 'товарів', other: 'товару' };
 
 export function formatPrice(value) {
