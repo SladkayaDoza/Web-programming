@@ -2,7 +2,7 @@
 
 Назви полів використовуються без змін в атрибутах `name`, у JavaScript, TypeScript та JSON.
 
-Типи описано в `src/types`: `product.ts` і `feedback.ts`. Переліки `CATEGORIES` і `RATINGS` є масивами, з яких виведено типи `Category` і `Rating`.
+Типи описано в `src/types`: `product.ts`, `feedback.ts` і `review.ts`. Переліки `CATEGORIES` і `RATINGS` є масивами, з яких виведено типи `Category` і `Rating`.
 
 ## Товар
 
@@ -41,3 +41,16 @@
 | `usagePlace` | де використовується товар | рядок | `string \| null` | `input` з `datalist` | необов'язкове, до 40 символів | немає |
 | `comment` | коментар | рядок | `string \| null` | `textarea` | необов'язкове, 10-500 символів | довжина без пробілів на краях, якщо заповнено |
 | `consent` | згода з правилами | логічний | `boolean` | `input type="checkbox"` | обов'язкове | немає |
+
+## Опублікований відгук
+
+Показується на сторінці товару, інтерфейс `Review`.
+
+| Поле | Зміст | Тип даних | Тип TypeScript |
+|---|---|---|---|
+| `id` | ідентифікатор | рядок | `string` (`readonly`) |
+| `itemId` | ідентифікатор товару | рядок | `string` |
+| `userName` | ім'я автора | рядок | `string` |
+| `rating` | оцінка | число від 1 до 5 | `Rating` |
+| `comment` | текст відгуку | рядок | `string` |
+| `createdAt` | дата відгуку | дата, РРРР-ММ-ДД | `string` |
