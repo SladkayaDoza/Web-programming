@@ -10,6 +10,7 @@ import { fillFilterForm, readQueryFromForm } from './filter-form.js';
 import { isFormField } from './form-fields.js';
 import { createLatestRequest } from './latest-request.js';
 import { readMockOptions } from './mock-service.js';
+import { showNotice } from './notice.js';
 import { readLinkTarget } from './pagination-view.js';
 import { DEFAULT_QUERY } from './types/catalog-query.js';
 const SEARCH_DELAY_MS = 250;
@@ -76,6 +77,7 @@ view.retryButton.addEventListener('click', () => {
     title.focus();
     showCatalog(readCatalogQuery(new URLSearchParams(window.location.search)));
 });
+showNotice(requireElement('#notice', HTMLParagraphElement));
 function showFromAddress() {
     const query = readCatalogQuery(new URLSearchParams(window.location.search));
     fillFilterForm(form, query);

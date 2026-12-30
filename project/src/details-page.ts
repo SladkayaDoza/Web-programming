@@ -4,6 +4,7 @@ import { showDetailsPage } from './details-view.js';
 import type { DetailsView } from './details-view.js';
 import { requireElement } from './dom.js';
 import { readMockOptions } from './mock-service.js';
+import { showNotice } from './notice.js';
 
 const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
@@ -22,6 +23,8 @@ const view: DetailsView = {
     skeleton: requireElement('#skeleton-template', HTMLTemplateElement),
   },
 };
+showNotice(requireElement('#notice', HTMLParagraphElement));
+
 const showPage = (): void => void showDetailsPage(service, view, pageUrl.searchParams.get('id'));
 
 view.retryButton.addEventListener('click', () => {
