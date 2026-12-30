@@ -25,36 +25,36 @@
 
     <section id="filters" aria-labelledby="filters-title">
       <h2 id="filters-title">Фільтри</h2>
-      <form id="filters-form" class="filters" method="get">
-        <p>
-          <label for="filter-query">Пошук за назвою</label>
-          <input id="filter-query" name="query" type="search">
+      <form class="filters form" id="filters-form" method="get">
+        <p class="form__row">
+          <label class="form__label" for="filter-query">Пошук за назвою</label>
+          <input class="form__field" id="filter-query" name="query" type="search">
         </p>
-        <p>
-          <label for="filter-category">Категорія</label>
-          <select id="filter-category" name="category">
+        <p class="form__row">
+          <label class="form__label" for="filter-category">Категорія</label>
+          <select class="form__field" id="filter-category" name="category">
             <option value="all">Усі</option>
             <option value="balls">М'ячі</option>
             <option value="fitness">Фітнес</option>
             <option value="running">Біг</option>
           </select>
         </p>
-        <p>
-          <label for="filter-sort">Сортування</label>
-          <select id="filter-sort" name="sort">
+        <p class="form__row">
+          <label class="form__label" for="filter-sort">Сортування</label>
+          <select class="form__field" id="filter-sort" name="sort">
             <option value="title-asc">За назвою</option>
             <option value="price-asc">Від дешевих до дорогих</option>
             <option value="price-desc">Від дорогих до дешевих</option>
             <option value="date-desc">Спочатку нові</option>
           </select>
         </p>
-        <p>
-          <input id="filter-in-stock" name="inStock" type="checkbox">
+        <p class="form__row">
+          <input class="form__check" id="filter-in-stock" name="inStock" type="checkbox">
           <label for="filter-in-stock">Лише в наявності</label>
         </p>
-        <p>
-          <button type="submit">Застосувати</button>
-          <button type="reset">Скинути</button>
+        <p class="form__actions">
+          <button class="button" type="submit">Застосувати</button>
+          <button class="button button--secondary" type="reset">Скинути</button>
         </p>
       </form>
     </section>
