@@ -6,7 +6,7 @@ export function validateField(field, rules, context) {
         return nativeMessage;
     }
     for (const rule of rules[field.name] ?? []) {
-        const message = rule(field.value, { ...context, minLength: field.minLength });
+        const message = rule(field.value, context);
         if (message !== '') {
             field.setCustomValidity(message);
             return message;

@@ -2,8 +2,8 @@ import { normalize } from './collection.js';
 import { categoryLabel, minLengthMessage } from './format.js';
 const SKU_PREFIXES = { balls: 'BL', fitness: 'FT', running: 'RN', swimming: 'SW' };
 const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.webp', '.avif'];
-export function validateTrimmedLength(value, { minLength }) {
-    return value !== '' && value.trim().length < minLength ? minLengthMessage(minLength) : '';
+export function validateTrimmedLength(minLength) {
+    return (value) => (value !== '' && value.trim().length < minLength ? minLengthMessage(minLength) : '');
 }
 export function validateTitleUnique(value, { items, currentId }) {
     const title = normalize(value);
@@ -11,10 +11,10 @@ export function validateTitleUnique(value, { items, currentId }) {
     return isDuplicate ? 'Товар із такою назвою вже є в каталозі' : '';
 }
 export function validateSkuPrefix(value, { category }) {
-    const prefix = SKU_PREFIXES[category];
-    return prefix === undefined || value.startsWith(`${prefix}-`)
-        ? ''
-        : `Для категорії "${categoryLabel(category)}" артикул починається з ${prefix}`;
+    if (category === null || value.startsWith(`${SKU_PREFIXES[category]}-`)) {
+        return '';
+    }
+    return `Для категорії "${categoryLabel(category)}" артикул починається з ${SKU_PREFIXES[category]}`;
 }
 export function validateSkuUnique(value, { items, currentId }) {
     const isDuplicate = items.some((item) => item.id !== currentId && item.sku === value);
@@ -33,15 +33,15 @@ export function validateImageAlt(value, { hasImage }) {
     return hasImage && value.trim() === '' ? 'Опишіть, що видно на обраному зображенні' : '';
 }
 export const ITEM_RULES = {
-    title: [validateTrimmedLength, validateTitleUnique],
+    title: [validateTrimmedLength(2), validateTitleUnique],
     sku: [validateSkuPrefix, validateSkuUnique],
     addedAt: [validateNotInFuture],
     image: [validateImageFormat],
     imageAlt: [validateImageAlt],
-    description: [validateTrimmedLength],
+    description: [validateTrimmedLength(10)],
 };
 export const FEEDBACK_RULES = {
-    userName: [validateTrimmedLength],
-    comment: [validateTrimmedLength],
+    userName: [validateTrimmedLength(2)],
+    comment: [validateTrimmedLength(10)],
 };
 //# sourceMappingURL=validators.js.map

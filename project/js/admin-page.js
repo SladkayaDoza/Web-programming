@@ -21,7 +21,7 @@ setupValidation(form, {
         items,
         currentId: null,
         today: toIsoDate(new Date()),
-        category: form.elements.category.value,
+        category: form.elements.category.value || null,
         hasImage: form.elements.image.value !== '',
     }),
     onValid: (formData) => {

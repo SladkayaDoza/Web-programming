@@ -26,7 +26,7 @@ function setupEditForm(item) {
             items,
             currentId: item.id,
             today: toIsoDate(new Date()),
-            category: form.elements.category.value,
+            category: form.elements.category.value || null,
             hasImage: true,
         }),
         onValid: (formData) => {
