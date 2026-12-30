@@ -230,6 +230,11 @@
     text-decoration: none;
   }
 
+  .site-header__favorites {
+    margin-block-end: 0;
+    font-weight: 700;
+  }
+
   .site-search {
     display: flex;
     flex-wrap: wrap;
@@ -580,6 +585,12 @@
     padding-block: var(--space-xs);
   }
 
+  .card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
   .card__stock {
     margin-block-end: 0;
     font-size: var(--font-size-s);
@@ -851,10 +862,29 @@
     background-color: var(--color-surface-alt);
     color: var(--color-accent-hover);
   }
+
+  .button--small {
+    padding: var(--space-xs) var(--space-s);
+    font-size: var(--font-size-s);
+  }
+
+  .button[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .button[aria-expanded="true"] {
+    border-style: dashed;
+    background-color: var(--color-surface-alt);
+  }
 }
 
 /* Допоміжні класи */
 @layer utilities {
+  [hidden] {
+    display: none;
+  }
+
   .prose p,
   .prose li {
     max-inline-size: 65ch;

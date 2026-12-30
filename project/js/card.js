@@ -21,6 +21,7 @@ export function createCard(item, template) {
   const description = card.querySelector('.card__description');
   description.id = descriptionId;
   description.textContent = item.description;
+  card.querySelector('[data-action="toggle-description"]').setAttribute('aria-controls', descriptionId);
 
   const category = card.querySelector('.card__category');
   category.dataset.category = item.category;
