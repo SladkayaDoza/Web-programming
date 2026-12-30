@@ -19,3 +19,7 @@ export async function updateWithTransition(update: () => void): Promise<void> {
   }
   await document.startViewTransition(update).updateCallbackDone;
 }
+
+export function setTransitionName(image: HTMLImageElement, id: string): void {
+  image.style.viewTransitionName = `item-${CSS.escape(id)}`;
+}

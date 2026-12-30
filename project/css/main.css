@@ -64,6 +64,18 @@
   }
 }
 
+/* Перехід між сторінками */
+@view-transition {
+  navigation: auto;
+  types: page;
+}
+
+@layer components {
+  :root:active-view-transition-type(page) {
+    view-transition-name: root;
+  }
+}
+
 /* Скидання */
 @layer reset {
   *,
