@@ -1,3 +1,5 @@
+import { CATEGORIES } from './format.js';
+
 export function normalize(text) {
   return text.trim().toLocaleLowerCase('uk-UA');
 }
@@ -54,4 +56,32 @@ export function applyFilters(items, state) {
   const found = filterByQuery(items, state.query);
   const inCategory = filterByCategory(found, state.category);
   return filterByStock(inCategory, state.inStock).toSorted(getComparator(state.sort));
+}
+
+export function calculateStats(items) {
+  const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, inStock: 0 };
+  const result = items.reduce((acc, item) => ({
+    count: acc.count + 1,
+    total: acc.total + item.price,
+    min: Math.min(acc.min, item.price),
+    max: Math.max(acc.max, item.price),
+    inStock: acc.inStock + Number(item.inStock),
+  }), initial);
+  const isEmpty = result.count === 0;
+
+  return {
+    count: result.count,
+    average: isEmpty ? null : result.total / result.count,
+    min: isEmpty ? null : result.min,
+    max: isEmpty ? null : result.max,
+    inStock: result.inStock,
+  };
+}
+
+export function countByCategory(items) {
+  const zeros = Object.fromEntries(CATEGORIES.map((category) => [category, 0]));
+  return items.reduce((counts, item) => ({
+    ...counts,
+    [item.category]: counts[item.category] + 1,
+  }), zeros);
 }

@@ -3,6 +3,11 @@ const priceFormat = new Intl.NumberFormat('uk-UA', {
   currency: 'UAH',
   trailingZeroDisplay: 'stripIfInteger',
 });
+const roundedPriceFormat = new Intl.NumberFormat('uk-UA', {
+  style: 'currency',
+  currency: 'UAH',
+  maximumFractionDigits: 0,
+});
 const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
 const pluralRules = new Intl.PluralRules('uk-UA');
 
@@ -12,6 +17,10 @@ const ITEM_FORMS = { one: 'товар', few: 'товари', many: 'товарі
 
 export function formatPrice(value) {
   return priceFormat.format(value);
+}
+
+export function formatRoundedPrice(value) {
+  return roundedPriceFormat.format(value);
 }
 
 export function formatDate(isoDate) {
