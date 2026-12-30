@@ -36,7 +36,7 @@
       <h2 id="filters-title">Фільтри</h2>
       <form class="filters" id="filters-form" method="get">
         <p class="filters__item">
-          <label class="form__label" for="filter-query">Пошук за назвою</label>
+          <label class="form__label" for="filter-query">Пошук за назвою або описом</label>
           <input class="form__field" id="filter-query" name="query" type="search">
         </p>
         <p class="filters__item">
@@ -67,8 +67,21 @@
       </form>
     </section>
 
+    <section id="statistics" aria-labelledby="stats-title">
+      <h2 id="stats-title">Статистика</h2>
+      <dl class="stats" id="stats">
+        <div class="stats__item"><dt class="stats__name">Товарів</dt><dd class="stats__value" data-stat="count">-</dd></div>
+        <div class="stats__item"><dt class="stats__name">Середня ціна</dt><dd class="stats__value" data-stat="average">-</dd></div>
+        <div class="stats__item"><dt class="stats__name">Найнижча ціна</dt><dd class="stats__value" data-stat="min">-</dd></div>
+        <div class="stats__item"><dt class="stats__name">Найвища ціна</dt><dd class="stats__value" data-stat="max">-</dd></div>
+        <div class="stats__item"><dt class="stats__name">У наявності</dt><dd class="stats__value" data-stat="inStock">-</dd></div>
+        <div class="stats__item"><dt class="stats__name">За категоріями</dt><dd class="stats__value" data-stat="categories">-</dd></div>
+      </dl>
+    </section>
+
     <section id="catalog" aria-labelledby="catalog-title">
       <h2 id="catalog-title">Товари</h2>
+      <p id="results-count" aria-live="polite"></p>
       <noscript><p>Для перегляду каталогу потрібен JavaScript.</p></noscript>
       <ul class="catalog" id="catalog-list"></ul>
       <template id="card-template">
