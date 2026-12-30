@@ -1,4 +1,6 @@
-export const items = [
+import type { Product } from './types/product.js';
+
+export const items: readonly Product[] = [
   {
     id: 'item-1',
     title: "Футбольний м'яч",
