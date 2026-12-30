@@ -348,6 +348,54 @@
           "price": 3600
         }
       ]
+    },
+    {
+      "id": "item-13",
+      "title": "Окуляри для плавання",
+      "sku": "SW-001",
+      "category": "swimming",
+      "price": 420,
+      "addedAt": "2026-12-27",
+      "image": null,
+      "imageAlt": null,
+      "description": "Окуляри з м'якими силіконовими накладками, які не пропускають воду.",
+      "inStock": true,
+      "variants": [
+        {
+          "name": "Дитячі",
+          "feature": "від 6 до 14 років",
+          "price": 350
+        },
+        {
+          "name": "Дорослі",
+          "feature": "від 14 років",
+          "price": 420
+        }
+      ]
+    },
+    {
+      "id": "item-14",
+      "title": "Шапочка для плавання",
+      "sku": "SW-002",
+      "category": "swimming",
+      "price": 210,
+      "addedAt": "2026-12-28",
+      "image": null,
+      "imageAlt": null,
+      "description": "Силіконова шапочка, яка захищає волосся від води в басейні.",
+      "inStock": false,
+      "variants": [
+        {
+          "name": "Мала",
+          "feature": "обхват голови 50-54 см",
+          "price": 190
+        },
+        {
+          "name": "Велика",
+          "feature": "обхват голови 55-60 см",
+          "price": 210
+        }
+      ]
     }
   ],
   "reviews": [
