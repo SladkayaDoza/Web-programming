@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Адміністрування - SPRT</title>
+  <meta name="description" content="Навчальна сторінка адміністрування каталогу SPRT: таблиця товарів і форма додавання товару.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-header__name">SPRT</p>
+    <p>Мінімагазин спортивних товарів для дому, залу та вулиці</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Адміністрування каталогу</h1>
+    <p>Ця сторінка - навчальна імітація адміністративного інтерфейсу. Вона не захищена: відкрити її може будь-хто, а введені дані ніде не зберігаються.</p>
+
+    <section aria-labelledby="items-title">
+      <h2 id="items-title">Товари каталогу</h2>
+      <p>Поки що всі посилання в таблиці відкривають форму для футбольного м'яча.</p>
+      <table>
+        <caption>Товари каталогу SPRT</caption>
+        <thead>
+          <tr>
+            <th scope="col">Назва</th>
+            <th scope="col">Категорія</th>
+            <th scope="col">Ціна, грн</th>
+            <th scope="col">Наявність</th>
+            <th scope="col">Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Футбольний м'яч</th>
+            <td>м'ячі</td>
+            <td><data value="899">899</data></td>
+            <td>є в наявності</td>
+            <td><a href="admin-edit.html">Редагувати: Футбольний м'яч</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Баскетбольний м'яч</th>
+            <td>м'ячі</td>
+            <td><data value="1050">1050</data></td>
+            <td>є в наявності</td>
+            <td><a href="admin-edit.html">Редагувати: Баскетбольний м'яч</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Килимок для йоги</th>
+            <td>фітнес</td>
+            <td><data value="650">650</data></td>
+            <td>є в наявності</td>
+            <td><a href="admin-edit.html">Редагувати: Килимок для йоги</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Гантелі 2 по 5 кг</th>
+            <td>фітнес</td>
+            <td><data value="1490">1490</data></td>
+            <td>немає в наявності</td>
+            <td><a href="admin-edit.html">Редагувати: Гантелі 2 по 5 кг</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Скакалка</th>
+            <td>фітнес</td>
+            <td><data value="280">280</data></td>
+            <td>є в наявності</td>
+            <td><a href="admin-edit.html">Редагувати: Скакалка</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Бігові кросівки</th>
+            <td>біг</td>
+            <td><data value="3200">3200</data></td>
+            <td>є в наявності</td>
+            <td><a href="admin-edit.html">Редагувати: Бігові кросівки</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="add-title">
+      <h2 id="add-title">Додати товар</h2>
+      <form id="item-form" method="get">
+        <fieldset>
+          <legend>Основні дані</legend>
+          <p>
+            <label for="item-title">Назва</label>
+            <input id="item-title" name="title" type="text" minlength="2" maxlength="60" required>
+          </p>
+          <p>
+            <label for="item-sku">Артикул</label>
+            <input id="item-sku" name="sku" type="text" pattern="[A-Z]{2}-\d{3}" required aria-describedby="item-sku-hint">
+          </p>
+          <p id="item-sku-hint">Дві великі латинські літери, дефіс і три цифри, наприклад BL-001.</p>
+          <p>
+            <label for="item-category">Категорія</label>
+            <select id="item-category" name="category" required>
+              <option value="">Оберіть категорію</option>
+              <option value="balls">М'ячі</option>
+              <option value="fitness">Фітнес</option>
+              <option value="running">Біг</option>
+            </select>
+          </p>
+          <p>
+            <label for="item-price">Ціна, грн</label>
+            <input id="item-price" name="price" type="number" min="1" max="100000" step="0.01" required aria-describedby="item-price-hint">
+          </p>
+          <p id="item-price-hint">Від 1 до 100000 грн, до двох знаків після коми.</p>
+          <p>
+            <label for="item-added-at">Дата додавання</label>
+            <input id="item-added-at" name="addedAt" type="date" min="2026-01-01" max="2027-12-31" required aria-describedby="item-added-at-hint">
+          </p>
+          <p id="item-added-at-hint">Від 1 січня 2026 до 31 грудня 2027.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Опис і наявність</legend>
+          <p>
+            <label for="item-image">Зображення</label>
+            <input id="item-image" name="image" type="file" accept="image/jpeg,image/webp,image/avif" aria-describedby="item-image-hint">
+          </p>
+          <p id="item-image-hint">Файл JPG, WebP або AVIF. Поле необов'язкове.</p>
+          <p>
+            <label for="item-description">Опис</label>
+            <textarea id="item-description" name="description" rows="4" cols="40" maxlength="300" required aria-describedby="item-description-hint"></textarea>
+          </p>
+          <p id="item-description-hint">До 300 символів.</p>
+          <p>
+            <input id="item-in-stock" name="inStock" type="checkbox">
+            <label for="item-in-stock">Є в наявності</label>
+          </p>
+        </fieldset>
+        <p>
+          <button type="submit">Додати</button>
+          <button type="reset">Очистити</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <h2>Контакти</h2>
+    <address>Email: <a href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a></address>
+    <p><a href="admin.html" aria-current="page">Адміністрування</a></p>
+    <p><small>2026 SPRT, Владислав Мухін</small></p>
+  </footer>
+</body>
+</html>
