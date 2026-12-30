@@ -3,9 +3,7 @@ import { parseOptionalNumber, readFile, readText } from './form-values.js';
 import { isCategory } from './guards.js';
 import type { NewProduct, Product } from './types/product.js';
 
-export type ParseResult =
-  | { ok: true; item: NewProduct }
-  | { ok: false; field: keyof NewProduct };
+export type ParseResult = { ok: true; item: NewProduct } | { ok: false; field: keyof NewProduct };
 
 function normalizeSpaces(text: string): string {
   return text.trim().replace(/\s+/g, ' ');
@@ -15,7 +13,10 @@ function toNullable(text: string): string | null {
   return text === '' ? null : text;
 }
 
-export function formDataToItem(data: FormData, current: Pick<Product, 'image' | 'variants'>): ParseResult {
+export function formDataToItem(
+  data: FormData,
+  current: Pick<Product, 'image' | 'variants'>,
+): ParseResult {
   const category = readText(data, 'category');
   if (!isCategory(category)) {
     return { ok: false, field: 'category' };

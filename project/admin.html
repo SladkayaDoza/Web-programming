@@ -1,125 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- include: theme-script.html -->
-  <title>Адміністрування - SPRT</title>
-  <meta name="description" content="Навчальна сторінка адміністрування каталогу SPRT: таблиця товарів і форма додавання товару.">
-  <link rel="canonical" href="https://sladkayadoza.github.io/Web-programming/project/admin.html">
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/src/styles/main.css">
-  <script type="module" src="/src/admin-page.ts"></script>
-</head>
-<body class="page">
-  <!-- include: site-header.html -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- include: theme-script.html -->
+    <title>Адміністрування - SPRT</title>
+    <meta
+      name="description"
+      content="Навчальна сторінка адміністрування каталогу SPRT: таблиця товарів і форма додавання товару."
+    />
+    <link
+      rel="canonical"
+      href="https://sladkayadoza.github.io/Web-programming/project/admin.html"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/admin-page.ts"></script>
+  </head>
+  <body class="page">
+    <!-- include: site-header.html -->
 
-  <main class="content" id="main" tabindex="-1">
-    <h1>Адміністрування каталогу</h1>
-    <p>Ця сторінка - навчальна імітація адміністративного інтерфейсу. Вона не захищена: відкрити її може будь-хто. Зміни зберігає локальний сервер, а в опублікованій версії вони діють лише до переходу на іншу сторінку.</p>
+    <main class="content" id="main" tabindex="-1">
+      <h1>Адміністрування каталогу</h1>
+      <p>
+        Ця сторінка - навчальна імітація адміністративного інтерфейсу. Вона не захищена: відкрити її
+        може будь-хто. Зміни зберігає локальний сервер, а в опублікованій версії вони діють лише до
+        переходу на іншу сторінку.
+      </p>
 
-    <section class="table-section" id="items" tabindex="0" aria-labelledby="items-title" aria-busy="true">
-      <h2 id="items-title">Товари каталогу</h2>
-      <noscript><p>Для перегляду таблиці потрібен JavaScript.</p></noscript>
-      <p class="load-status" id="items-status" role="status"></p>
-      <div class="notice notice--error" id="items-error" role="alert" hidden>
-        <p id="items-error-text"></p>
-        <button class="button" id="items-retry" type="button">Спробувати ще раз</button>
-      </div>
-      <table class="table">
-        <caption>Товари каталогу SPRT</caption>
-        <thead>
-          <tr>
-            <th scope="col">Назва</th>
-            <th scope="col">Категорія</th>
-            <th class="table__number" scope="col">Ціна, грн</th>
-            <th scope="col">Наявність</th>
-            <th scope="col">Дії</th>
-          </tr>
-        </thead>
-        <tbody id="items-table-body"></tbody>
-      </table>
-    </section>
+      <section
+        class="table-section"
+        id="items"
+        tabindex="0"
+        aria-labelledby="items-title"
+        aria-busy="true"
+      >
+        <h2 id="items-title">Товари каталогу</h2>
+        <noscript><p>Для перегляду таблиці потрібен JavaScript.</p></noscript>
+        <p class="load-status" id="items-status" role="status"></p>
+        <div class="notice notice--error" id="items-error" role="alert" hidden>
+          <p id="items-error-text"></p>
+          <button class="button" id="items-retry" type="button">Спробувати ще раз</button>
+        </div>
+        <table class="table">
+          <caption>
+            Товари каталогу SPRT
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Назва</th>
+              <th scope="col">Категорія</th>
+              <th class="table__number" scope="col">Ціна, грн</th>
+              <th scope="col">Наявність</th>
+              <th scope="col">Дії</th>
+            </tr>
+          </thead>
+          <tbody id="items-table-body"></tbody>
+        </table>
+      </section>
 
-    <section aria-labelledby="add-title">
-      <h2 id="add-title">Додати товар</h2>
-      <div class="form__summary" id="item-form-summary" role="group" aria-label="Помилки у формі" tabindex="-1" hidden></div>
-      <form class="form" id="item-form" method="get">
-        <fieldset class="form__fieldset">
-          <legend class="form__legend">Основні дані</legend>
-          <div class="form__row">
-            <label class="form__label" for="item-title">Назва</label>
-            <input class="form__field" id="item-title" name="title" type="text" minlength="2" maxlength="60" required aria-describedby="item-title-error" data-required-message="Введіть назву товару">
-            <p class="form__error" id="item-title-error"></p>
-          </div>
-          <div class="form__row">
-            <label class="form__label" for="item-category">Категорія</label>
-            <select class="form__field" id="item-category" name="category" required aria-describedby="item-category-error" data-required-message="Оберіть категорію">
-              <option value="">Оберіть категорію</option>
-              <option value="balls">М'ячі</option>
-              <option value="fitness">Фітнес</option>
-              <option value="running">Біг</option>
-              <option value="swimming">Плавання</option>
-            </select>
-            <p class="form__error" id="item-category-error"></p>
-          </div>
-          <div class="form__row">
-            <label class="form__label" for="item-sku">Артикул</label>
-            <input class="form__field" id="item-sku" name="sku" type="text" pattern="[A-Z]{2}-\d{3}" required aria-describedby="item-sku-hint item-sku-error" data-required-message="Введіть артикул" data-pattern-message="Введіть дві великі латинські літери, дефіс і три цифри, наприклад BL-013">
-            <p class="form__hint" id="item-sku-hint">Літери категорії, дефіс і три цифри, наприклад BL-013. М'ячі BL, фітнес FT, біг RN, плавання SW.</p>
-            <p class="form__error" id="item-sku-error"></p>
-          </div>
-          <div class="form__row">
-            <label class="form__label" for="item-price">Ціна, грн</label>
-            <input class="form__field" id="item-price" name="price" type="number" min="1" max="100000" step="0.01" required aria-describedby="item-price-hint item-price-error" data-required-message="Введіть ціну">
-            <p class="form__hint" id="item-price-hint">Від 1 до 100000 грн, до двох знаків після коми.</p>
-            <p class="form__error" id="item-price-error"></p>
-          </div>
-          <div class="form__row">
-            <label class="form__label" for="item-added-at">Дата додавання</label>
-            <input class="form__field" id="item-added-at" name="addedAt" type="date" min="2026-01-01" max="2027-12-31" required aria-describedby="item-added-at-hint item-added-at-error" data-required-message="Вкажіть дату додавання">
-            <p class="form__hint" id="item-added-at-hint">Від 1 січня 2026, не пізніше сьогодні.</p>
-            <p class="form__error" id="item-added-at-error"></p>
-          </div>
-        </fieldset>
-        <fieldset class="form__fieldset">
-          <legend class="form__legend">Опис і наявність</legend>
-          <div class="form__row">
-            <label class="form__label" for="item-image">Зображення</label>
-            <input class="form__field" id="item-image" name="image" type="file" accept="image/jpeg,image/webp,image/avif" aria-describedby="item-image-hint item-image-error">
-            <p class="form__hint" id="item-image-hint">Файл JPG, WebP або AVIF з папки images: зберігається лише його назва. Поле необов'язкове.</p>
-            <p class="form__error" id="item-image-error"></p>
-          </div>
-          <div class="form__row">
-            <label class="form__label" for="item-image-alt">Опис зображення</label>
-            <input class="form__field" id="item-image-alt" name="imageAlt" type="text" maxlength="120" aria-describedby="item-image-alt-hint item-image-alt-error">
-            <p class="form__hint" id="item-image-alt-hint">Що видно на фото. Обов'язково, якщо обрано зображення. До 120 символів.</p>
-            <p class="form__error" id="item-image-alt-error"></p>
-          </div>
-          <div class="form__row">
-            <label class="form__label" for="item-description">Опис</label>
-            <textarea class="form__field" id="item-description" name="description" rows="4" cols="40" minlength="10" maxlength="300" required aria-describedby="item-description-hint item-description-error" data-required-message="Введіть опис товару"></textarea>
-            <p class="form__hint" id="item-description-hint">Від 10 до 300 символів.</p>
-            <p class="form__error" id="item-description-error"></p>
-          </div>
-          <div class="form__row">
-            <p class="form__row--check">
-              <input class="form__check" id="item-in-stock" name="inStock" type="checkbox" aria-describedby="item-in-stock-error">
-              <label for="item-in-stock">Є в наявності</label>
-            </p>
-            <p class="form__error" id="item-in-stock-error"></p>
-          </div>
-        </fieldset>
-        <p class="form__actions">
-          <button class="button" type="submit">Додати</button>
-          <button class="button button--secondary" type="reset">Очистити</button>
-        </p>
-      </form>
-      <p class="form__status" id="item-form-status" role="status" tabindex="-1"></p>
-    </section>
-  </main>
+      <section aria-labelledby="add-title">
+        <h2 id="add-title">Додати товар</h2>
+        <div
+          class="form__summary"
+          id="item-form-summary"
+          role="group"
+          aria-label="Помилки у формі"
+          tabindex="-1"
+          hidden
+        ></div>
+        <form class="form" id="item-form" method="get">
+          <fieldset class="form__fieldset">
+            <legend class="form__legend">Основні дані</legend>
+            <div class="form__row">
+              <label class="form__label" for="item-title">Назва</label>
+              <input
+                class="form__field"
+                id="item-title"
+                name="title"
+                type="text"
+                minlength="2"
+                maxlength="60"
+                required
+                aria-describedby="item-title-error"
+                data-required-message="Введіть назву товару"
+              />
+              <p class="form__error" id="item-title-error"></p>
+            </div>
+            <div class="form__row">
+              <label class="form__label" for="item-category">Категорія</label>
+              <select
+                class="form__field"
+                id="item-category"
+                name="category"
+                required
+                aria-describedby="item-category-error"
+                data-required-message="Оберіть категорію"
+              >
+                <option value="">Оберіть категорію</option>
+                <option value="balls">М'ячі</option>
+                <option value="fitness">Фітнес</option>
+                <option value="running">Біг</option>
+                <option value="swimming">Плавання</option>
+              </select>
+              <p class="form__error" id="item-category-error"></p>
+            </div>
+            <div class="form__row">
+              <label class="form__label" for="item-sku">Артикул</label>
+              <input
+                class="form__field"
+                id="item-sku"
+                name="sku"
+                type="text"
+                pattern="[A-Z]{2}-\d{3}"
+                required
+                aria-describedby="item-sku-hint item-sku-error"
+                data-required-message="Введіть артикул"
+                data-pattern-message="Введіть дві великі латинські літери, дефіс і три цифри, наприклад BL-013"
+              />
+              <p class="form__hint" id="item-sku-hint">
+                Літери категорії, дефіс і три цифри, наприклад BL-013. М'ячі BL, фітнес FT, біг RN,
+                плавання SW.
+              </p>
+              <p class="form__error" id="item-sku-error"></p>
+            </div>
+            <div class="form__row">
+              <label class="form__label" for="item-price">Ціна, грн</label>
+              <input
+                class="form__field"
+                id="item-price"
+                name="price"
+                type="number"
+                min="1"
+                max="100000"
+                step="0.01"
+                required
+                aria-describedby="item-price-hint item-price-error"
+                data-required-message="Введіть ціну"
+              />
+              <p class="form__hint" id="item-price-hint">
+                Від 1 до 100000 грн, до двох знаків після коми.
+              </p>
+              <p class="form__error" id="item-price-error"></p>
+            </div>
+            <div class="form__row">
+              <label class="form__label" for="item-added-at">Дата додавання</label>
+              <input
+                class="form__field"
+                id="item-added-at"
+                name="addedAt"
+                type="date"
+                min="2026-01-01"
+                max="2027-12-31"
+                required
+                aria-describedby="item-added-at-hint item-added-at-error"
+                data-required-message="Вкажіть дату додавання"
+              />
+              <p class="form__hint" id="item-added-at-hint">
+                Від 1 січня 2026, не пізніше сьогодні.
+              </p>
+              <p class="form__error" id="item-added-at-error"></p>
+            </div>
+          </fieldset>
+          <fieldset class="form__fieldset">
+            <legend class="form__legend">Опис і наявність</legend>
+            <div class="form__row">
+              <label class="form__label" for="item-image">Зображення</label>
+              <input
+                class="form__field"
+                id="item-image"
+                name="image"
+                type="file"
+                accept="image/jpeg,image/webp,image/avif"
+                aria-describedby="item-image-hint item-image-error"
+              />
+              <p class="form__hint" id="item-image-hint">
+                Файл JPG, WebP або AVIF з папки images: зберігається лише його назва. Поле
+                необов'язкове.
+              </p>
+              <p class="form__error" id="item-image-error"></p>
+            </div>
+            <div class="form__row">
+              <label class="form__label" for="item-image-alt">Опис зображення</label>
+              <input
+                class="form__field"
+                id="item-image-alt"
+                name="imageAlt"
+                type="text"
+                maxlength="120"
+                aria-describedby="item-image-alt-hint item-image-alt-error"
+              />
+              <p class="form__hint" id="item-image-alt-hint">
+                Що видно на фото. Обов'язково, якщо обрано зображення. До 120 символів.
+              </p>
+              <p class="form__error" id="item-image-alt-error"></p>
+            </div>
+            <div class="form__row">
+              <label class="form__label" for="item-description">Опис</label>
+              <textarea
+                class="form__field"
+                id="item-description"
+                name="description"
+                rows="4"
+                cols="40"
+                minlength="10"
+                maxlength="300"
+                required
+                aria-describedby="item-description-hint item-description-error"
+                data-required-message="Введіть опис товару"
+              ></textarea>
+              <p class="form__hint" id="item-description-hint">Від 10 до 300 символів.</p>
+              <p class="form__error" id="item-description-error"></p>
+            </div>
+            <div class="form__row">
+              <p class="form__row--check">
+                <input
+                  class="form__check"
+                  id="item-in-stock"
+                  name="inStock"
+                  type="checkbox"
+                  aria-describedby="item-in-stock-error"
+                />
+                <label for="item-in-stock">Є в наявності</label>
+              </p>
+              <p class="form__error" id="item-in-stock-error"></p>
+            </div>
+          </fieldset>
+          <p class="form__actions">
+            <button class="button" type="submit">Додати</button>
+            <button class="button button--secondary" type="reset">Очистити</button>
+          </p>
+        </form>
+        <p class="form__status" id="item-form-status" role="status" tabindex="-1"></p>
+      </section>
+    </main>
 
-  <!-- include: site-footer.html -->
-</body>
+    <!-- include: site-footer.html -->
+  </body>
 </html>

@@ -21,7 +21,12 @@ const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZon
 const pluralRules = new Intl.PluralRules('uk-UA');
 
 const ITEM_FORMS: PluralForms = { one: 'товар', few: 'товари', many: 'товарів', other: 'товару' };
-const SYMBOL_FORMS: PluralForms = { one: 'символ', few: 'символи', many: 'символів', other: 'символу' };
+const SYMBOL_FORMS: PluralForms = {
+  one: 'символ',
+  few: 'символи',
+  many: 'символів',
+  other: 'символу',
+};
 
 export function formatPrice(value: number): string {
   return priceFormat.format(value);
@@ -84,7 +89,11 @@ export function categoryLabel(category: Category): string {
 
 const DEBUG_PARAMS = ['source', 'delay', 'failureRate'];
 
-export function buildPageUrl(path: string, params: Record<string, string>, baseUrl: string): string {
+export function buildPageUrl(
+  path: string,
+  params: Record<string, string>,
+  baseUrl: string,
+): string {
   const url = new URL(path, baseUrl);
   for (const [name, value] of new URL(baseUrl).searchParams) {
     if (DEBUG_PARAMS.includes(name)) {

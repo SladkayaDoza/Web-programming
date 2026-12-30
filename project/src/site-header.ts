@@ -17,14 +17,21 @@ export function setupSiteHeader(onCompareChange: () => void = () => {}): UserLis
   };
   const lists: UserLists = {
     favorites: createStoredSet(storage, FAVORITES_KEY, showLists),
-    compare: createStoredSet(storage, COMPARE_KEY, () => {
-      showLists();
-      onCompareChange();
-    }, COMPARE_LIMIT),
+    compare: createStoredSet(
+      storage,
+      COMPARE_KEY,
+      () => {
+        showLists();
+        onCompareChange();
+      },
+      COMPARE_LIMIT,
+    ),
   };
 
   setupThemeSwitch(requireElement('#theme-switch', HTMLFieldSetElement), storage);
-  document.addEventListener('click', (event) => { handleActionClick(event, lists, status); });
+  document.addEventListener('click', (event) => {
+    handleActionClick(event, lists, status);
+  });
   showLists();
   return lists;
 }

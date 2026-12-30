@@ -13,11 +13,19 @@ import type { ProductService } from './product-service.js';
 import { READ_RETRY, retry } from './retry.js';
 import type { Product } from './types/product.js';
 
-function setupEditor(service: ProductService, view: EditView, item: Product, items: readonly Product[]): void {
+function setupEditor(
+  service: ProductService,
+  view: EditView,
+  item: Product,
+  items: readonly Product[],
+): void {
   const { form, formStatus, dialog } = view;
   let current = item;
 
-  async function runAction(pendingText: string, action: (signal: AbortSignal) => Promise<string>): Promise<void> {
+  async function runAction(
+    pendingText: string,
+    action: (signal: AbortSignal) => Promise<string>,
+  ): Promise<void> {
     await runFormAction(form, formStatus, pendingText, async () => {
       try {
         return await action(AbortSignal.timeout(REQUEST_TIMEOUT_MS));
@@ -74,7 +82,11 @@ function setupEditor(service: ProductService, view: EditView, item: Product, ite
   });
 }
 
-export async function showEditPage(service: ProductService, view: EditView, id: string | null): Promise<void> {
+export async function showEditPage(
+  service: ProductService,
+  view: EditView,
+  id: string | null,
+): Promise<void> {
   if (id === null) {
     renderEditState(view, { status: 'empty' });
     return;

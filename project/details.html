@@ -1,212 +1,352 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- include: theme-script.html -->
-  <title>Товар каталогу SPRT: ціна, опис і варіанти</title>
-  <meta name="description" content="Сторінка товару SPRT: фото, ціна, наявність, характеристики, порівняння варіантів і форма відгуку.">
-  <link rel="canonical" href="https://sladkayadoza.github.io/Web-programming/project/details.html">
-  <meta property="og:title" content="Товар каталогу SPRT: ціна, опис і варіанти">
-  <meta property="og:description" content="Сторінка товару SPRT: фото, ціна, наявність, характеристики, порівняння варіантів і форма відгуку.">
-  <meta property="og:image" content="https://sladkayadoza.github.io/Web-programming/project/images/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sladkayadoza.github.io/Web-programming/project/details.html">
-  <meta property="og:locale" content="uk_UA">
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/src/styles/main.css">
-  <script type="module" src="/src/details-page.ts"></script>
-  <script type="module" src="/src/feedback.ts"></script>
-</head>
-<body class="page">
-  <!-- include: site-header.html -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- include: theme-script.html -->
+    <title>Товар каталогу SPRT: ціна, опис і варіанти</title>
+    <meta
+      name="description"
+      content="Сторінка товару SPRT: фото, ціна, наявність, характеристики, порівняння варіантів і форма відгуку."
+    />
+    <link
+      rel="canonical"
+      href="https://sladkayadoza.github.io/Web-programming/project/details.html"
+    />
+    <meta property="og:title" content="Товар каталогу SPRT: ціна, опис і варіанти" />
+    <meta
+      property="og:description"
+      content="Сторінка товару SPRT: фото, ціна, наявність, характеристики, порівняння варіантів і форма відгуку."
+    />
+    <meta
+      property="og:image"
+      content="https://sladkayadoza.github.io/Web-programming/project/images/og-cover.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://sladkayadoza.github.io/Web-programming/project/details.html"
+    />
+    <meta property="og:locale" content="uk_UA" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/details-page.ts"></script>
+    <script type="module" src="/src/feedback.ts"></script>
+  </head>
+  <body class="page">
+    <!-- include: site-header.html -->
 
-  <main class="content prose" id="main" tabindex="-1">
-    <nav class="breadcrumbs" aria-label="Хлібні крихти">
-      <ol class="breadcrumbs__list">
-        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Каталог</a></li>
-        <li class="breadcrumbs__item" aria-current="page">Товар</li>
-      </ol>
-    </nav>
+    <main class="content prose" id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item">
+            <a class="breadcrumbs__link" href="index.html">Каталог</a>
+          </li>
+          <li class="breadcrumbs__item" aria-current="page">Товар</li>
+        </ol>
+      </nav>
 
-    <p class="form__status" id="notice" role="status"></p>
-    <noscript><p>Для перегляду товару потрібен JavaScript.</p></noscript>
-    <p class="load-status" id="details-status" role="status"></p>
-    <div class="details" id="details-content" tabindex="-1" aria-busy="true">
-      <div class="details__main">
-        <h1>Товар каталогу SPRT</h1>
-        <div class="skeleton skeleton--square details__media" aria-hidden="true"></div>
-        <div class="skeleton skeleton--footer details__specs" aria-hidden="true"></div>
+      <p class="form__status" id="notice" role="status"></p>
+      <noscript><p>Для перегляду товару потрібен JavaScript.</p></noscript>
+      <p class="load-status" id="details-status" role="status"></p>
+      <div class="details" id="details-content" tabindex="-1" aria-busy="true">
+        <div class="details__main">
+          <h1>Товар каталогу SPRT</h1>
+          <div class="skeleton skeleton--square details__media" aria-hidden="true"></div>
+          <div class="skeleton skeleton--footer details__specs" aria-hidden="true"></div>
+        </div>
       </div>
-    </div>
-    <div class="notice notice--error" id="details-error" role="alert" hidden>
-      <h1>Не вдалося завантажити товар</h1>
-      <p id="details-error-text"></p>
-      <button class="button" id="details-retry" type="button">Спробувати ще раз</button>
-      <p><a class="content__link" href="index.html">Перейти до каталогу</a></p>
-    </div>
-
-    <template id="details-template">
-      <div class="details__main">
-        <h1></h1>
-        <p class="details__actions">
-          <button class="button button--secondary button--small" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
-          <button class="button button--secondary button--small" type="button" data-action="compare" aria-pressed="false">Порівняти</button>
-        </p>
-        <nav class="page-nav" aria-label="На цій сторінці">
-          <p class="page-nav__title">На цій сторінці:</p>
-          <ul class="page-nav__list">
-            <li class="page-nav__item"><a class="page-nav__link" href="#characteristics">Характеристики</a></li>
-            <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
-            <li class="page-nav__item"><a class="page-nav__link" href="#variants">Порівняння варіантів</a></li>
-            <li class="page-nav__item"><a class="page-nav__link" href="#reviews">Відгуки</a></li>
-            <li class="page-nav__item"><a class="page-nav__link" href="#feedback">Залишити відгук</a></li>
-          </ul>
-        </nav>
-        <figure class="details__media">
-          <picture>
-            <source media="(width >= 40rem)" type="image/webp" sizes="(width >= 80rem) 31rem, (width >= 44rem) 50vw, calc(100vw - 2rem)" width="960" height="720">
-            <source type="image/webp" sizes="calc(100vw - 2rem)" width="480" height="480">
-            <img class="content__media" width="480" height="480" fetchpriority="high" alt="">
-          </picture>
-        </figure>
-        <section class="details__specs" id="characteristics" aria-labelledby="characteristics-title">
-          <h2 class="details__title" id="characteristics-title">Характеристики</h2>
-          <dl class="specs"></dl>
-        </section>
-        <section id="description" aria-labelledby="description-title">
-          <h2 id="description-title">Опис</h2>
-          <p class="details__description"></p>
-        </section>
-        <section class="table-section" id="variants" tabindex="0" aria-labelledby="variants-title">
-          <h2 id="variants-title">Порівняння варіантів</h2>
-          <table class="table">
-            <caption>Варіанти товару та їхні ціни</caption>
-            <thead>
-              <tr>
-                <th scope="col">Варіант</th>
-                <th scope="col">Особливість</th>
-                <th class="table__number" scope="col">Ціна</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </section>
-        <section id="reviews" aria-labelledby="reviews-title">
-          <h2 id="reviews-title">Відгуки</h2>
-          <p class="reviews__status"></p>
-          <ul class="reviews__list"></ul>
-        </section>
+      <div class="notice notice--error" id="details-error" role="alert" hidden>
+        <h1>Не вдалося завантажити товар</h1>
+        <p id="details-error-text"></p>
+        <button class="button" id="details-retry" type="button">Спробувати ще раз</button>
+        <p><a class="content__link" href="index.html">Перейти до каталогу</a></p>
       </div>
-      <section class="details__related" id="related" aria-labelledby="related-title">
-        <h2 id="related-title">Схожі товари</h2>
-        <ul class="catalog"></ul>
-      </section>
-    </template>
 
-    <template id="card-template">
-      <li class="catalog__item">
-        <article class="card">
-          <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
-          <img class="card__image" width="640" height="480" loading="lazy" alt="">
-          <p class="card__description" hidden></p>
-          <div class="card__footer">
-            <div class="card__meta">
-              <p class="card__category"></p>
-              <p class="card__stock"></p>
-            </div>
-            <p class="card__date">Додано: <time datetime="2026-01-01"></time></p>
-            <div class="card__summary">
-              <p class="card__price">Ціна: <data class="card__value" value=""></data></p>
-              <a class="card__more" href="details.html">Докладніше</a>
-            </div>
-          </div>
-        </article>
-      </li>
-    </template>
-
-    <template id="not-found-template">
-      <h1>Позицію не знайдено</h1>
-      <p>Можливо, адресу введено з помилкою або товар прибрано з каталогу. <a href="index.html">Перейти до каталогу</a></p>
-    </template>
-
-    <template id="skeleton-template">
-      <div class="details__main">
-        <h1>Товар каталогу SPRT</h1>
-        <div class="skeleton skeleton--square details__media" aria-hidden="true"></div>
-        <div class="skeleton skeleton--footer details__specs" aria-hidden="true"></div>
-      </div>
-    </template>
-
-    <section id="feedback" hidden aria-labelledby="feedback-title">
-      <h2 id="feedback-title">Залишити відгук</h2>
-      <p>Форма навчальна: відгук ніде не зберігається.</p>
-      <div class="form__summary" id="feedback-form-summary" role="group" aria-label="Помилки у формі" tabindex="-1" hidden></div>
-      <form class="form" id="feedback-form" method="get">
-        <div class="form__row">
-          <label class="form__label" for="feedback-user-name">Ім'я</label>
-          <input class="form__field" id="feedback-user-name" name="userName" type="text" minlength="2" maxlength="50" autocomplete="name" required aria-describedby="feedback-user-name-error" data-required-message="Введіть ім'я">
-          <p class="form__error" id="feedback-user-name-error"></p>
-        </div>
-        <div class="form__row">
-          <label class="form__label" for="feedback-email">Електронна пошта</label>
-          <input class="form__field" id="feedback-email" name="email" type="email" autocomplete="email" required aria-describedby="feedback-email-error" data-required-message="Введіть електронну пошту">
-          <p class="form__error" id="feedback-email-error"></p>
-        </div>
-        <div class="form__row">
-          <label class="form__label" for="feedback-phone">Телефон</label>
-          <input class="form__field" id="feedback-phone" name="phone" type="tel" pattern="\+380\d{9}" autocomplete="tel" aria-describedby="feedback-phone-hint feedback-phone-error" data-pattern-message="Введіть номер у форматі +380501234567">
-          <p class="form__hint" id="feedback-phone-hint">Необов'язково. Формат: +380 і дев'ять цифр, наприклад +380501234567.</p>
-          <p class="form__error" id="feedback-phone-error"></p>
-        </div>
-        <fieldset class="form__fieldset form__options" role="radiogroup" aria-describedby="feedback-rating-error">
-          <legend class="form__legend">Оцінка</legend>
-          <label class="form__option"><input id="feedback-rating" type="radio" name="rating" value="1" required data-required-message="Оберіть оцінку"> 1</label>
-          <label class="form__option"><input type="radio" name="rating" value="2"> 2</label>
-          <label class="form__option"><input type="radio" name="rating" value="3"> 3</label>
-          <label class="form__option"><input type="radio" name="rating" value="4"> 4</label>
-          <label class="form__option"><input type="radio" name="rating" value="5"> 5</label>
-          <p class="form__error" id="feedback-rating-error"></p>
-        </fieldset>
-        <div class="form__row">
-          <label class="form__label" for="feedback-usage-place">Де ви користуєтеся товаром</label>
-          <input class="form__field" id="feedback-usage-place" name="usagePlace" type="text" list="usage-places" maxlength="40" aria-describedby="feedback-usage-place-hint feedback-usage-place-error">
-          <datalist id="usage-places">
-            <option value="Вдома"></option>
-            <option value="Стадіон"></option>
-            <option value="Шкільний майданчик"></option>
-            <option value="Двір"></option>
-            <option value="Спортзал"></option>
-          </datalist>
-          <p class="form__hint" id="feedback-usage-place-hint">Необов'язково. Оберіть зі списку або введіть своє місце.</p>
-          <p class="form__error" id="feedback-usage-place-error"></p>
-        </div>
-        <div class="form__row">
-          <label class="form__label" for="feedback-comment">Коментар</label>
-          <textarea class="form__field" id="feedback-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500" aria-describedby="feedback-comment-hint feedback-comment-error"></textarea>
-          <p class="form__hint" id="feedback-comment-hint">Необов'язково. Від 10 до 500 символів.</p>
-          <p class="form__error" id="feedback-comment-error"></p>
-        </div>
-        <div class="form__row">
-          <p class="form__row--check">
-            <input class="form__check" id="feedback-consent" name="consent" type="checkbox" required aria-describedby="feedback-consent-hint feedback-consent-error" data-required-message="Погодьтеся з правилами публікації, щоб надіслати відгук">
-            <label for="feedback-consent">Погоджуюся з правилами публікації відгуків</label>
+      <template id="details-template">
+        <div class="details__main">
+          <h1></h1>
+          <p class="details__actions">
+            <button
+              class="button button--secondary button--small"
+              type="button"
+              data-action="favorite"
+              aria-pressed="false"
+            >
+              У вибране
+            </button>
+            <button
+              class="button button--secondary button--small"
+              type="button"
+              data-action="compare"
+              aria-pressed="false"
+            >
+              Порівняти
+            </button>
           </p>
-          <p class="form__hint" id="feedback-consent-hint">Правила: без образ, реклами та чужих персональних даних.</p>
-          <p class="form__error" id="feedback-consent-error"></p>
+          <nav class="page-nav" aria-label="На цій сторінці">
+            <p class="page-nav__title">На цій сторінці:</p>
+            <ul class="page-nav__list">
+              <li class="page-nav__item">
+                <a class="page-nav__link" href="#characteristics">Характеристики</a>
+              </li>
+              <li class="page-nav__item"><a class="page-nav__link" href="#description">Опис</a></li>
+              <li class="page-nav__item">
+                <a class="page-nav__link" href="#variants">Порівняння варіантів</a>
+              </li>
+              <li class="page-nav__item"><a class="page-nav__link" href="#reviews">Відгуки</a></li>
+              <li class="page-nav__item">
+                <a class="page-nav__link" href="#feedback">Залишити відгук</a>
+              </li>
+            </ul>
+          </nav>
+          <figure class="details__media">
+            <picture>
+              <source
+                media="(width >= 40rem)"
+                type="image/webp"
+                sizes="(width >= 80rem) 31rem, (width >= 44rem) 50vw, calc(100vw - 2rem)"
+                width="960"
+                height="720"
+              />
+              <source type="image/webp" sizes="calc(100vw - 2rem)" width="480" height="480" />
+              <img class="content__media" width="480" height="480" fetchpriority="high" alt="" />
+            </picture>
+          </figure>
+          <section
+            class="details__specs"
+            id="characteristics"
+            aria-labelledby="characteristics-title"
+          >
+            <h2 class="details__title" id="characteristics-title">Характеристики</h2>
+            <dl class="specs"></dl>
+          </section>
+          <section id="description" aria-labelledby="description-title">
+            <h2 id="description-title">Опис</h2>
+            <p class="details__description"></p>
+          </section>
+          <section
+            class="table-section"
+            id="variants"
+            tabindex="0"
+            aria-labelledby="variants-title"
+          >
+            <h2 id="variants-title">Порівняння варіантів</h2>
+            <table class="table">
+              <caption>
+                Варіанти товару та їхні ціни
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Варіант</th>
+                  <th scope="col">Особливість</th>
+                  <th class="table__number" scope="col">Ціна</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+          <section id="reviews" aria-labelledby="reviews-title">
+            <h2 id="reviews-title">Відгуки</h2>
+            <p class="reviews__status"></p>
+            <ul class="reviews__list"></ul>
+          </section>
         </div>
-        <p class="form__actions">
-          <button class="button" type="submit">Надіслати відгук</button>
-        </p>
-      </form>
-      <p class="form__status" id="feedback-status" aria-live="polite"></p>
-      <p><a class="content__link" href="index.html">Повернутися до каталогу</a></p>
-    </section>
-  </main>
+        <section class="details__related" id="related" aria-labelledby="related-title">
+          <h2 id="related-title">Схожі товари</h2>
+          <ul class="catalog"></ul>
+        </section>
+      </template>
 
-  <!-- include: site-footer.html -->
-</body>
+      <template id="card-template">
+        <li class="catalog__item">
+          <article class="card">
+            <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
+            <img class="card__image" width="640" height="480" loading="lazy" alt="" />
+            <p class="card__description" hidden></p>
+            <div class="card__footer">
+              <div class="card__meta">
+                <p class="card__category"></p>
+                <p class="card__stock"></p>
+              </div>
+              <p class="card__date">Додано: <time datetime="2026-01-01"></time></p>
+              <div class="card__summary">
+                <p class="card__price">Ціна: <data class="card__value" value=""></data></p>
+                <a class="card__more" href="details.html">Докладніше</a>
+              </div>
+            </div>
+          </article>
+        </li>
+      </template>
+
+      <template id="not-found-template">
+        <h1>Позицію не знайдено</h1>
+        <p>
+          Можливо, адресу введено з помилкою або товар прибрано з каталогу.
+          <a href="index.html">Перейти до каталогу</a>
+        </p>
+      </template>
+
+      <template id="skeleton-template">
+        <div class="details__main">
+          <h1>Товар каталогу SPRT</h1>
+          <div class="skeleton skeleton--square details__media" aria-hidden="true"></div>
+          <div class="skeleton skeleton--footer details__specs" aria-hidden="true"></div>
+        </div>
+      </template>
+
+      <section id="feedback" hidden aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Залишити відгук</h2>
+        <p>Форма навчальна: відгук ніде не зберігається.</p>
+        <div
+          class="form__summary"
+          id="feedback-form-summary"
+          role="group"
+          aria-label="Помилки у формі"
+          tabindex="-1"
+          hidden
+        ></div>
+        <form class="form" id="feedback-form" method="get">
+          <div class="form__row">
+            <label class="form__label" for="feedback-user-name">Ім'я</label>
+            <input
+              class="form__field"
+              id="feedback-user-name"
+              name="userName"
+              type="text"
+              minlength="2"
+              maxlength="50"
+              autocomplete="name"
+              required
+              aria-describedby="feedback-user-name-error"
+              data-required-message="Введіть ім'я"
+            />
+            <p class="form__error" id="feedback-user-name-error"></p>
+          </div>
+          <div class="form__row">
+            <label class="form__label" for="feedback-email">Електронна пошта</label>
+            <input
+              class="form__field"
+              id="feedback-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-describedby="feedback-email-error"
+              data-required-message="Введіть електронну пошту"
+            />
+            <p class="form__error" id="feedback-email-error"></p>
+          </div>
+          <div class="form__row">
+            <label class="form__label" for="feedback-phone">Телефон</label>
+            <input
+              class="form__field"
+              id="feedback-phone"
+              name="phone"
+              type="tel"
+              pattern="\+380\d{9}"
+              autocomplete="tel"
+              aria-describedby="feedback-phone-hint feedback-phone-error"
+              data-pattern-message="Введіть номер у форматі +380501234567"
+            />
+            <p class="form__hint" id="feedback-phone-hint">
+              Необов'язково. Формат: +380 і дев'ять цифр, наприклад +380501234567.
+            </p>
+            <p class="form__error" id="feedback-phone-error"></p>
+          </div>
+          <fieldset
+            class="form__fieldset form__options"
+            role="radiogroup"
+            aria-describedby="feedback-rating-error"
+          >
+            <legend class="form__legend">Оцінка</legend>
+            <label class="form__option"
+              ><input
+                id="feedback-rating"
+                type="radio"
+                name="rating"
+                value="1"
+                required
+                data-required-message="Оберіть оцінку"
+              />
+              1</label
+            >
+            <label class="form__option"><input type="radio" name="rating" value="2" /> 2</label>
+            <label class="form__option"><input type="radio" name="rating" value="3" /> 3</label>
+            <label class="form__option"><input type="radio" name="rating" value="4" /> 4</label>
+            <label class="form__option"><input type="radio" name="rating" value="5" /> 5</label>
+            <p class="form__error" id="feedback-rating-error"></p>
+          </fieldset>
+          <div class="form__row">
+            <label class="form__label" for="feedback-usage-place">Де ви користуєтеся товаром</label>
+            <input
+              class="form__field"
+              id="feedback-usage-place"
+              name="usagePlace"
+              type="text"
+              list="usage-places"
+              maxlength="40"
+              aria-describedby="feedback-usage-place-hint feedback-usage-place-error"
+            />
+            <datalist id="usage-places">
+              <option value="Вдома"></option>
+              <option value="Стадіон"></option>
+              <option value="Шкільний майданчик"></option>
+              <option value="Двір"></option>
+              <option value="Спортзал"></option>
+            </datalist>
+            <p class="form__hint" id="feedback-usage-place-hint">
+              Необов'язково. Оберіть зі списку або введіть своє місце.
+            </p>
+            <p class="form__error" id="feedback-usage-place-error"></p>
+          </div>
+          <div class="form__row">
+            <label class="form__label" for="feedback-comment">Коментар</label>
+            <textarea
+              class="form__field"
+              id="feedback-comment"
+              name="comment"
+              rows="4"
+              cols="40"
+              minlength="10"
+              maxlength="500"
+              aria-describedby="feedback-comment-hint feedback-comment-error"
+            ></textarea>
+            <p class="form__hint" id="feedback-comment-hint">
+              Необов'язково. Від 10 до 500 символів.
+            </p>
+            <p class="form__error" id="feedback-comment-error"></p>
+          </div>
+          <div class="form__row">
+            <p class="form__row--check">
+              <input
+                class="form__check"
+                id="feedback-consent"
+                name="consent"
+                type="checkbox"
+                required
+                aria-describedby="feedback-consent-hint feedback-consent-error"
+                data-required-message="Погодьтеся з правилами публікації, щоб надіслати відгук"
+              />
+              <label for="feedback-consent">Погоджуюся з правилами публікації відгуків</label>
+            </p>
+            <p class="form__hint" id="feedback-consent-hint">
+              Правила: без образ, реклами та чужих персональних даних.
+            </p>
+            <p class="form__error" id="feedback-consent-error"></p>
+          </div>
+          <p class="form__actions">
+            <button class="button" type="submit">Надіслати відгук</button>
+          </p>
+        </form>
+        <p class="form__status" id="feedback-status" aria-live="polite"></p>
+        <p><a class="content__link" href="index.html">Повернутися до каталогу</a></p>
+      </section>
+    </main>
+
+    <!-- include: site-footer.html -->
+  </body>
 </html>

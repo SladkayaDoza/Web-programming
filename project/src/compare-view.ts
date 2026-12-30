@@ -51,7 +51,11 @@ export function renderCompare(view: CompareView, items: readonly Product[]): voi
   }
 }
 
-export async function showCompare(service: ProductService, view: CompareView, compare: StoredSet): Promise<void> {
+export async function showCompare(
+  service: ProductService,
+  view: CompareView,
+  compare: StoredSet,
+): Promise<void> {
   const ids = compare.getIds();
   const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
   const requests = Array.from(ids, async (id) => {

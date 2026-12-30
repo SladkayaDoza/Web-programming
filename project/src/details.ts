@@ -57,7 +57,10 @@ function createVariantRow(variant: ProductVariant): HTMLTableRowElement {
 function createReviewItem(review: Review): HTMLLIElement {
   const author = document.createElement('p');
   author.className = 'review__author';
-  author.append(`${review.userName}, оцінка ${review.rating} з 5, `, createTimeElement(review.createdAt));
+  author.append(
+    `${review.userName}, оцінка ${review.rating} з 5, `,
+    createTimeElement(review.createdAt),
+  );
   const comment = document.createElement('p');
   comment.className = 'review__comment';
   comment.textContent = review.comment;
@@ -75,11 +78,18 @@ function describeReviews(reviews: readonly Review[] | null): string {
 }
 
 function fillReviews(content: ParentNode, reviews: readonly Review[] | null): void {
-  requireElement('.reviews__status', HTMLParagraphElement, content).textContent = describeReviews(reviews);
-  requireElement('.reviews__list', HTMLUListElement, content).append(...(reviews ?? []).map(createReviewItem));
+  requireElement('.reviews__status', HTMLParagraphElement, content).textContent =
+    describeReviews(reviews);
+  requireElement('.reviews__list', HTMLUListElement, content).append(
+    ...(reviews ?? []).map(createReviewItem),
+  );
 }
 
-function fillRelated(content: ParentNode, related: readonly Product[], template: HTMLTemplateElement): void {
+function fillRelated(
+  content: ParentNode,
+  related: readonly Product[],
+  template: HTMLTemplateElement,
+): void {
   const cards = related
     .slice(0, RELATED_LIMIT)
     .map((item, index) => createCard(item, template, '', index));
@@ -87,7 +97,11 @@ function fillRelated(content: ParentNode, related: readonly Product[], template:
   requireElement('#related .catalog', HTMLUListElement, content).append(...cards);
 }
 
-export function renderDetails(container: HTMLElement, data: DetailsData, templates: DetailsTemplates): void {
+export function renderDetails(
+  container: HTMLElement,
+  data: DetailsData,
+  templates: DetailsTemplates,
+): void {
   const { item, reviews, related } = data;
   const content = document.importNode(templates.details.content, true);
   requireElement('h1', HTMLHeadingElement, content).textContent = item.title;
@@ -102,8 +116,11 @@ export function renderDetails(container: HTMLElement, data: DetailsData, templat
     ...createSpec('Дата додавання', createTimeElement(item.addedAt)),
     ...createSpec('Наявність', item.inStock ? 'Є в наявності' : 'Немає в наявності'),
   );
-  requireElement('.details__description', HTMLParagraphElement, content).textContent = item.description;
-  requireElement('tbody', HTMLTableSectionElement, content).append(...item.variants.map(createVariantRow));
+  requireElement('.details__description', HTMLParagraphElement, content).textContent =
+    item.description;
+  requireElement('tbody', HTMLTableSectionElement, content).append(
+    ...item.variants.map(createVariantRow),
+  );
   if (item.variants.length === 0) {
     requireElement('#variants', HTMLElement, content).remove();
     requireElement('li:has([href="#variants"])', HTMLLIElement, content).remove();

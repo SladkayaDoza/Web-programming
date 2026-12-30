@@ -1,286 +1,357 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- include: theme-script.html -->
-  <title>Каталог спортивних товарів - SPRT</title>
-  <meta name="description" content="SPRT - мінімагазин спортивних товарів: м'ячі, фітнес, біг. Каталог із цінами, описом і наявністю.">
-  <link rel="canonical" href="https://sladkayadoza.github.io/Web-programming/project/">
-  <meta property="og:title" content="Каталог спортивних товарів - SPRT">
-  <meta property="og:description" content="SPRT - мінімагазин спортивних товарів: м'ячі, фітнес, біг. Каталог із цінами, описом і наявністю.">
-  <meta property="og:image" content="https://sladkayadoza.github.io/Web-programming/project/images/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sladkayadoza.github.io/Web-programming/project/">
-  <meta property="og:locale" content="uk_UA">
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/src/styles/main.css">
-  <script type="module" src="/src/main.ts"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "OfferCatalog",
-    "name": "Каталог спортивних товарів SPRT",
-    "url": "https://sladkayadoza.github.io/Web-programming/project/",
-    "itemListElement": [
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- include: theme-script.html -->
+    <title>Каталог спортивних товарів - SPRT</title>
+    <meta
+      name="description"
+      content="SPRT - мінімагазин спортивних товарів: м'ячі, фітнес, біг. Каталог із цінами, описом і наявністю."
+    />
+    <link rel="canonical" href="https://sladkayadoza.github.io/Web-programming/project/" />
+    <meta property="og:title" content="Каталог спортивних товарів - SPRT" />
+    <meta
+      property="og:description"
+      content="SPRT - мінімагазин спортивних товарів: м'ячі, фітнес, біг. Каталог із цінами, описом і наявністю."
+    />
+    <meta
+      property="og:image"
+      content="https://sladkayadoza.github.io/Web-programming/project/images/og-cover.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sladkayadoza.github.io/Web-programming/project/" />
+    <meta property="og:locale" content="uk_UA" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <script type="application/ld+json">
       {
+        "@context": "https://schema.org",
         "@type": "OfferCatalog",
-        "name": "М'ячі",
+        "name": "Каталог спортивних товарів SPRT",
+        "url": "https://sladkayadoza.github.io/Web-programming/project/",
         "itemListElement": [
           {
-            "@type": "Offer",
-            "price": "899",
-            "priceCurrency": "UAH",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Футбольний м'яч",
-              "sku": "BL-001",
-              "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-1",
-              "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-1-640.webp"
-            }
+            "@type": "OfferCatalog",
+            "name": "М'ячі",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "price": "899",
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Футбольний м'яч",
+                  "sku": "BL-001",
+                  "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-1",
+                  "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-1-640.webp"
+                }
+              },
+              {
+                "@type": "Offer",
+                "price": "1050",
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Баскетбольний м'яч",
+                  "sku": "BL-002",
+                  "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-2",
+                  "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-2-640.webp"
+                }
+              }
+            ]
           },
           {
-            "@type": "Offer",
-            "price": "1050",
-            "priceCurrency": "UAH",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Баскетбольний м'яч",
-              "sku": "BL-002",
-              "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-2",
-              "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-2-640.webp"
-            }
-          }
-        ]
-      },
-      {
-        "@type": "OfferCatalog",
-        "name": "Фітнес",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "price": "650",
-            "priceCurrency": "UAH",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Килимок для йоги",
-              "sku": "FT-001",
-              "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-3",
-              "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-3-640.webp"
-            }
+            "@type": "OfferCatalog",
+            "name": "Фітнес",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "price": "650",
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Килимок для йоги",
+                  "sku": "FT-001",
+                  "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-3",
+                  "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-3-640.webp"
+                }
+              },
+              {
+                "@type": "Offer",
+                "price": "1290",
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Гиря 16 кг",
+                  "sku": "FT-004",
+                  "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-8",
+                  "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-8-640.webp"
+                }
+              }
+            ]
           },
           {
-            "@type": "Offer",
-            "price": "1290",
-            "priceCurrency": "UAH",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Гиря 16 кг",
-              "sku": "FT-004",
-              "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-8",
-              "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-8-640.webp"
-            }
-          }
-        ]
-      },
-      {
-        "@type": "OfferCatalog",
-        "name": "Біг",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "price": "3200",
-            "priceCurrency": "UAH",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Бігові кросівки",
-              "sku": "RN-001",
-              "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-6",
-              "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-6-640.webp"
-            }
+            "@type": "OfferCatalog",
+            "name": "Біг",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "price": "3200",
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Бігові кросівки",
+                  "sku": "RN-001",
+                  "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-6",
+                  "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-6-640.webp"
+                }
+              },
+              {
+                "@type": "Offer",
+                "price": "3450",
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Ґрунтові бігові кросівки",
+                  "sku": "RN-002",
+                  "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-12",
+                  "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-12-640.webp"
+                }
+              }
+            ]
           },
           {
-            "@type": "Offer",
-            "price": "3450",
-            "priceCurrency": "UAH",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Ґрунтові бігові кросівки",
-              "sku": "RN-002",
-              "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-12",
-              "image": "https://sladkayadoza.github.io/Web-programming/project/images/item-12-640.webp"
-            }
-          }
-        ]
-      },
-      {
-        "@type": "OfferCatalog",
-        "name": "Плавання",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "price": "420",
-            "priceCurrency": "UAH",
-            "availability": "https://schema.org/InStock",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Окуляри для плавання",
-              "sku": "SW-001",
-              "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-13"
-            }
-          },
-          {
-            "@type": "Offer",
-            "price": "210",
-            "priceCurrency": "UAH",
-            "availability": "https://schema.org/OutOfStock",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Шапочка для плавання",
-              "sku": "SW-002",
-              "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-14"
-            }
+            "@type": "OfferCatalog",
+            "name": "Плавання",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "price": "420",
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Окуляри для плавання",
+                  "sku": "SW-001",
+                  "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-13"
+                }
+              },
+              {
+                "@type": "Offer",
+                "price": "210",
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/OutOfStock",
+                "itemOffered": {
+                  "@type": "Product",
+                  "name": "Шапочка для плавання",
+                  "sku": "SW-002",
+                  "url": "https://sladkayadoza.github.io/Web-programming/project/details.html?id=item-14"
+                }
+              }
+            ]
           }
         ]
       }
-    ]
-  }
-  </script>
-</head>
-<body class="page">
-  <!-- include: site-header.html -->
+    </script>
+  </head>
+  <body class="page">
+    <!-- include: site-header.html -->
 
-  <main class="content content--catalog" id="main" tabindex="-1">
-    <h1 class="content__title">Каталог спортивних товарів</h1>
-    <p class="form__status content__notice" id="notice" role="status"></p>
+    <main class="content content--catalog" id="main" tabindex="-1">
+      <h1 class="content__title">Каталог спортивних товарів</h1>
+      <p class="form__status content__notice" id="notice" role="status"></p>
 
-    <section class="content__filters" id="filters" aria-labelledby="filters-title">
-      <h2 id="filters-title">Фільтри</h2>
-      <form class="filters" id="filters-form" method="get">
-        <p class="filters__item">
-          <label class="form__label" for="filter-query">Пошук за назвою або описом</label>
-          <input class="form__field" id="filter-query" name="q" type="search">
-        </p>
-        <p class="filters__item">
-          <label class="form__label" for="filter-sort">Сортування</label>
-          <select class="form__field" id="filter-sort" name="sort">
-            <option value="title-asc">За назвою</option>
-            <option value="price-asc">Від дешевих до дорогих</option>
-            <option value="price-desc">Від дорогих до дешевих</option>
-            <option value="date-desc">Спочатку нові</option>
-          </select>
-        </p>
-        <fieldset class="chips">
-          <legend class="chips__title">Категорія</legend>
-          <label class="chip"><input class="chip__input" type="radio" name="category" value="all" checked> Усі</label>
-          <label class="chip"><input class="chip__input" type="radio" name="category" value="balls"> М'ячі</label>
-          <label class="chip"><input class="chip__input" type="radio" name="category" value="fitness"> Фітнес</label>
-          <label class="chip"><input class="chip__input" type="radio" name="category" value="running"> Біг</label>
-          <label class="chip"><input class="chip__input" type="radio" name="category" value="swimming"> Плавання</label>
-        </fieldset>
-        <p class="filters__check">
-          <input class="form__check" id="filter-in-stock" name="inStock" type="checkbox">
-          <label for="filter-in-stock">Лише в наявності</label>
-        </p>
-        <p class="filters__actions">
-          <button class="button" type="submit">Застосувати</button>
-          <button class="button button--secondary" type="reset">Скинути</button>
-        </p>
-      </form>
-    </section>
+      <section class="content__filters" id="filters" aria-labelledby="filters-title">
+        <h2 id="filters-title">Фільтри</h2>
+        <form class="filters" id="filters-form" method="get">
+          <p class="filters__item">
+            <label class="form__label" for="filter-query">Пошук за назвою або описом</label>
+            <input class="form__field" id="filter-query" name="q" type="search" />
+          </p>
+          <p class="filters__item">
+            <label class="form__label" for="filter-sort">Сортування</label>
+            <select class="form__field" id="filter-sort" name="sort">
+              <option value="title-asc">За назвою</option>
+              <option value="price-asc">Від дешевих до дорогих</option>
+              <option value="price-desc">Від дорогих до дешевих</option>
+              <option value="date-desc">Спочатку нові</option>
+            </select>
+          </p>
+          <fieldset class="chips">
+            <legend class="chips__title">Категорія</legend>
+            <label class="chip"
+              ><input class="chip__input" type="radio" name="category" value="all" checked />
+              Усі</label
+            >
+            <label class="chip"
+              ><input class="chip__input" type="radio" name="category" value="balls" /> М'ячі</label
+            >
+            <label class="chip"
+              ><input class="chip__input" type="radio" name="category" value="fitness" />
+              Фітнес</label
+            >
+            <label class="chip"
+              ><input class="chip__input" type="radio" name="category" value="running" /> Біг</label
+            >
+            <label class="chip"
+              ><input class="chip__input" type="radio" name="category" value="swimming" />
+              Плавання</label
+            >
+          </fieldset>
+          <p class="filters__check">
+            <input class="form__check" id="filter-in-stock" name="inStock" type="checkbox" />
+            <label for="filter-in-stock">Лише в наявності</label>
+          </p>
+          <p class="filters__actions">
+            <button class="button" type="submit">Застосувати</button>
+            <button class="button button--secondary" type="reset">Скинути</button>
+          </p>
+        </form>
+      </section>
 
-    <section class="content__stats" id="statistics" aria-labelledby="stats-title">
-      <h2 id="stats-title">Статистика сторінки</h2>
-      <dl class="stats" id="stats">
-        <div class="stats__item"><dt class="stats__name">Товарів</dt><dd class="stats__value" data-stat="count">-</dd></div>
-        <div class="stats__item"><dt class="stats__name">Середня ціна</dt><dd class="stats__value" data-stat="average">-</dd></div>
-        <div class="stats__item"><dt class="stats__name">Найнижча ціна</dt><dd class="stats__value" data-stat="min">-</dd></div>
-        <div class="stats__item"><dt class="stats__name">Найвища ціна</dt><dd class="stats__value" data-stat="max">-</dd></div>
-        <div class="stats__item"><dt class="stats__name">У наявності</dt><dd class="stats__value" data-stat="inStock">-</dd></div>
-        <div class="stats__item"><dt class="stats__name">За категоріями</dt><dd class="stats__value" data-stat="categories">-</dd></div>
-      </dl>
-    </section>
-
-    <section class="content__list" id="catalog" aria-labelledby="catalog-title">
-      <h2 id="catalog-title" tabindex="-1">Товари</h2>
-      <p class="load-status" id="catalog-status" role="status"></p>
-      <noscript><p>Для перегляду каталогу потрібен JavaScript.</p></noscript>
-      <ul class="catalog" id="catalog-list" aria-busy="true"></ul>
-      <div class="notice" id="catalog-empty" hidden>
-        <p id="catalog-empty-text"></p>
-        <button class="button button--secondary" type="reset" form="filters-form">Скинути фільтри</button>
-      </div>
-      <div class="notice notice--error" id="catalog-error" role="alert" hidden>
-        <p id="catalog-error-text"></p>
-        <button class="button" id="catalog-retry" type="button">Спробувати ще раз</button>
-      </div>
-      <nav class="pagination" id="pagination" aria-label="Сторінки каталогу" hidden>
-        <ul class="pagination__list"></ul>
-      </nav>
-      <template id="skeleton-template">
-        <li class="catalog__item" aria-hidden="true">
-          <div class="card">
-            <div class="skeleton skeleton--title"></div>
-            <div class="skeleton skeleton--image"></div>
-            <div class="skeleton card__footer skeleton--footer"></div>
+      <section class="content__stats" id="statistics" aria-labelledby="stats-title">
+        <h2 id="stats-title">Статистика сторінки</h2>
+        <dl class="stats" id="stats">
+          <div class="stats__item">
+            <dt class="stats__name">Товарів</dt>
+            <dd class="stats__value" data-stat="count">-</dd>
           </div>
-        </li>
-      </template>
-      <template id="card-template">
-        <li class="catalog__item">
-          <article class="card">
-            <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
-            <img class="card__image" width="640" height="480" loading="lazy" alt="">
-            <p class="card__description" hidden></p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <p class="card__category"></p>
-                <p class="card__stock"></p>
-              </div>
-              <p class="card__date">Додано: <time datetime="2026-01-01"></time></p>
-              <div class="card__summary">
-                <p class="card__price">Ціна: <data class="card__value" value=""></data></p>
-                <a class="card__more" href="details.html">Докладніше</a>
-              </div>
-              <div class="card__actions">
-                <button class="button button--secondary button--small" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
-                <button class="button button--secondary button--small" type="button" data-action="compare" aria-pressed="false">Порівняти</button>
-                <button class="button button--secondary button--small" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
-              </div>
+          <div class="stats__item">
+            <dt class="stats__name">Середня ціна</dt>
+            <dd class="stats__value" data-stat="average">-</dd>
+          </div>
+          <div class="stats__item">
+            <dt class="stats__name">Найнижча ціна</dt>
+            <dd class="stats__value" data-stat="min">-</dd>
+          </div>
+          <div class="stats__item">
+            <dt class="stats__name">Найвища ціна</dt>
+            <dd class="stats__value" data-stat="max">-</dd>
+          </div>
+          <div class="stats__item">
+            <dt class="stats__name">У наявності</dt>
+            <dd class="stats__value" data-stat="inStock">-</dd>
+          </div>
+          <div class="stats__item">
+            <dt class="stats__name">За категоріями</dt>
+            <dd class="stats__value" data-stat="categories">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="content__list" id="catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title" tabindex="-1">Товари</h2>
+        <p class="load-status" id="catalog-status" role="status"></p>
+        <noscript><p>Для перегляду каталогу потрібен JavaScript.</p></noscript>
+        <ul class="catalog" id="catalog-list" aria-busy="true"></ul>
+        <div class="notice" id="catalog-empty" hidden>
+          <p id="catalog-empty-text"></p>
+          <button class="button button--secondary" type="reset" form="filters-form">
+            Скинути фільтри
+          </button>
+        </div>
+        <div class="notice notice--error" id="catalog-error" role="alert" hidden>
+          <p id="catalog-error-text"></p>
+          <button class="button" id="catalog-retry" type="button">Спробувати ще раз</button>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="Сторінки каталогу" hidden>
+          <ul class="pagination__list"></ul>
+        </nav>
+        <template id="skeleton-template">
+          <li class="catalog__item" aria-hidden="true">
+            <div class="card">
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--image"></div>
+              <div class="skeleton card__footer skeleton--footer"></div>
             </div>
-          </article>
-        </li>
-      </template>
-    </section>
+          </li>
+        </template>
+        <template id="card-template">
+          <li class="catalog__item">
+            <article class="card">
+              <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
+              <img class="card__image" width="640" height="480" loading="lazy" alt="" />
+              <p class="card__description" hidden></p>
+              <div class="card__footer">
+                <div class="card__meta">
+                  <p class="card__category"></p>
+                  <p class="card__stock"></p>
+                </div>
+                <p class="card__date">Додано: <time datetime="2026-01-01"></time></p>
+                <div class="card__summary">
+                  <p class="card__price">Ціна: <data class="card__value" value=""></data></p>
+                  <a class="card__more" href="details.html">Докладніше</a>
+                </div>
+                <div class="card__actions">
+                  <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    data-action="favorite"
+                    aria-pressed="false"
+                  >
+                    У вибране
+                  </button>
+                  <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    data-action="compare"
+                    aria-pressed="false"
+                  >
+                    Порівняти
+                  </button>
+                  <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    data-action="toggle-description"
+                    aria-expanded="false"
+                  >
+                    Показати опис
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+        </template>
+      </section>
 
-    <section class="table-section content__compare" id="compare" tabindex="0" aria-labelledby="compare-title" hidden>
-      <h2 id="compare-title" tabindex="-1">Порівняння товарів</h2>
-      <p id="compare-status" role="status"></p>
-      <table class="table">
-        <caption>Обрані товари, не більше трьох</caption>
-        <thead>
-          <tr>
-            <th scope="col">Назва</th>
-            <th scope="col">Категорія</th>
-            <th class="table__number" scope="col">Ціна</th>
-            <th scope="col">Наявність</th>
-            <th scope="col">Дія</th>
-          </tr>
-        </thead>
-        <tbody id="compare-body"></tbody>
-      </table>
-    </section>
-  </main>
+      <section
+        class="table-section content__compare"
+        id="compare"
+        tabindex="0"
+        aria-labelledby="compare-title"
+        hidden
+      >
+        <h2 id="compare-title" tabindex="-1">Порівняння товарів</h2>
+        <p id="compare-status" role="status"></p>
+        <table class="table">
+          <caption>
+            Обрані товари, не більше трьох
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Назва</th>
+              <th scope="col">Категорія</th>
+              <th class="table__number" scope="col">Ціна</th>
+              <th scope="col">Наявність</th>
+              <th scope="col">Дія</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </section>
+    </main>
 
-  <!-- include: site-footer.html -->
-</body>
+    <!-- include: site-footer.html -->
+  </body>
 </html>

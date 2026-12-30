@@ -30,7 +30,10 @@ export function setupItemForm(form: HTMLFormElement, options: ItemFormOptions): 
   setupValidation(form, {
     rules: ITEM_RULE_MAP,
     summary: requireElement('#item-form-summary', HTMLDivElement),
-    dependencies: new Map([['category', 'sku'], ['image', 'imageAlt']]),
+    dependencies: new Map([
+      ['category', 'sku'],
+      ['image', 'imageAlt'],
+    ]),
     getContext: () => {
       const current = readCurrent();
       return {

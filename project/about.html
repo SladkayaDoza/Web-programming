@@ -1,86 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- include: theme-script.html -->
-  <title>Про проєкт - SPRT</title>
-  <meta name="description" content="Про навчальний каталог спортивних товарів SPRT: як ним користуватися, відеоогляд, часті запитання та контакт автора.">
-  <link rel="canonical" href="https://sladkayadoza.github.io/Web-programming/project/about.html">
-  <meta property="og:title" content="Про проєкт - SPRT">
-  <meta property="og:description" content="Про навчальний каталог спортивних товарів SPRT: як ним користуватися, відеоогляд, часті запитання та контакт автора.">
-  <meta property="og:image" content="https://sladkayadoza.github.io/Web-programming/project/images/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sladkayadoza.github.io/Web-programming/project/about.html">
-  <meta property="og:locale" content="uk_UA">
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/src/styles/main.css">
-  <script type="module" src="/src/about-page.ts"></script>
-</head>
-<body class="page">
-  <!-- include: site-header.html -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- include: theme-script.html -->
+    <title>Про проєкт - SPRT</title>
+    <meta
+      name="description"
+      content="Про навчальний каталог спортивних товарів SPRT: як ним користуватися, відеоогляд, часті запитання та контакт автора."
+    />
+    <link
+      rel="canonical"
+      href="https://sladkayadoza.github.io/Web-programming/project/about.html"
+    />
+    <meta property="og:title" content="Про проєкт - SPRT" />
+    <meta
+      property="og:description"
+      content="Про навчальний каталог спортивних товарів SPRT: як ним користуватися, відеоогляд, часті запитання та контакт автора."
+    />
+    <meta
+      property="og:image"
+      content="https://sladkayadoza.github.io/Web-programming/project/images/og-cover.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://sladkayadoza.github.io/Web-programming/project/about.html"
+    />
+    <meta property="og:locale" content="uk_UA" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/about-page.ts"></script>
+  </head>
+  <body class="page">
+    <!-- include: site-header.html -->
 
-  <main class="content prose" id="main" tabindex="-1">
-    <h1>Про проєкт</h1>
-    <p>SPRT - це навчальний каталог спортивних товарів. Його мета - показати ціну, опис і наявність кожного товару в одному місці, щоб товари було легко порівняти.</p>
+    <main class="content prose" id="main" tabindex="-1">
+      <h1>Про проєкт</h1>
+      <p>
+        SPRT - це навчальний каталог спортивних товарів. Його мета - показати ціну, опис і наявність
+        кожного товару в одному місці, щоб товари було легко порівняти.
+      </p>
 
-    <section aria-labelledby="guide-title">
-      <h2 id="guide-title">Як користуватися каталогом</h2>
-      <ol>
-        <li>Відкрийте сторінку <a href="index.html">каталогу</a>.</li>
-        <li>Знайдіть товар за назвою чи описом, оберіть категорію та порядок сортування.</li>
-        <li>Перевірте в картці ціну та наявність.</li>
-        <li>Натисніть "Показати опис", щоб прочитати опис у картці, або "У вибране", щоб позначити товар.</li>
-        <li>Натисніть на назву товару, щоб відкрити його сторінку.</li>
-        <li>Порівняйте варіанти товару в таблиці на його сторінці.</li>
-      </ol>
-    </section>
+      <section aria-labelledby="guide-title">
+        <h2 id="guide-title">Як користуватися каталогом</h2>
+        <ol>
+          <li>Відкрийте сторінку <a href="index.html">каталогу</a>.</li>
+          <li>Знайдіть товар за назвою чи описом, оберіть категорію та порядок сортування.</li>
+          <li>Перевірте в картці ціну та наявність.</li>
+          <li>
+            Натисніть "Показати опис", щоб прочитати опис у картці, або "У вибране", щоб позначити
+            товар.
+          </li>
+          <li>Натисніть на назву товару, щоб відкрити його сторінку.</li>
+          <li>Порівняйте варіанти товару в таблиці на його сторінці.</li>
+        </ol>
+      </section>
 
-    <section aria-labelledby="storage-title">
-      <h2 id="storage-title">Де зберігаються дані</h2>
-      <p>Товари зберігає локальний сервер. В опублікованій версії сервера немає, тому зміни товарів діють лише до переходу на іншу сторінку. Відгук із форми тільки перевіряється: на сервер він не надсилається і на сайті не з'являється.</p>
-    </section>
+      <section aria-labelledby="storage-title">
+        <h2 id="storage-title">Де зберігаються дані</h2>
+        <p>
+          Товари зберігає локальний сервер. В опублікованій версії сервера немає, тому зміни товарів
+          діють лише до переходу на іншу сторінку. Відгук із форми тільки перевіряється: на сервер
+          він не надсилається і на сайті не з'являється.
+        </p>
+      </section>
 
-    <section aria-labelledby="video-title">
-      <h2 id="video-title">Відеоогляд каталогу</h2>
-      <video class="content__media" controls width="960" height="540" preload="metadata" poster="/media/preview.jpg" aria-labelledby="video-title">
-        <source src="/media/overview.webm" type="video/webm">
-        <source src="/media/overview.mp4" type="video/mp4">
-        <track kind="captions" src="/media/overview.uk.vtt" srclang="uk" label="Українська" default>
-        <p>Ваш браузер не відтворює відео. <a href="media/overview.mp4">Завантажте відеоогляд каталогу (MP4)</a>.</p>
-      </video>
-      <p>Відео без звуку, пояснення подано в субтитрах.</p>
-    </section>
+      <section aria-labelledby="video-title">
+        <h2 id="video-title">Відеоогляд каталогу</h2>
+        <video
+          class="content__media"
+          controls
+          width="960"
+          height="540"
+          preload="metadata"
+          poster="/media/preview.jpg"
+          aria-labelledby="video-title"
+        >
+          <source src="/media/overview.webm" type="video/webm" />
+          <source src="/media/overview.mp4" type="video/mp4" />
+          <track
+            kind="captions"
+            src="/media/overview.uk.vtt"
+            srclang="uk"
+            label="Українська"
+            default
+          />
+          <p>
+            Ваш браузер не відтворює відео.
+            <a href="media/overview.mp4">Завантажте відеоогляд каталогу (MP4)</a>.
+          </p>
+        </video>
+        <p>Відео без звуку, пояснення подано в субтитрах.</p>
+      </section>
 
-    <section aria-labelledby="faq-title">
-      <h2 id="faq-title">Часті запитання</h2>
-      <details class="faq" name="faq">
-        <summary class="faq__question">Чи можна купити товар на сайті?</summary>
-        <p class="faq__answer">Ні. SPRT - це каталог, кошика й оплати в ньому немає.</p>
-      </details>
-      <details class="faq" name="faq">
-        <summary class="faq__question">Як дізнатися, чи є товар у наявності?</summary>
-        <p class="faq__answer">Увімкніть у фільтрах "Лише в наявності". Наявність також указано в нижній частині кожної картки каталогу та в характеристиках на сторінці товару.</p>
-      </details>
-      <details class="faq" name="faq">
-        <summary class="faq__question">Який розмір футбольного м'яча обрати?</summary>
-        <p class="faq__answer">Розмір залежить від віку гравця. Скористайтеся <a href="details.html?id=item-1#variants">таблицею розмірів</a> на сторінці м'яча.</p>
-      </details>
-    </section>
+      <section aria-labelledby="faq-title">
+        <h2 id="faq-title">Часті запитання</h2>
+        <details class="faq" name="faq">
+          <summary class="faq__question">Чи можна купити товар на сайті?</summary>
+          <p class="faq__answer">Ні. SPRT - це каталог, кошика й оплати в ньому немає.</p>
+        </details>
+        <details class="faq" name="faq">
+          <summary class="faq__question">Як дізнатися, чи є товар у наявності?</summary>
+          <p class="faq__answer">
+            Увімкніть у фільтрах "Лише в наявності". Наявність також указано в нижній частині кожної
+            картки каталогу та в характеристиках на сторінці товару.
+          </p>
+        </details>
+        <details class="faq" name="faq">
+          <summary class="faq__question">Який розмір футбольного м'яча обрати?</summary>
+          <p class="faq__answer">
+            Розмір залежить від віку гравця. Скористайтеся
+            <a href="details.html?id=item-1#variants">таблицею розмірів</a> на сторінці м'яча.
+          </p>
+        </details>
+      </section>
 
-    <section aria-labelledby="author-title">
-      <h2 id="author-title">Автор проєкту</h2>
-      <p>Мене звати Владислав Мухін, я студент групи ІН-41/2 Сумського державного університету. SPRT - мій навчальний проєкт з курсу "Клієнтські технології Web-програмування".</p>
-      <address>
-        Владислав Мухін, група ІН-41/2<br>
-        Email: <a class="content__link" href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a>
-      </address>
-    </section>
-  </main>
+      <section aria-labelledby="author-title">
+        <h2 id="author-title">Автор проєкту</h2>
+        <p>
+          Мене звати Владислав Мухін, я студент групи ІН-41/2 Сумського державного університету.
+          SPRT - мій навчальний проєкт з курсу "Клієнтські технології Web-програмування".
+        </p>
+        <address>
+          Владислав Мухін, група ІН-41/2<br />
+          Email:
+          <a class="content__link" href="mailto:vladikmukin17@gmail.com">vladikmukin17@gmail.com</a>
+        </address>
+      </section>
+    </main>
 
-  <!-- include: site-footer.html -->
-</body>
+    <!-- include: site-footer.html -->
+  </body>
 </html>

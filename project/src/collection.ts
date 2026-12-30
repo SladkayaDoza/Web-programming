@@ -4,8 +4,7 @@ import type { Category, Product } from './types/product.js';
 export type Comparator<T> = (a: T, b: T) => number;
 
 export type LookupResult =
-  | { status: 'found'; item: Product }
-  | { status: 'not-found'; id: string | null };
+  { status: 'found'; item: Product } | { status: 'not-found'; id: string | null };
 
 export interface CatalogStats {
   count: number;
@@ -78,13 +77,16 @@ export function applyFilters(items: readonly Product[], state: FilterState): Pro
 
 export function calculateStats(items: readonly Product[]): CatalogStats {
   const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, inStock: 0 };
-  const result = items.reduce((acc, item) => ({
-    count: acc.count + 1,
-    total: acc.total + item.price,
-    min: Math.min(acc.min, item.price),
-    max: Math.max(acc.max, item.price),
-    inStock: acc.inStock + Number(item.inStock),
-  }), initial);
+  const result = items.reduce(
+    (acc, item) => ({
+      count: acc.count + 1,
+      total: acc.total + item.price,
+      min: Math.min(acc.min, item.price),
+      max: Math.max(acc.max, item.price),
+      inStock: acc.inStock + Number(item.inStock),
+    }),
+    initial,
+  );
   const isEmpty = result.count === 0;
 
   return {

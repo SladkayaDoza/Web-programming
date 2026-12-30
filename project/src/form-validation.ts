@@ -24,7 +24,11 @@ export function getRules(rules: RuleMap, name: string): readonly Validator[] {
   return rules.get(name) ?? [];
 }
 
-export function validateField(field: FormField, rules: RuleMap, context: ValidationContext): string {
+export function validateField(
+  field: FormField,
+  rules: RuleMap,
+  context: ValidationContext,
+): string {
   field.setCustomValidity('');
   const nativeMessage = getNativeMessage(field);
   if (nativeMessage !== '') {
@@ -75,19 +79,26 @@ function updateFieldError(field: FormField, rules: RuleMap, context: ValidationC
 
 function getCheckedFields(form: HTMLFormElement): FormField[] {
   const fields = getFields(form).filter((field) => field.willValidate && field.name !== '');
-  return fields.filter((field, index) => fields.findIndex(({ name }) => name === field.name) === index);
+  return fields.filter(
+    (field, index) => fields.findIndex(({ name }) => name === field.name) === index,
+  );
 }
 
-export function validateForm(form: HTMLFormElement, rules: RuleMap, context: ValidationContext): FieldError[] {
+export function validateForm(
+  form: HTMLFormElement,
+  rules: RuleMap,
+  context: ValidationContext,
+): FieldError[] {
   return getCheckedFields(form)
     .map((field) => ({ field, message: updateFieldError(field, rules, context) }))
     .filter(({ message }) => message !== '');
 }
 
 function getFieldName(field: FormField): string {
-  const label = field.type === 'radio'
-    ? requireElement('legend', HTMLLegendElement, getErrorTarget(field))
-    : field.labels?.[0];
+  const label =
+    field.type === 'radio'
+      ? requireElement('legend', HTMLLegendElement, getErrorTarget(field))
+      : field.labels?.[0];
   return label?.textContent ?? field.name;
 }
 
@@ -144,8 +155,8 @@ export function setupValidation(form: HTMLFormElement, options: ValidationOption
   });
 
   form.addEventListener('focusout', ({ target, relatedTarget }) => {
-    const isTextField = isFormField(target) && target.willValidate
-      && !CHANGE_TYPES.includes(target.type);
+    const isTextField =
+      isFormField(target) && target.willValidate && !CHANGE_TYPES.includes(target.type);
     if (isTextField && !(relatedTarget instanceof HTMLButtonElement)) {
       update(target);
     }

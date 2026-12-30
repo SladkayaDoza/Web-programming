@@ -28,7 +28,11 @@ export function buildSearchParams(query: string): Record<string, string> {
   return { _where: JSON.stringify(where) };
 }
 
-export function createRequestInit(method: HttpMethod, body?: unknown, signal?: AbortSignal): RequestInit {
+export function createRequestInit(
+  method: HttpMethod,
+  body?: unknown,
+  signal?: AbortSignal,
+): RequestInit {
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (body === undefined) {
     return { method, headers, signal };
@@ -118,7 +122,13 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Pr
       return getList('reviews', { itemId }, isReview, signal);
     },
     async createItem(item, signal) {
-      return parseItem(await requestText(fetchFn, buildUrl(baseUrl, 'items'), createRequestInit('POST', item, signal)));
+      return parseItem(
+        await requestText(
+          fetchFn,
+          buildUrl(baseUrl, 'items'),
+          createRequestInit('POST', item, signal),
+        ),
+      );
     },
     async updateItem(id, patch, signal) {
       return parseItem(await requestItem(id, createRequestInit('PATCH', patch, signal)));

@@ -1,0 +1,6 @@
+dist
+coverage
+public
+docs
+api
+package-lock.json

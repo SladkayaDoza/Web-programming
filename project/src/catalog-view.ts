@@ -70,7 +70,9 @@ export function renderCatalogState(
       break;
     case 'success':
       showItems(view, state.data.data, query.query);
-      renderPagination(view.pagination, state.data, (page) => buildCatalogUrl({ ...query, page }, window.location.href));
+      renderPagination(view.pagination, state.data, (page) =>
+        buildCatalogUrl({ ...query, page }, window.location.href),
+      );
       view.status.textContent = describePage(state.data);
       break;
     case 'empty':

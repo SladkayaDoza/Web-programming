@@ -20,7 +20,11 @@ export function isRetryable(error: unknown, signal?: AbortSignal): boolean {
   return error instanceof NetworkError || isTimeoutError(error);
 }
 
-export function backoffDelay(attempt: number, baseDelayMs: number, random: () => number = Math.random): number {
+export function backoffDelay(
+  attempt: number,
+  baseDelayMs: number,
+  random: () => number = Math.random,
+): number {
   const exponential = baseDelayMs * 2 ** (attempt - 1);
   return Math.round(exponential / 2 + random() * (exponential / 2));
 }

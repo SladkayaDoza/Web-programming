@@ -15,11 +15,17 @@ export interface ItemsView {
   retryButton: HTMLButtonElement;
 }
 
-export async function loadItems(service: ProductService, view: ItemsView): Promise<readonly Product[]> {
+export async function loadItems(
+  service: ProductService,
+  view: ItemsView,
+): Promise<readonly Product[]> {
   view.status.textContent = 'Завантаження...';
   view.error.hidden = true;
   try {
-    const items = await retry(() => service.getItems(AbortSignal.timeout(REQUEST_TIMEOUT_MS)), READ_RETRY);
+    const items = await retry(
+      () => service.getItems(AbortSignal.timeout(REQUEST_TIMEOUT_MS)),
+      READ_RETRY,
+    );
     renderItemsTable(view.body, items);
     view.status.textContent = `Усього ${formatItemCount(items.length)}`;
     return items;

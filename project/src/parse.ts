@@ -18,37 +18,43 @@ function isRating(value: unknown): value is Rating {
 }
 
 function isVariant(value: unknown): value is ProductVariant {
-  return isRecord(value)
-    && typeof value.name === 'string'
-    && typeof value.feature === 'string'
-    && typeof value.price === 'number';
+  return (
+    isRecord(value) &&
+    typeof value.name === 'string' &&
+    typeof value.feature === 'string' &&
+    typeof value.price === 'number'
+  );
 }
 
 export function isProduct(value: unknown): value is Product {
-  return isRecord(value)
-    && typeof value.id === 'string'
-    && typeof value.title === 'string'
-    && typeof value.sku === 'string'
-    && typeof value.category === 'string'
-    && isCategory(value.category)
-    && typeof value.price === 'number'
-    && typeof value.addedAt === 'string'
-    && isStringOrNull(value.image)
-    && isStringOrNull(value.imageAlt)
-    && typeof value.description === 'string'
-    && typeof value.inStock === 'boolean'
-    && Array.isArray(value.variants)
-    && value.variants.every(isVariant);
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    typeof value.sku === 'string' &&
+    typeof value.category === 'string' &&
+    isCategory(value.category) &&
+    typeof value.price === 'number' &&
+    typeof value.addedAt === 'string' &&
+    isStringOrNull(value.image) &&
+    isStringOrNull(value.imageAlt) &&
+    typeof value.description === 'string' &&
+    typeof value.inStock === 'boolean' &&
+    Array.isArray(value.variants) &&
+    value.variants.every(isVariant)
+  );
 }
 
 export function isReview(value: unknown): value is Review {
-  return isRecord(value)
-    && typeof value.id === 'string'
-    && typeof value.itemId === 'string'
-    && typeof value.userName === 'string'
-    && isRating(value.rating)
-    && typeof value.comment === 'string'
-    && typeof value.createdAt === 'string';
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.itemId === 'string' &&
+    typeof value.userName === 'string' &&
+    isRating(value.rating) &&
+    typeof value.comment === 'string' &&
+    typeof value.createdAt === 'string'
+  );
 }
 
 interface PageResponse {
@@ -60,12 +66,14 @@ interface PageResponse {
 }
 
 export function isPageResponse(value: unknown): value is PageResponse {
-  return isRecord(value)
-    && typeof value.first === 'number'
-    && (typeof value.prev === 'number' || value.prev === null)
-    && typeof value.pages === 'number'
-    && typeof value.items === 'number'
-    && Array.isArray(value.data);
+  return (
+    isRecord(value) &&
+    typeof value.first === 'number' &&
+    (typeof value.prev === 'number' || value.prev === null) &&
+    typeof value.pages === 'number' &&
+    typeof value.items === 'number' &&
+    Array.isArray(value.data)
+  );
 }
 
 export function parseList<T>(json: string, isItem: (value: unknown) => value is T): T[] {
@@ -82,7 +90,10 @@ export function parseOne<T>(json: string, isItem: (value: unknown) => value is T
   return isItem(data) ? data : null;
 }
 
-export function parsePageResponse<T>(json: string, isItem: (value: unknown) => value is T): Page<T> | null {
+export function parsePageResponse<T>(
+  json: string,
+  isItem: (value: unknown) => value is T,
+): Page<T> | null {
   const response: unknown = JSON.parse(json);
   if (!isPageResponse(response)) {
     return null;

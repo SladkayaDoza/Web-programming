@@ -39,7 +39,9 @@ export function createCard(
   const description = requireElement('.card__description', HTMLParagraphElement, card);
   description.id = descriptionId;
   description.textContent = item.description;
-  card.querySelector('[data-action="toggle-description"]')?.setAttribute('aria-controls', descriptionId);
+  card
+    .querySelector('[data-action="toggle-description"]')
+    ?.setAttribute('aria-controls', descriptionId);
 
   const category = requireElement('.card__category', HTMLParagraphElement, card);
   category.dataset.category = item.category;

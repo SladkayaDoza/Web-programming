@@ -28,9 +28,9 @@ export function renderPagination(
   { page, pages }: Page<unknown>,
   createUrl: (page: number) => string,
 ): void {
-  const items = Array.from({ length: pages }, (_, index) => index + 1).map((number) => (
-    number === page ? createCurrent(number) : createLink(String(number), createUrl(number))
-  ));
+  const items = Array.from({ length: pages }, (_, index) => index + 1).map((number) =>
+    number === page ? createCurrent(number) : createLink(String(number), createUrl(number)),
+  );
   if (page > 1) {
     items.unshift(createLink('Попередня', createUrl(page - 1)));
   }

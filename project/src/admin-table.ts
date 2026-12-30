@@ -37,6 +37,9 @@ function createItemRow(item: Product): HTMLTableRowElement {
   return row;
 }
 
-export function renderItemsTable(tableBody: HTMLTableSectionElement, items: readonly Product[]): void {
+export function renderItemsTable(
+  tableBody: HTMLTableSectionElement,
+  items: readonly Product[],
+): void {
   tableBody.replaceChildren(...items.map(createItemRow));
 }

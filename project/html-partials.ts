@@ -12,7 +12,11 @@ export function markCurrentPage(html: string, page: string): string {
   return html.replaceAll(`href="${page}"`, `href="${page}" aria-current="page"`);
 }
 
-export function includePartials(html: string, page: string, load: (name: string) => string): string {
+export function includePartials(
+  html: string,
+  page: string,
+  load: (name: string) => string,
+): string {
   return html.replace(INCLUDE, (_directive, name: string) => markCurrentPage(load(name), page));
 }
 
@@ -22,7 +26,9 @@ export function htmlPartials(directory: string): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler(html, context) {
-        return includePartials(html, basename(context.filename), (name) => readPartial(directory, name));
+        return includePartials(html, basename(context.filename), (name) =>
+          readPartial(directory, name),
+        );
       },
     },
     configureServer(server) {

@@ -4,16 +4,27 @@ import type { Feedback } from './types/feedback.js';
 import type { Category, NewProduct } from './types/product.js';
 import type { RuleMap, ValidationContext, Validator } from './types/validation.js';
 
-const SKU_PREFIXES: Record<Category, string> = { balls: 'BL', fitness: 'FT', running: 'RN', swimming: 'SW' };
+const SKU_PREFIXES: Record<Category, string> = {
+  balls: 'BL',
+  fitness: 'FT',
+  running: 'RN',
+  swimming: 'SW',
+};
 const IMAGE_EXTENSIONS: readonly string[] = ['.jpg', '.jpeg', '.webp', '.avif'];
 
 export function validateTrimmedLength(minLength: number): Validator {
-  return (value) => (value !== '' && value.trim().length < minLength ? minLengthMessage(minLength) : '');
+  return (value) =>
+    value !== '' && value.trim().length < minLength ? minLengthMessage(minLength) : '';
 }
 
-export function validateTitleUnique(value: string, { items, currentId }: ValidationContext): string {
+export function validateTitleUnique(
+  value: string,
+  { items, currentId }: ValidationContext,
+): string {
   const title = normalize(value);
-  const isDuplicate = items.some((item) => item.id !== currentId && normalize(item.title) === title);
+  const isDuplicate = items.some(
+    (item) => item.id !== currentId && normalize(item.title) === title,
+  );
   return isDuplicate ? 'Товар із такою назвою вже є в каталозі' : '';
 }
 
