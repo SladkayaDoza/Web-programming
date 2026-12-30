@@ -598,6 +598,12 @@
     text-align: end;
   }
 
+  .table__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+  }
+
   .table__link {
     display: inline-block;
     padding-block: var(--space-xs);
@@ -673,6 +679,12 @@
     background-color: var(--color-surface);
   }
 
+  .form__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+  }
+
   .form__legend {
     padding-inline: var(--space-s);
     font-size: var(--font-size-l);
@@ -685,6 +697,12 @@
 
   .form__row:has(+ .form__hint) {
     margin-block-end: var(--space-xs);
+  }
+
+  .form__row--check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
   }
 
   .form__label {
@@ -712,21 +730,25 @@
     font-size: var(--font-size-s);
   }
 
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
   .form__check,
   .form__option {
     accent-color: var(--color-accent);
   }
 
   .form__check {
+    flex: none;
     inline-size: 1.5rem;
     block-size: 1.5rem;
     margin: 0;
-    vertical-align: middle;
   }
 
   .form__option {
-    display: inline-block;
-    margin-inline-end: var(--space-m);
     padding-block: var(--space-xs);
   }
 
@@ -746,7 +768,6 @@
   }
 
   .button {
-    margin-block-end: var(--space-xs);
     padding: var(--space-s) var(--space-l);
     border: 2px solid var(--color-accent);
     border-radius: var(--radius-field);
