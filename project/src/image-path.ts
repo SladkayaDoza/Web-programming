@@ -1,6 +1,7 @@
 export const IMAGE_WIDTHS = [320, 480, 640, 960] as const;
 export const SQUARE_WIDTHS = [480, 720] as const;
-export const CARD_SIZES = '(width >= 64rem) 20rem, (width >= 53rem) 33vw, (width >= 36rem) 50vw, 100vw';
+export const CARD_SIZES =
+  '(width >= 64rem) 20rem, (width >= 53rem) 33vw, (width >= 36rem) 50vw, calc(100vw - 4rem)';
 
 export function buildImagePath(id: string, width: number): string {
   return `images/${encodeURIComponent(id)}-${width}.webp`;

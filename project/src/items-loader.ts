@@ -7,6 +7,7 @@ import { READ_RETRY, retry } from './retry.js';
 import type { Product } from './types/product.js';
 
 export interface ItemsView {
+  section: HTMLElement;
   body: HTMLTableSectionElement;
   status: HTMLElement;
   error: HTMLElement;
@@ -30,5 +31,7 @@ export async function loadItems(service: ProductService, view: ItemsView): Promi
     view.error.hidden = false;
     console.error(error);
     return [];
+  } finally {
+    view.section.setAttribute('aria-busy', 'false');
   }
 }

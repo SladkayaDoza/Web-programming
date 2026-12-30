@@ -4,7 +4,14 @@ import { createHighlightedText } from './highlight.js';
 import { showCardImage } from './image.js';
 import type { Product } from './types/product.js';
 
-export function createCard(item: Product, template: HTMLTemplateElement, query = ''): HTMLLIElement {
+const FIRST_CARDS = 3;
+
+export function createCard(
+  item: Product,
+  template: HTMLTemplateElement,
+  query = '',
+  index = FIRST_CARDS,
+): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
   const listItem = requireElement('.catalog__item', HTMLLIElement, fragment);
   const card = requireElement('.card', HTMLElement, listItem);
@@ -23,7 +30,7 @@ export function createCard(item: Product, template: HTMLTemplateElement, query =
     button.setAttribute('aria-labelledby', `${button.id} ${link.id}`);
   }
 
-  showCardImage(requireElement('.card__image', HTMLImageElement, card), item);
+  showCardImage(requireElement('.card__image', HTMLImageElement, card), item, index < FIRST_CARDS);
 
   const description = requireElement('.card__description', HTMLParagraphElement, card);
   description.id = descriptionId;

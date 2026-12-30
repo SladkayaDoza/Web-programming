@@ -25,8 +25,10 @@ function showSingleImage(image: HTMLImageElement, path: string): void {
   image.src = path;
 }
 
-export function showCardImage(image: HTMLImageElement, item: ImageSource): void {
+export function showCardImage(image: HTMLImageElement, item: ImageSource, isFirst: boolean): void {
   const set = findImageSet(item);
+  image.loading = isFirst ? 'eager' : 'lazy';
+  image.fetchPriority = isFirst ? 'high' : 'auto';
   image.addEventListener('error', () => showImageSet(image, NO_PHOTO), { once: true });
   image.alt = item.imageAlt ?? 'Фото товару ще не додано';
   if (set === null) {

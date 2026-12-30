@@ -50,7 +50,7 @@
 
     <p class="form__status" id="notice" role="status"></p>
     <noscript><p>Для перегляду товару потрібен JavaScript.</p></noscript>
-    <p id="details-status" role="status"></p>
+    <p class="load-status" id="details-status" role="status"></p>
     <div class="details" id="details-content" tabindex="-1" aria-busy="true">
       <div class="details__main">
         <h1>Товар каталогу SPRT</h1>
@@ -80,8 +80,8 @@
         </nav>
         <figure class="details__media">
           <picture>
-            <source media="(width >= 40rem)" type="image/webp" sizes="(width >= 80rem) 31rem, (width >= 44rem) 50vw, 100vw" width="960" height="720">
-            <source type="image/webp" sizes="100vw" width="480" height="480">
+            <source media="(width >= 40rem)" type="image/webp" sizes="(width >= 80rem) 31rem, (width >= 44rem) 50vw, calc(100vw - 2rem)" width="960" height="720">
+            <source type="image/webp" sizes="calc(100vw - 2rem)" width="480" height="480">
             <img class="content__media" width="480" height="480" fetchpriority="high" alt="">
           </picture>
         </figure>

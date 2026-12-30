@@ -229,9 +229,9 @@
 
     <section class="content__list" id="catalog" aria-labelledby="catalog-title">
       <h2 id="catalog-title" tabindex="-1">Товари</h2>
-      <p id="catalog-status" role="status"></p>
+      <p class="load-status" id="catalog-status" role="status"></p>
       <noscript><p>Для перегляду каталогу потрібен JavaScript.</p></noscript>
-      <ul class="catalog" id="catalog-list"></ul>
+      <ul class="catalog" id="catalog-list" aria-busy="true"></ul>
       <div class="notice" id="catalog-empty" hidden>
         <p id="catalog-empty-text"></p>
         <button class="button button--secondary" type="reset" form="filters-form">Скинути фільтри</button>

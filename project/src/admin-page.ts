@@ -10,6 +10,7 @@ import type { Product } from './types/product.js';
 const pageUrl = new URL(window.location.href);
 const service = createService(readDataSource(pageUrl), readMockOptions(pageUrl.search));
 const view: ItemsView = {
+  section: requireElement('#items', HTMLElement),
   body: requireElement('#items-table-body', HTMLTableSectionElement),
   status: requireElement('#items-status', HTMLParagraphElement),
   error: requireElement('#items-error', HTMLDivElement),

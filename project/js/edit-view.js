@@ -6,6 +6,7 @@ function setPageTitle({ breadcrumb }, title) {
 }
 export function renderEditState(view, state) {
     view.status.textContent = state.status === 'loading' ? 'Завантаження...' : '';
+    view.content.setAttribute('aria-busy', String(state.status === 'loading'));
     view.content.hidden = state.status === 'loading' || state.status === 'error';
     view.error.hidden = state.status !== 'error';
     switch (state.status) {

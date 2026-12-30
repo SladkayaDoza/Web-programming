@@ -9,7 +9,7 @@ export function renderCatalog(
   template: HTMLTemplateElement,
   query: string,
 ): void {
-  list.replaceChildren(...items.map((item) => createCard(item, template, query)));
+  list.replaceChildren(...items.map((item, index) => createCard(item, template, query, index)));
 }
 
 export function renderSkeletons(list: HTMLUListElement, template: HTMLTemplateElement): void {

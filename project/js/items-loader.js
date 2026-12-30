@@ -21,5 +21,8 @@ export async function loadItems(service, view) {
         console.error(error);
         return [];
     }
+    finally {
+        view.section.setAttribute('aria-busy', 'false');
+    }
 }
 //# sourceMappingURL=items-loader.js.map
