@@ -29,7 +29,7 @@ export function showCardImage(image: HTMLImageElement, item: ImageSource, isFirs
   const set = findImageSet(item);
   image.loading = isFirst ? 'eager' : 'lazy';
   image.fetchPriority = isFirst ? 'high' : 'auto';
-  image.addEventListener('error', () => showImageSet(image, NO_PHOTO), { once: true });
+  image.addEventListener('error', () => { showImageSet(image, NO_PHOTO); }, { once: true });
   image.alt = item.imageAlt ?? 'Фото товару ще не додано';
   if (set === null) {
     showSingleImage(image, item.image ?? '');
@@ -49,7 +49,7 @@ export function showPicture(picture: HTMLPictureElement, item: ImageSource): voi
     picture.prepend(wide, square);
     image.src = buildImagePath(`${id}-square`, SQUARE_WIDTHS[0]);
   };
-  image.addEventListener('error', () => showSources(NO_PHOTO), { once: true });
+  image.addEventListener('error', () => { showSources(NO_PHOTO); }, { once: true });
   image.alt = item.imageAlt ?? 'Фото товару ще не додано';
   if (set === null) {
     wide.remove();

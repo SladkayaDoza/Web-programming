@@ -32,7 +32,7 @@ const compareView: CompareView = {
   status: requireElement('#compare-status', HTMLParagraphElement),
   body: requireElement('#compare-body', HTMLTableSectionElement),
 };
-const lists = setupSiteHeader(() => updateCompare());
+const lists = setupSiteHeader(() => { updateCompare(); });
 const updateCompare = (): void => void showCompare(service, compareView, lists.compare);
 const view: CatalogView = {
   list: requireElement('#catalog-list', HTMLUListElement),

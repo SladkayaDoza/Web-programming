@@ -28,7 +28,7 @@ export function createCard(
   link.href = detailsUrl;
   link.id = `title-${item.id}`;
   for (const button of card.querySelectorAll('button')) {
-    button.id = `${button.dataset.action}-${item.id}`;
+    button.id = `${button.dataset.action ?? 'button'}-${item.id}`;
     button.setAttribute('aria-labelledby', `${button.id} ${link.id}`);
   }
 

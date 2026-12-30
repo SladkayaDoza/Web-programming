@@ -10,6 +10,7 @@ function isSameValue(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- K зв'язує ключ і тип значення поля
 function copyField<K extends keyof NewProduct>(patch: ProductPatch, source: NewProduct, key: K): void {
   patch[key] = source[key];
 }

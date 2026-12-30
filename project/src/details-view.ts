@@ -73,7 +73,6 @@ export async function showDetailsPage(
     renderDetailsState(view, { status: 'empty' });
     return;
   }
-  const startedAt = performance.now();
   renderDetailsState(view, { status: 'loading' });
   try {
     const data = await retry(
@@ -82,7 +81,6 @@ export async function showDetailsPage(
     );
     renderDetailsState(view, { status: 'success', data });
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-    console.info(`Сторінку товару завантажено за ${Math.round(performance.now() - startedAt)} мс`);
   } catch (error) {
     if (error instanceof NotFoundError) {
       renderDetailsState(view, { status: 'empty' });
