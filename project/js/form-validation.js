@@ -86,3 +86,55 @@ export function renderErrorSummary(summary, errors) {
   summary.hidden = false;
   summary.focus();
 }
+
+export function clearErrors(form, summary) {
+  getFields(form).forEach(clearFieldError);
+  summary.hidden = true;
+}
+
+export function setupValidation(form, { rules, getContext, summary, dependencies = {}, onValid, onReset }) {
+  const update = (field) => updateFieldError(field, rules, getContext());
+
+  form.noValidate = true;
+
+  form.addEventListener('input', ({ target }) => {
+    if (target.willValidate && hasShownError(target)) {
+      update(target);
+    }
+  });
+
+  form.addEventListener('change', ({ target }) => {
+    if (['radio', 'checkbox', 'select-one', 'file'].includes(target.type)) {
+      update(target);
+    }
+    for (const name of dependencies[target.name] ?? []) {
+      const dependent = form.elements[name];
+      if (hasShownError(dependent)) {
+        update(dependent);
+      }
+    }
+  });
+
+  form.addEventListener('focusout', ({ target, relatedTarget }) => {
+    const isTextField = target.matches('textarea, input:not([type="radio"], [type="checkbox"], [type="file"])');
+    if (isTextField && relatedTarget?.type !== 'submit' && relatedTarget?.type !== 'reset') {
+      update(target);
+    }
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const errors = validateForm(form, rules, getContext());
+    if (errors.length > 0) {
+      renderErrorSummary(summary, errors);
+      return;
+    }
+    summary.hidden = true;
+    onValid(new FormData(form));
+  });
+
+  form.addEventListener('reset', (event) => {
+    clearErrors(form, summary);
+    onReset?.(event);
+  });
+}
