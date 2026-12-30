@@ -10,14 +10,21 @@
 </head>
 <body>
   <header class="site-header">
-    <p class="site-header__name">SPRT</p>
-    <p class="site-header__tagline">Мінімагазин спортивних товарів для дому, залу та вулиці</p>
+    <div class="site-header__brand">
+      <p class="site-header__name">SPRT</p>
+      <p class="site-header__tagline">Мінімагазин спортивних товарів для дому, залу та вулиці</p>
+    </div>
     <nav class="site-nav" aria-label="Основна навігація">
       <ul class="site-nav__list">
         <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <form class="site-search" action="index.html" method="get" role="search">
+      <label class="site-search__label" for="header-query">Пошук товару</label>
+      <input class="form__field site-search__field" id="header-query" name="query" type="search">
+      <button class="button" type="submit">Знайти</button>
+    </form>
   </header>
 
   <main class="content">
