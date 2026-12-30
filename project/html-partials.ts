@@ -9,7 +9,10 @@ export function readPartial(directory: string, name: string): string {
 }
 
 export function markCurrentPage(html: string, page: string): string {
-  return html.replaceAll(`href="${page}"`, `href="${page}" aria-current="page"`);
+  return html.replaceAll(
+    `href="%BASE_URL%${page}"`,
+    `href="%BASE_URL%${page}" aria-current="page"`,
+  );
 }
 
 export function includePartials(

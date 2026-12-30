@@ -5,7 +5,7 @@ import { htmlPartials } from './html-partials.js';
 import { API_BASE_URL } from './src/config.js';
 
 export default defineConfig({
-  base: './',
+  base: '/Web-programming/',
   plugins: [
     htmlPartials(resolve(import.meta.dirname, 'partials')),
     contentSecurityPolicy(new URL(API_BASE_URL).origin),
@@ -18,6 +18,7 @@ export default defineConfig({
         about: 'about.html',
         admin: 'admin.html',
         adminEdit: 'admin-edit.html',
+        notFound: '404.html',
       },
     },
   },

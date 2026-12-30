@@ -14,8 +14,12 @@
   <div class="site-menu" id="site-menu" popover>
     <nav aria-label="Основна навігація">
       <ul class="site-nav__list">
-        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" href="%BASE_URL%index.html">Каталог</a>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" href="%BASE_URL%about.html">Про проєкт</a>
+        </li>
       </ul>
     </nav>
     <fieldset class="theme-switch" id="theme-switch">
@@ -34,7 +38,7 @@
   <p class="site-header__favorites" id="favorites-count" aria-live="polite">
     У вибраному 0 товарів
   </p>
-  <form class="site-search" action="index.html" method="get" role="search">
+  <form class="site-search" action="%BASE_URL%index.html" method="get" role="search">
     <label class="site-search__label" for="header-query">Пошук товару</label>
     <input class="form__field site-search__field" id="header-query" name="q" type="search" />
     <button class="button" type="submit">Знайти</button>

@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { includePartials, markCurrentPage, readPartial } from '../../html-partials.js';
 
 const PARTIALS = new Map([
-  ['nav.html', '<a href="index.html">Каталог</a><a href="about.html">Про проєкт</a>'],
+  [
+    'nav.html',
+    '<a href="%BASE_URL%index.html">Каталог</a><a href="%BASE_URL%about.html">Про проєкт</a>',
+  ],
 ]);
 
 function load(name: string): string {
@@ -18,7 +21,7 @@ function load(name: string): string {
 describe('includePartials', () => {
   it('підставляє фрагмент і позначає лише поточну сторінку', () => {
     expect(includePartials('<body><!-- include: nav.html --></body>', 'about.html', load)).toBe(
-      '<body><a href="index.html">Каталог</a><a href="about.html" aria-current="page">Про проєкт</a></body>',
+      '<body><a href="%BASE_URL%index.html">Каталог</a><a href="%BASE_URL%about.html" aria-current="page">Про проєкт</a></body>',
     );
   });
 
@@ -40,7 +43,9 @@ describe('includePartials', () => {
 });
 
 it('markCurrentPage не чіпає інших посилань', () => {
-  expect(markCurrentPage('<a href="about.html">', 'index.html')).toBe('<a href="about.html">');
+  expect(markCurrentPage('<a href="%BASE_URL%about.html">', 'index.html')).toBe(
+    '<a href="%BASE_URL%about.html">',
+  );
 });
 
 it('readPartial читає файл фрагмента', () => {
