@@ -6,6 +6,7 @@ import {
   IMAGE_WIDTHS,
   SQUARE_WIDTHS,
 } from './image-path.js';
+import { toSafeUrl } from './safe-url.js';
 import type { Product } from './types/product.js';
 
 type ImageSource = Pick<Product, 'id' | 'image' | 'imageAlt'>;
@@ -14,7 +15,7 @@ const NO_PHOTO = 'no-photo';
 const CARD_WIDTH = 640;
 
 function findImageSet({ id, image }: ImageSource): string | null {
-  if (image === null) {
+  if (image === null || toSafeUrl(image, document.baseURI) === null) {
     return NO_PHOTO;
   }
   return image === buildImagePath(id, CARD_WIDTH) ? id : null;

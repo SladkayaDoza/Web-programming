@@ -3,6 +3,7 @@ import { buildDetailsUrl, categoryLabel, formatDate, formatPrice } from './forma
 import { createHighlightedText } from './highlight.js';
 import { showCardImage } from './image.js';
 import { getStaggerIndex, setTransitionName } from './motion.js';
+import { setSafeHref } from './safe-url.js';
 import type { Product } from './types/product.js';
 
 const FIRST_CARDS = 3;
@@ -25,12 +26,12 @@ export function createCard(
 
   const link = requireElement('.card__link', HTMLAnchorElement, card);
   link.replaceChildren(...createHighlightedText(item.title, query));
-  link.href = detailsUrl;
   link.id = `title-${item.id}`;
   for (const button of card.querySelectorAll('button')) {
     button.id = `${button.dataset.action ?? 'button'}-${item.id}`;
     button.setAttribute('aria-labelledby', `${button.id} ${link.id}`);
   }
+  setSafeHref(link, detailsUrl);
 
   const image = requireElement('.card__image', HTMLImageElement, card);
   showCardImage(image, item, index < FIRST_CARDS);
@@ -60,8 +61,8 @@ export function createCard(
   price.textContent = formatPrice(item.price);
 
   const more = requireElement('.card__more', HTMLAnchorElement, card);
-  more.href = detailsUrl;
   more.setAttribute('aria-label', `Докладніше: ${item.title}`);
+  setSafeHref(more, detailsUrl);
 
   return listItem;
 }

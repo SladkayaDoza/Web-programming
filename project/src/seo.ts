@@ -1,5 +1,6 @@
 import { requireElement } from './dom.js';
 import { categoryLabel } from './format.js';
+import { toSafeUrl } from './safe-url.js';
 import type { Product } from './types/product.js';
 
 const JSON_LD_ID = 'product-json-ld';
@@ -13,6 +14,7 @@ export function updatePageMeta(item: Product): void {
 }
 
 export function createProductJsonLd(item: Product, pageUrl: string): Record<string, unknown> {
+  const image = item.image === null ? null : toSafeUrl(item.image, pageUrl);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -20,7 +22,7 @@ export function createProductJsonLd(item: Product, pageUrl: string): Record<stri
     sku: item.sku,
     category: categoryLabel(item.category),
     description: item.description,
-    ...(item.image === null ? {} : { image: new URL(item.image, pageUrl).href }),
+    ...(image === null ? {} : { image }),
     offers: {
       '@type': 'Offer',
       url: pageUrl,

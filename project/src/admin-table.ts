@@ -1,4 +1,5 @@
 import { buildPageUrl, categoryLabel, formatPrice } from './format.js';
+import { setSafeHref } from './safe-url.js';
 import type { Product } from './types/product.js';
 
 export function createCell(content: string | HTMLElement): HTMLTableCellElement {
@@ -10,11 +11,11 @@ export function createCell(content: string | HTMLElement): HTMLTableCellElement 
 function createEditLink(item: Product): HTMLDivElement {
   const link = document.createElement('a');
   link.className = 'table__link';
-  link.href = buildPageUrl('admin-edit.html', { id: item.id }, document.baseURI);
   link.textContent = `Редагувати: ${item.title}`;
   const actions = document.createElement('div');
   actions.className = 'table__actions';
   actions.append(link);
+  setSafeHref(link, buildPageUrl('admin-edit.html', { id: item.id }, document.baseURI));
   return actions;
 }
 

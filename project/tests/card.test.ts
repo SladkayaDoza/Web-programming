@@ -53,6 +53,11 @@ describe('createCard', () => {
     expect(image?.src).toContain('no-photo-640.webp');
   });
 
+  it('не використовує небезпечну адресу фото', () => {
+    const image = render({ ...getItem('item-1'), image: 'javascript:alert(1)' });
+    expect(image.querySelector('img')?.src).toContain('no-photo-640.webp');
+  });
+
   it('дає кнопкам назви з назвою товару', () => {
     const button = render(getItem('item-1')).querySelector('[data-action="favorite"]');
     expect(button?.getAttribute('aria-labelledby')).toBe('favorite-item-1 title-item-1');

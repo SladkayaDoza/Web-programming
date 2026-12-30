@@ -3,6 +3,7 @@ import { REQUEST_TIMEOUT_MS } from './config.js';
 import { NotFoundError } from './errors.js';
 import { buildDetailsUrl, categoryLabel, formatPrice } from './format.js';
 import type { ProductService } from './product-service.js';
+import { setSafeHref } from './safe-url.js';
 import type { StoredSet } from './stored-set.js';
 import type { Product } from './types/product.js';
 
@@ -16,11 +17,11 @@ export interface CompareView {
 function createCompareRow(item: Product): HTMLTableRowElement {
   const link = document.createElement('a');
   link.className = 'table__link';
-  link.href = buildDetailsUrl(item.id, document.baseURI);
   link.textContent = item.title;
   const name = document.createElement('th');
   name.scope = 'row';
   name.append(link);
+  setSafeHref(link, buildDetailsUrl(item.id, document.baseURI));
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'button button--secondary button--small';
