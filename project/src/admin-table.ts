@@ -1,18 +1,13 @@
 import { categoryLabel, formatPrice } from './format.js';
+import type { Product } from './types/product.js';
 
-function createCell(content, tagName = 'td') {
-  const cell = document.createElement(tagName);
+function createCell(content: string | HTMLElement): HTMLTableCellElement {
+  const cell = document.createElement('td');
   cell.append(content);
   return cell;
 }
 
-function createItemRow(item) {
-  const name = createCell(item.title, 'th');
-  name.scope = 'row';
-
-  const price = createCell(formatPrice(item.price));
-  price.className = 'table__number';
-
+function createEditLink(item: Product): HTMLDivElement {
   const url = new URL('admin-edit.html', document.baseURI);
   url.searchParams.set('id', item.id);
   const link = document.createElement('a');
@@ -22,6 +17,16 @@ function createItemRow(item) {
   const actions = document.createElement('div');
   actions.className = 'table__actions';
   actions.append(link);
+  return actions;
+}
+
+function createItemRow(item: Product): HTMLTableRowElement {
+  const name = document.createElement('th');
+  name.scope = 'row';
+  name.textContent = item.title;
+
+  const price = createCell(formatPrice(item.price));
+  price.className = 'table__number';
 
   const row = document.createElement('tr');
   row.append(
@@ -29,11 +34,11 @@ function createItemRow(item) {
     createCell(categoryLabel(item.category)),
     price,
     createCell(item.inStock ? 'Є в наявності' : 'Немає в наявності'),
-    createCell(actions),
+    createCell(createEditLink(item)),
   );
   return row;
 }
 
-export function renderItemsTable(tableBody, items) {
+export function renderItemsTable(tableBody: HTMLTableSectionElement, items: readonly Product[]): void {
   tableBody.replaceChildren(...items.map(createItemRow));
 }
