@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sladkayadoza.github.io/Web-programming/project/sitemap.xml
