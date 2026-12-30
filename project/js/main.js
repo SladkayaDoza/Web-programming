@@ -9,12 +9,12 @@ import { formatItemCount } from './format.js';
 import { renderStats } from './stats.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 const SEARCH_DELAY_MS = 250;
-const form = requireElement('#filters-form');
-const list = requireElement('#catalog-list');
-const template = requireElement('#card-template');
-const stats = requireElement('#stats');
-const results = requireElement('#results-count');
-const favorites = requireElement('#favorites-count');
+const form = requireElement('#filters-form', HTMLFormElement);
+const list = requireElement('#catalog-list', HTMLUListElement);
+const template = requireElement('#card-template', HTMLTemplateElement);
+const stats = requireElement('#stats', HTMLDListElement);
+const results = requireElement('#results-count', HTMLParagraphElement);
+const favorites = requireElement('#favorites-count', HTMLParagraphElement);
 let state = parseFilterState(window.location.search);
 function update(nextState) {
     state = nextState;

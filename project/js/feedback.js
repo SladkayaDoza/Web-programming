@@ -1,9 +1,9 @@
 import { requireElement } from './dom.js';
 import { setupValidation } from './form-validation.js';
 import { FEEDBACK_RULES } from './validators.js';
-const form = requireElement('#feedback-form');
-const summary = requireElement('#feedback-form-summary');
-const status = requireElement('#feedback-status');
+const form = requireElement('#feedback-form', HTMLFormElement);
+const summary = requireElement('#feedback-form-summary', HTMLDivElement);
+const status = requireElement('#feedback-status', HTMLParagraphElement);
 form.addEventListener('input', () => {
     status.textContent = '';
 });

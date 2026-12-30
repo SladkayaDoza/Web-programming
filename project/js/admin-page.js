@@ -6,10 +6,10 @@ import { setupValidation } from './form-validation.js';
 import { toIsoDate } from './format.js';
 import { renderPreview } from './preview.js';
 import { ITEM_RULES } from './validators.js';
-const form = requireElement('#item-form');
-const summary = requireElement('#item-form-summary');
-const preview = requireElement('#preview');
-const template = requireElement('#card-template');
+const form = requireElement('#item-form', HTMLFormElement);
+const summary = requireElement('#item-form-summary', HTMLDivElement);
+const preview = requireElement('#preview', HTMLElement);
+const template = requireElement('#card-template', HTMLTemplateElement);
 form.addEventListener('input', () => {
     preview.hidden = true;
 });
@@ -32,5 +32,5 @@ setupValidation(form, {
         preview.hidden = true;
     },
 });
-renderItemsTable(requireElement('#items-table-body'), items);
+renderItemsTable(requireElement('#items-table-body', HTMLTableSectionElement), items);
 //# sourceMappingURL=admin-page.js.map

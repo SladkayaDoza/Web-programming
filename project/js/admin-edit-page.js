@@ -7,14 +7,14 @@ import { setupValidation } from './form-validation.js';
 import { toIsoDate } from './format.js';
 import { renderPreview } from './preview.js';
 import { ITEM_RULES } from './validators.js';
-const container = requireElement('#edit-content');
-const breadcrumb = requireElement('.breadcrumbs [aria-current="page"]');
+const container = requireElement('#edit-content', HTMLDivElement);
+const breadcrumb = requireElement('.breadcrumbs [aria-current="page"]', HTMLLIElement);
 const result = lookupItem(items, new URLSearchParams(window.location.search).get('id'));
 function setupEditForm(item) {
-    const form = requireElement('#item-form');
-    const summary = requireElement('#item-form-summary');
-    const preview = requireElement('#preview');
-    const template = requireElement('#card-template');
+    const form = requireElement('#item-form', HTMLFormElement);
+    const summary = requireElement('#item-form-summary', HTMLDivElement);
+    const preview = requireElement('#preview', HTMLElement);
+    const template = requireElement('#card-template', HTMLTemplateElement);
     form.addEventListener('input', () => {
         preview.hidden = true;
     });
@@ -38,7 +38,7 @@ function setupEditForm(item) {
             preview.hidden = true;
         },
     });
-    requireElement('h1').textContent = `Редагування: ${item.title}`;
+    requireElement('h1', HTMLHeadingElement).textContent = `Редагування: ${item.title}`;
     fillForm(form, item);
 }
 const title = result.status === 'found' ? `Редагування: ${result.item.title}` : 'Позицію не знайдено';
@@ -48,6 +48,6 @@ if (result.status === 'found') {
     setupEditForm(result.item);
 }
 else {
-    renderNotFound(container, requireElement('#not-found-template'));
+    renderNotFound(container, requireElement('#not-found-template', HTMLTemplateElement));
 }
 //# sourceMappingURL=admin-edit-page.js.map
