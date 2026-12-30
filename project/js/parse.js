@@ -40,6 +40,14 @@ export function isReview(value) {
         && typeof value.comment === 'string'
         && typeof value.createdAt === 'string';
 }
+export function isPageResponse(value) {
+    return isRecord(value)
+        && typeof value.first === 'number'
+        && (typeof value.prev === 'number' || value.prev === null)
+        && typeof value.pages === 'number'
+        && typeof value.items === 'number'
+        && Array.isArray(value.data);
+}
 export function parseList(json, isItem) {
     const data = JSON.parse(json);
     if (!Array.isArray(data)) {
@@ -51,5 +59,17 @@ export function parseList(json, isItem) {
 export function parseOne(json, isItem) {
     const data = JSON.parse(json);
     return isItem(data) ? data : null;
+}
+export function parsePageResponse(json, isItem) {
+    const response = JSON.parse(json);
+    if (!isPageResponse(response)) {
+        return null;
+    }
+    return {
+        data: response.data.filter(isItem),
+        page: response.prev === null ? response.first : response.prev + 1,
+        pages: response.pages,
+        total: response.items,
+    };
 }
 //# sourceMappingURL=parse.js.map
