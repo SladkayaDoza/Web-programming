@@ -1,3 +1,8 @@
+/*
+  Точки перелому (min-width, rem):
+  40rem - назва сайту, навігація та вміст шапки стають в один рядок, чипам вистачає місця для перенесення;
+  64rem - поруч із двома колонками карток (по 16rem) вміщується бічна колонка: фільтри або схожі товари.
+*/
 @layer reset, base, components, utilities;
 
 /* Токени */
@@ -527,6 +532,7 @@
 
   .card__link {
     display: inline-block;
+    min-block-size: 1.5rem;
     color: var(--color-text);
   }
 
@@ -996,6 +1002,13 @@
     padding-block: var(--space-xs);
   }
 
+  .form__option input {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: 0;
+    vertical-align: middle;
+  }
+
   .form__field[aria-invalid="true"],
   .form__field:user-invalid {
     border-color: var(--color-error);
@@ -1100,6 +1113,11 @@
   .prose p,
   .prose li {
     max-inline-size: 65ch;
+  }
+
+  .prose p a,
+  .prose li a {
+    display: inline-block;
   }
 }
 
