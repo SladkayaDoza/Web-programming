@@ -19,5 +19,16 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['tests/setup.ts'],
+    testTimeout: 20_000,
+    coverage: {
+      include: ['src/**/*.ts'],
+      thresholds: {
+        lines: 80,
+        'src/{collection,catalog-query,paginate,item-diff,parse,form-data,validators}.ts': {
+          lines: 80,
+        },
+        'src/{storage,stored-set,http-service,mock-service,retry}.ts': { lines: 80 },
+      },
+    },
   },
 });
