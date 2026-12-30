@@ -1,0 +1,46 @@
+import { buildDetailsUrl, buildSrcset, categoryLabel, formatDate, formatPrice } from './format.js';
+
+export function createCard(item, template) {
+  const fragment = template.content.cloneNode(true);
+  const card = fragment.querySelector('.card');
+  const detailsUrl = buildDetailsUrl(item.id, template.baseURI);
+  const descriptionId = `description-${item.id}`;
+
+  card.id = item.id;
+  card.dataset.id = item.id;
+
+  const link = card.querySelector('.card__link');
+  link.textContent = item.title;
+  link.href = detailsUrl;
+
+  const image = card.querySelector('.card__image');
+  image.srcset = buildSrcset(item.image);
+  image.src = item.image;
+  image.alt = item.imageAlt;
+
+  const description = card.querySelector('.card__description');
+  description.id = descriptionId;
+  description.textContent = item.description;
+
+  const category = card.querySelector('.card__category');
+  category.dataset.category = item.category;
+  category.textContent = categoryLabel(item.category);
+
+  const stock = card.querySelector('.card__stock');
+  stock.dataset.inStock = item.inStock;
+  stock.textContent = item.inStock ? 'Є в наявності' : 'Немає в наявності';
+
+  const date = card.querySelector('time');
+  date.dateTime = item.addedAt;
+  date.textContent = formatDate(item.addedAt);
+
+  const price = card.querySelector('.card__value');
+  price.value = item.price;
+  price.textContent = formatPrice(item.price);
+
+  const more = card.querySelector('.card__more');
+  more.href = detailsUrl;
+  more.setAttribute('aria-label', `Докладніше: ${item.title}`);
+
+  return fragment.firstElementChild;
+}

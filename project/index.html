@@ -7,6 +7,7 @@
   <meta name="description" content="SPRT - мінімагазин спортивних товарів: м'ячі, фітнес, біг. Каталог із цінами, описом і наявністю.">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body class="page">
   <header class="site-header">
@@ -66,134 +67,28 @@
 
     <section id="catalog" aria-labelledby="catalog-title">
       <h2 id="catalog-title">Товари</h2>
-      <ul class="catalog">
+      <noscript><p>Для перегляду каталогу потрібен JavaScript.</p></noscript>
+      <ul class="catalog" id="catalog-list"></ul>
+      <template id="card-template">
         <li class="catalog__item">
-          <article class="card" id="item-1">
-            <h3 class="card__title"><a class="card__link" href="details.html">Футбольний м'яч</a></h3>
-            <img class="card__image" src="images/football-800.jpg"
-              srcset="images/football-400.jpg 400w, images/football-800.jpg 800w, images/football-1200.jpg 1200w"
-              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" fetchpriority="high"
-              alt="Чорно-білий футбольний м'яч лежить на траві" title="Футбольний м'яч">
-            <p class="card__description">Класичний м'яч п'ятого розміру для гри на траві та штучному покритті.</p>
+          <article class="card">
+            <h3 class="card__title"><a class="card__link" href="details.html"></a></h3>
+            <img class="card__image" sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy" alt="">
+            <p class="card__description"></p>
             <div class="card__footer">
               <div class="card__meta">
-                <p class="card__category" data-category="balls">М'ячі</p>
-                <p class="card__stock" data-in-stock="true">Є в наявності</p>
+                <p class="card__category"></p>
+                <p class="card__stock"></p>
               </div>
-              <p class="card__date">Додано: <time datetime="2026-10-12">12 жовтня 2026</time></p>
+              <p class="card__date">Додано: <time datetime="2026-01-01"></time></p>
               <div class="card__summary">
-                <p class="card__price">Ціна: <data class="card__value" value="899">899 грн</data></p>
-                <a class="card__more" href="details.html" aria-label="Докладніше: Футбольний м'яч">Докладніше</a>
+                <p class="card__price">Ціна: <data class="card__value" value=""></data></p>
+                <a class="card__more" href="details.html">Докладніше</a>
               </div>
             </div>
           </article>
         </li>
-        <li class="catalog__item">
-          <article class="card" id="item-2">
-            <h3 class="card__title"><a class="card__link" href="details.html">Баскетбольний м'яч</a></h3>
-            <img class="card__image" src="images/basketball-800.jpg"
-              srcset="images/basketball-400.jpg 400w, images/basketball-800.jpg 800w, images/basketball-1200.jpg 1200w"
-              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
-              alt="Помаранчевий баскетбольний м'яч із чорними лініями на білому тлі" title="Баскетбольний м'яч">
-            <p class="card__description">Гумовий м'яч із рельєфною поверхнею, що не ковзає в руках.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <p class="card__category" data-category="balls">М'ячі</p>
-                <p class="card__stock" data-in-stock="true">Є в наявності</p>
-              </div>
-              <p class="card__date">Додано: <time datetime="2026-10-20">20 жовтня 2026</time></p>
-              <div class="card__summary">
-                <p class="card__price">Ціна: <data class="card__value" value="1050">1050 грн</data></p>
-                <a class="card__more" href="details.html" aria-label="Докладніше: Баскетбольний м'яч">Докладніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" id="item-3">
-            <h3 class="card__title"><a class="card__link" href="details.html">Килимок для йоги</a></h3>
-            <img class="card__image" src="images/yoga-mat-800.jpg"
-              srcset="images/yoga-mat-400.jpg 400w, images/yoga-mat-800.jpg 800w, images/yoga-mat-1200.jpg 1200w"
-              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
-              alt="Різнокольорові килимки для йоги, згорнуті в рулони" title="Килимок для йоги">
-            <p class="card__description">М'який неслизький килимок для йоги та розтяжки, є кілька кольорів.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <p class="card__category" data-category="fitness">Фітнес</p>
-                <p class="card__stock" data-in-stock="true">Є в наявності</p>
-              </div>
-              <p class="card__date">Додано: <time datetime="2026-11-03">3 листопада 2026</time></p>
-              <div class="card__summary">
-                <p class="card__price">Ціна: <data class="card__value" value="650">650 грн</data></p>
-                <a class="card__more" href="details.html" aria-label="Докладніше: Килимок для йоги">Докладніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" id="item-4">
-            <h3 class="card__title"><a class="card__link" href="details.html">Гантелі 2 по 5 кг</a></h3>
-            <img class="card__image" src="images/dumbbells-800.jpg"
-              srcset="images/dumbbells-400.jpg 400w, images/dumbbells-800.jpg 800w, images/dumbbells-1200.jpg 1200w"
-              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
-              alt="Дві чорні шестигранні гантелі з металевими ручками" title="Гантелі 2 по 5 кг">
-            <p class="card__description">Пара гантелей для силових вправ, шестигранна форма не дає їм котитися.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <p class="card__category" data-category="fitness">Фітнес</p>
-                <p class="card__stock" data-in-stock="false">Немає в наявності</p>
-              </div>
-              <p class="card__date">Додано: <time datetime="2026-11-15">15 листопада 2026</time></p>
-              <div class="card__summary">
-                <p class="card__price">Ціна: <data class="card__value" value="1490">1490 грн</data></p>
-                <a class="card__more" href="details.html" aria-label="Докладніше: Гантелі 2 по 5 кг">Докладніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" id="item-5">
-            <h3 class="card__title"><a class="card__link" href="details.html">Скакалка</a></h3>
-            <img class="card__image" src="images/jump-rope-800.jpg"
-              srcset="images/jump-rope-400.jpg 400w, images/jump-rope-800.jpg 800w, images/jump-rope-1200.jpg 1200w"
-              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
-              alt="Скакалки різних кольорів висять на темній стіні" title="Скакалка">
-            <p class="card__description">Легка швидкісна скакалка для розминки та кардіотренувань.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <p class="card__category" data-category="fitness">Фітнес</p>
-                <p class="card__stock" data-in-stock="true">Є в наявності</p>
-              </div>
-              <p class="card__date">Додано: <time datetime="2026-12-01">1 грудня 2026</time></p>
-              <div class="card__summary">
-                <p class="card__price">Ціна: <data class="card__value" value="280">280 грн</data></p>
-                <a class="card__more" href="details.html" aria-label="Докладніше: Скакалка">Докладніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" id="item-6">
-            <h3 class="card__title"><a class="card__link" href="details.html">Бігові кросівки</a></h3>
-            <img class="card__image" src="images/running-shoes-800.jpg"
-              srcset="images/running-shoes-400.jpg 400w, images/running-shoes-800.jpg 800w, images/running-shoes-1200.jpg 1200w"
-              sizes="(max-width: 440px) 100vw, 400px" width="400" height="300" loading="lazy"
-              alt="Пара сіро-блакитних бігових кросівок із помаранчевою підошвою" title="Бігові кросівки">
-            <p class="card__description">Кросівки з м'якою підошвою та сітчастим верхом для бігу по асфальту.</p>
-            <div class="card__footer">
-              <div class="card__meta">
-                <p class="card__category" data-category="running">Біг</p>
-                <p class="card__stock" data-in-stock="true">Є в наявності</p>
-              </div>
-              <p class="card__date">Додано: <time datetime="2026-12-10">10 грудня 2026</time></p>
-              <div class="card__summary">
-                <p class="card__price">Ціна: <data class="card__value" value="3200">3200 грн</data></p>
-                <a class="card__more" href="details.html" aria-label="Докладніше: Бігові кросівки">Докладніше</a>
-              </div>
-            </div>
-          </article>
-        </li>
-      </ul>
+      </template>
     </section>
   </main>
 

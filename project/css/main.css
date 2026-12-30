@@ -556,6 +556,7 @@
   .card__footer {
     display: flex;
     flex-direction: column;
+    grid-row: 4;
     gap: var(--space-s);
     margin-block-start: auto;
   }
