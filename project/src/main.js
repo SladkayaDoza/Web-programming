@@ -1,4 +1,4 @@
-import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
+import { handleCatalogClick, updateFavoritesCounter } from './actions.js';
 import { createEmptyState, createFilteredEmptyState, renderCatalog } from './catalog.js';
 import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { items } from './data.js';
@@ -56,7 +56,7 @@ form.addEventListener('reset', () => {
   }
   update(DEFAULT_STATE);
 });
-list.addEventListener('click', createCatalogClickHandler(favorites));
+list.addEventListener('click', (event) => handleCatalogClick(event, list, favorites));
 
 fillFilterForm(form, state);
 update(state);
