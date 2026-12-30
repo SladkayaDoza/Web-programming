@@ -1,6 +1,8 @@
 import { buildDetailsUrl, buildSrcset, categoryLabel, formatDate, formatPrice } from './format.js';
 import { createHighlightedText } from './highlight.js';
 
+const NO_PHOTO = 'images/no-photo-800.jpg';
+
 export function createCard(item, template, query = '') {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.card');
@@ -15,14 +17,15 @@ export function createCard(item, template, query = '') {
   link.href = detailsUrl;
 
   const image = card.querySelector('.card__image');
-  image.srcset = buildSrcset(item.image);
-  image.src = item.image;
-  image.alt = item.imageAlt;
+  const imagePath = item.image ?? NO_PHOTO;
+  image.srcset = buildSrcset(imagePath);
+  image.src = imagePath;
+  image.alt = item.imageAlt ?? 'Фото товару ще не додано';
 
   const description = card.querySelector('.card__description');
   description.id = descriptionId;
   description.textContent = item.description;
-  card.querySelector('[data-action="toggle-description"]').setAttribute('aria-controls', descriptionId);
+  card.querySelector('[data-action="toggle-description"]')?.setAttribute('aria-controls', descriptionId);
 
   const category = card.querySelector('.card__category');
   category.dataset.category = item.category;
