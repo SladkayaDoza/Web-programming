@@ -1,7 +1,7 @@
 import { handleCatalogClick } from './actions.js';
 import { pushQuery, replaceQuery } from './catalog-history.js';
 import { loadCatalog } from './catalog-loader.js';
-import { readCatalogQuery } from './catalog-query.js';
+import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
 import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
@@ -34,7 +34,11 @@ const view = {
     retryButton: requireElement('#catalog-retry', HTMLButtonElement),
     pagination: requireElement('#pagination', HTMLElement),
 };
-const showCatalog = (query) => void loadCatalog(service, view, query, nextSignal());
+let shownAddress = '';
+function showCatalog(query) {
+    shownAddress = writeCatalogQuery(query);
+    void loadCatalog(service, view, query, nextSignal());
+}
 function openQuery(query) {
     pushQuery(query);
     showCatalog(query);
@@ -84,6 +88,11 @@ function showFromAddress() {
     replaceQuery(query);
     showCatalog(query);
 }
-window.addEventListener('popstate', showFromAddress);
+window.addEventListener('popstate', () => {
+    const query = readCatalogQuery(new URLSearchParams(window.location.search));
+    if (writeCatalogQuery(query) !== shownAddress) {
+        showFromAddress();
+    }
+});
 showFromAddress();
 //# sourceMappingURL=main.js.map

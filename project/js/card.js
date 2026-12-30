@@ -13,6 +13,11 @@ export function createCard(item, template, query = '') {
     const link = requireElement('.card__link', HTMLAnchorElement, card);
     link.replaceChildren(...createHighlightedText(item.title, query));
     link.href = detailsUrl;
+    link.id = `title-${item.id}`;
+    for (const button of card.querySelectorAll('button')) {
+        button.id = `${button.dataset.action}-${item.id}`;
+        button.setAttribute('aria-labelledby', `${button.id} ${link.id}`);
+    }
     showCardImage(requireElement('.card__image', HTMLImageElement, card), item);
     const description = requireElement('.card__description', HTMLParagraphElement, card);
     description.id = descriptionId;

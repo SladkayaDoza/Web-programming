@@ -1,7 +1,7 @@
 import { handleCatalogClick } from './actions.js';
 import { pushQuery, replaceQuery } from './catalog-history.js';
 import { loadCatalog } from './catalog-loader.js';
-import { readCatalogQuery } from './catalog-query.js';
+import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
 import type { CatalogView } from './catalog-view.js';
 import { readDataSource } from './config.js';
 import { createService } from './create-service.js';
@@ -39,7 +39,12 @@ const view: CatalogView = {
   pagination: requireElement('#pagination', HTMLElement),
 };
 
-const showCatalog = (query: CatalogQuery): void => void loadCatalog(service, view, query, nextSignal());
+let shownAddress = '';
+
+function showCatalog(query: CatalogQuery): void {
+  shownAddress = writeCatalogQuery(query);
+  void loadCatalog(service, view, query, nextSignal());
+}
 
 function openQuery(query: CatalogQuery): void {
   pushQuery(query);
@@ -95,5 +100,10 @@ function showFromAddress(): void {
   showCatalog(query);
 }
 
-window.addEventListener('popstate', showFromAddress);
+window.addEventListener('popstate', () => {
+  const query = readCatalogQuery(new URLSearchParams(window.location.search));
+  if (writeCatalogQuery(query) !== shownAddress) {
+    showFromAddress();
+  }
+});
 showFromAddress();

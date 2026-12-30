@@ -10,6 +10,7 @@
   <script type="module" src="js/admin-page.js"></script>
 </head>
 <body class="page">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
   <header class="site-header">
     <div class="site-header__brand">
       <p class="site-header__name">SPRT</p>
@@ -29,11 +30,11 @@
     </form>
   </header>
 
-  <main class="content">
+  <main class="content" id="main" tabindex="-1">
     <h1>Адміністрування каталогу</h1>
     <p>Ця сторінка - навчальна імітація адміністративного інтерфейсу. Вона не захищена: відкрити її може будь-хто. Зміни зберігає локальний сервер, а в опублікованій версії вони діють лише до переходу на іншу сторінку.</p>
 
-    <section class="table-section" aria-labelledby="items-title">
+    <section class="table-section" tabindex="0" aria-labelledby="items-title">
       <h2 id="items-title">Товари каталогу</h2>
       <noscript><p>Для перегляду таблиці потрібен JavaScript.</p></noscript>
       <p id="items-status" role="status"></p>

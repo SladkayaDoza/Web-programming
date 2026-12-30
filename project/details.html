@@ -11,6 +11,7 @@
   <script type="module" src="js/feedback.js"></script>
 </head>
 <body class="page">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
   <header class="site-header">
     <div class="site-header__brand">
       <p class="site-header__name">SPRT</p>
@@ -30,7 +31,7 @@
     </form>
   </header>
 
-  <main class="content prose">
+  <main class="content prose" id="main" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Каталог</a></li>
@@ -41,7 +42,13 @@
     <p class="form__status" id="notice" role="status"></p>
     <noscript><p>Для перегляду товару потрібен JavaScript.</p></noscript>
     <p id="details-status" role="status"></p>
-    <div class="details" id="details-content" tabindex="-1"></div>
+    <div class="details" id="details-content" tabindex="-1" aria-busy="true">
+      <div class="details__main">
+        <h1>Товар каталогу SPRT</h1>
+        <div class="skeleton skeleton--square details__media" aria-hidden="true"></div>
+        <div class="skeleton skeleton--footer details__specs" aria-hidden="true"></div>
+      </div>
+    </div>
     <div class="notice notice--error" id="details-error" role="alert" hidden>
       <h1>Не вдалося завантажити товар</h1>
       <p id="details-error-text"></p>
@@ -77,7 +84,7 @@
           <h2 id="description-title">Опис</h2>
           <p class="details__description"></p>
         </section>
-        <section class="table-section" id="variants" aria-labelledby="variants-title">
+        <section class="table-section" id="variants" tabindex="0" aria-labelledby="variants-title">
           <h2 id="variants-title">Порівняння варіантів</h2>
           <table class="table">
             <caption>Варіанти товару та їхні ціни</caption>
@@ -130,10 +137,10 @@
     </template>
 
     <template id="skeleton-template">
-      <div class="details__main" aria-hidden="true">
-        <div class="skeleton skeleton--title"></div>
-        <div class="skeleton skeleton--square details__media"></div>
-        <div class="skeleton skeleton--footer details__specs"></div>
+      <div class="details__main">
+        <h1>Товар каталогу SPRT</h1>
+        <div class="skeleton skeleton--square details__media" aria-hidden="true"></div>
+        <div class="skeleton skeleton--footer details__specs" aria-hidden="true"></div>
       </div>
     </template>
 
