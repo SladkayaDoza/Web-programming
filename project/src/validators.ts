@@ -2,7 +2,7 @@ import { normalize } from './collection.js';
 import { categoryLabel, minLengthMessage } from './format.js';
 import type { Feedback } from './types/feedback.js';
 import type { Category, NewProduct } from './types/product.js';
-import type { ValidationContext, Validator } from './types/validation.js';
+import type { RuleMap, ValidationContext, Validator } from './types/validation.js';
 
 const SKU_PREFIXES: Record<Category, string> = { balls: 'BL', fitness: 'FT', running: 'RN', swimming: 'SW' };
 const IMAGE_EXTENSIONS: readonly string[] = ['.jpg', '.jpeg', '.webp', '.avif'];
@@ -57,3 +57,6 @@ export const FEEDBACK_RULES = {
   userName: [validateTrimmedLength(2)],
   comment: [validateTrimmedLength(10)],
 } satisfies Partial<Record<keyof Feedback, readonly Validator[]>>;
+
+export const ITEM_RULE_MAP: RuleMap = new Map(Object.entries(ITEM_RULES));
+export const FEEDBACK_RULE_MAP: RuleMap = new Map(Object.entries(FEEDBACK_RULES));

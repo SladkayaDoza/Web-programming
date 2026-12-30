@@ -44,4 +44,6 @@ export const FEEDBACK_RULES = {
     userName: [validateTrimmedLength(2)],
     comment: [validateTrimmedLength(10)],
 };
+export const ITEM_RULE_MAP = new Map(Object.entries(ITEM_RULES));
+export const FEEDBACK_RULE_MAP = new Map(Object.entries(FEEDBACK_RULES));
 //# sourceMappingURL=validators.js.map

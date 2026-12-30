@@ -1,11 +1,17 @@
+import { requireClosest, requireElement } from './dom.js';
+import { findField, getFields, isFormField } from './form-fields.js';
 import { getNativeMessage } from './messages.js';
+const CHANGE_TYPES = ['radio', 'checkbox', 'select-one', 'file'];
+export function getRules(rules, name) {
+    return rules.get(name) ?? [];
+}
 export function validateField(field, rules, context) {
     field.setCustomValidity('');
     const nativeMessage = getNativeMessage(field);
     if (nativeMessage !== '') {
         return nativeMessage;
     }
-    for (const rule of rules[field.name] ?? []) {
+    for (const rule of getRules(rules, field.name)) {
         const message = rule(field.value, context);
         if (message !== '') {
             field.setCustomValidity(message);
@@ -15,10 +21,11 @@ export function validateField(field, rules, context) {
     return '';
 }
 function getErrorTarget(field) {
-    return field.type === 'radio' ? field.closest('fieldset') : field;
+    return field.type === 'radio' ? requireClosest(field, 'fieldset', HTMLFieldSetElement) : field;
 }
 function getErrorElement(field) {
-    return field.closest('fieldset[role="radiogroup"], .form__row').querySelector('.form__error');
+    const row = requireClosest(field, 'fieldset[role="radiogroup"], .form__row', HTMLElement);
+    return requireElement('.form__error', HTMLElement, row);
 }
 function hasShownError(field) {
     return getErrorTarget(field).getAttribute('aria-invalid') === 'true';
@@ -41,67 +48,70 @@ function updateFieldError(field, rules, context) {
     }
     return message;
 }
-function getFields(form) {
-    const names = new Set();
-    return [...form.elements].filter((field) => {
-        const isNew = field.willValidate && field.name !== '' && !names.has(field.name);
-        names.add(field.name);
-        return isNew;
-    });
+function getCheckedFields(form) {
+    const fields = getFields(form).filter((field) => field.willValidate && field.name !== '');
+    return fields.filter((field, index) => fields.findIndex(({ name }) => name === field.name) === index);
 }
 export function validateForm(form, rules, context) {
-    return getFields(form)
+    return getCheckedFields(form)
         .map((field) => ({ field, message: updateFieldError(field, rules, context) }))
         .filter(({ message }) => message !== '');
 }
 function getFieldName(field) {
-    const label = field.type === 'radio' ? field.closest('fieldset').querySelector('legend') : field.labels[0];
-    return label.textContent;
+    const label = field.type === 'radio'
+        ? requireElement('legend', HTMLLegendElement, getErrorTarget(field))
+        : field.labels?.[0];
+    return label?.textContent ?? field.name;
+}
+function createErrorItem({ field, message }) {
+    const link = document.createElement('a');
+    link.className = 'form__summary-link';
+    link.href = `#${field.id}`;
+    link.textContent = `${getFieldName(field)}: ${message}`;
+    const item = document.createElement('li');
+    item.append(link);
+    return item;
 }
 export function renderErrorSummary(summary, errors) {
     const title = document.createElement('p');
     title.className = 'form__summary-title';
     title.textContent = `У формі є помилки: ${errors.length}`;
     const list = document.createElement('ul');
-    list.append(...errors.map(({ field, message }) => {
-        const link = document.createElement('a');
-        link.className = 'form__summary-link';
-        link.href = `#${field.id}`;
-        link.textContent = `${getFieldName(field)}: ${message}`;
-        const item = document.createElement('li');
-        item.append(link);
-        return item;
-    }));
+    list.append(...errors.map(createErrorItem));
     summary.replaceChildren(title, list);
     summary.hidden = false;
     summary.focus();
 }
 export function clearErrors(form, summary) {
-    getFields(form).forEach(clearFieldError);
+    getCheckedFields(form).forEach(clearFieldError);
     summary.hidden = true;
 }
-export function setupValidation(form, { rules, getContext, summary, dependencies = {}, onValid, onReset }) {
+export function setupValidation(form, options) {
+    const { rules, summary, dependencies, getContext, onValid, onReset } = options;
     const update = (field) => updateFieldError(field, rules, getContext());
     form.noValidate = true;
     form.addEventListener('input', ({ target }) => {
-        if (target.willValidate && hasShownError(target)) {
+        if (isFormField(target) && target.willValidate && hasShownError(target)) {
             update(target);
         }
     });
     form.addEventListener('change', ({ target }) => {
-        if (['radio', 'checkbox', 'select-one', 'file'].includes(target.type)) {
+        if (!isFormField(target)) {
+            return;
+        }
+        if (CHANGE_TYPES.includes(target.type)) {
             update(target);
         }
-        for (const name of dependencies[target.name] ?? []) {
-            const dependent = form.elements[name];
-            if (hasShownError(dependent)) {
-                update(dependent);
-            }
+        const dependentName = dependencies?.get(target.name);
+        const dependent = dependentName === undefined ? undefined : findField(form, dependentName);
+        if (dependent !== undefined && hasShownError(dependent)) {
+            update(dependent);
         }
     });
     form.addEventListener('focusout', ({ target, relatedTarget }) => {
-        const isTextField = target.matches('textarea, input:not([type="radio"], [type="checkbox"], [type="file"])');
-        if (isTextField && relatedTarget?.type !== 'submit' && relatedTarget?.type !== 'reset') {
+        const isTextField = isFormField(target) && target.willValidate
+            && !CHANGE_TYPES.includes(target.type);
+        if (isTextField && !(relatedTarget instanceof HTMLButtonElement)) {
             update(target);
         }
     });
