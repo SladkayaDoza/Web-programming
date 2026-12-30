@@ -9,7 +9,21 @@ export function renderCatalog(
   template: HTMLTemplateElement,
   query: string,
 ): void {
-  list.replaceChildren(...items.map((item, index) => createCard(item, template, query, index)));
+  const current = new Map(Array.from(list.children, (element) => [element.querySelector('.card')?.id, element]));
+  list.replaceChildren(...items.map((item, index) => {
+    const card = createCard(item, template, query, index);
+    const kept = current.get(item.id);
+    if (kept === undefined) {
+      return card;
+    }
+    kept.classList.add('catalog__item--kept');
+    kept.replaceChildren(...card.children);
+    return kept;
+  }));
+}
+
+export function hasCards(list: HTMLUListElement): boolean {
+  return list.querySelector('.card__link') !== null;
 }
 
 export function renderSkeletons(list: HTMLUListElement, template: HTMLTemplateElement): void {

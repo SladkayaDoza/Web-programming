@@ -1,5 +1,5 @@
 import { updateFavoritesCounter } from './actions.js';
-import { renderCatalog, renderSkeletons } from './catalog.js';
+import { hasCards, renderCatalog, renderSkeletons } from './catalog.js';
 import { buildCatalogUrl } from './catalog-query.js';
 import { calculateStats, countByCategory } from './collection.js';
 import { categoryLabel, formatItemCount } from './format.js';
@@ -34,7 +34,9 @@ export function renderCatalogState(view, state, query) {
     view.pagination.hidden = state.status === 'empty' || state.status === 'error';
     switch (state.status) {
         case 'loading':
-            renderSkeletons(view.list, view.skeletonTemplate);
+            if (!hasCards(view.list)) {
+                renderSkeletons(view.list, view.skeletonTemplate);
+            }
             view.status.textContent = 'Завантаження...';
             break;
         case 'success':
