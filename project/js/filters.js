@@ -1,31 +1,29 @@
+import { requireElement } from './dom.js';
+import { setFieldValue } from './form-fields.js';
+import { readText } from './form-values.js';
 import { categoryLabel } from './format.js';
-import { DEFAULT_STATE, SORT_KEYS } from './types/filter-state.js';
-import { CATEGORIES } from './types/product.js';
-export function readFilterState(form) {
-    const data = new FormData(form);
+import { isCategoryFilter, isSortKey } from './guards.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
+function createState(query, category, sort, inStock) {
     return {
-        query: data.get('query'),
-        category: data.get('category'),
-        sort: data.get('sort'),
-        inStock: data.has('inStock'),
+        query,
+        category: isCategoryFilter(category) ? category : DEFAULT_STATE.category,
+        sort: isSortKey(sort) ? sort : DEFAULT_STATE.sort,
+        inStock,
     };
 }
-export function fillFilterForm(form, state) {
-    form.elements.query.value = state.query;
-    form.elements.category.value = state.category;
-    form.elements.sort.value = state.sort;
-    form.elements.inStock.checked = state.inStock;
+export function readFilterState(data) {
+    return createState(readText(data, 'query'), readText(data, 'category'), readText(data, 'sort'), data.has('inStock'));
 }
 export function parseFilterState(search) {
     const params = new URLSearchParams(search);
-    const category = params.get('category');
-    const sort = params.get('sort');
-    return {
-        query: params.get('query') ?? DEFAULT_STATE.query,
-        category: CATEGORIES.includes(category) ? category : DEFAULT_STATE.category,
-        sort: SORT_KEYS.includes(sort) ? sort : DEFAULT_STATE.sort,
-        inStock: params.has('inStock'),
-    };
+    return createState(params.get('query') ?? DEFAULT_STATE.query, params.get('category') ?? DEFAULT_STATE.category, params.get('sort') ?? DEFAULT_STATE.sort, params.has('inStock'));
+}
+export function fillFilterForm(form, state) {
+    setFieldValue(form, 'query', state.query);
+    setFieldValue(form, 'category', state.category);
+    setFieldValue(form, 'sort', state.sort);
+    requireElement('[name="inStock"]', HTMLInputElement, form).checked = state.inStock;
 }
 export function buildFilterUrl(state, baseUrl) {
     const url = new URL(baseUrl);
@@ -48,6 +46,6 @@ export function describeEmptyResult(state) {
         state.inStock ? 'серед товарів у наявності' : '',
     ].filter((condition) => condition !== '');
     const message = `${conditions.join(' ')} нічого не знайдено`;
-    return message[0].toLocaleUpperCase('uk-UA') + message.slice(1);
+    return message.charAt(0).toLocaleUpperCase('uk-UA') + message.slice(1);
 }
 //# sourceMappingURL=filters.js.map

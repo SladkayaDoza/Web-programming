@@ -5,13 +5,16 @@ import { items } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { buildFilterUrl, describeEmptyResult, fillFilterForm, parseFilterState, readFilterState } from './filters.js';
+import { isFormField } from './form-fields.js';
 import { formatItemCount } from './format.js';
 import { renderStats } from './stats.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
+import type { FilterState } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
 const form = requireElement('#filters-form', HTMLFormElement);
+const queryField = requireElement('#filter-query', HTMLInputElement);
 const list = requireElement('#catalog-list', HTMLUListElement);
 const template = requireElement('#card-template', HTMLTemplateElement);
 const stats = requireElement('#stats', HTMLDListElement);
@@ -20,7 +23,7 @@ const favorites = requireElement('#favorites-count', HTMLParagraphElement);
 
 let state = parseFilterState(window.location.search);
 
-function update(nextState) {
+function update(nextState: FilterState): void {
   state = nextState;
   const visibleItems = applyFilters(items, state);
   const emptyState = items.length === 0
@@ -33,16 +36,16 @@ function update(nextState) {
   window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
 }
 
-const updateFromForm = () => update(readFilterState(form));
+const updateFromForm = (): void => update(readFilterState(new FormData(form)));
 const updateAfterPause = debounce(updateFromForm, SEARCH_DELAY_MS);
 
 form.addEventListener('input', (event) => {
-  if (event.target.name === 'query') {
+  if (event.target === queryField) {
     updateAfterPause();
   }
 });
 form.addEventListener('change', (event) => {
-  if (event.target.name !== 'query') {
+  if (isFormField(event.target) && event.target !== queryField) {
     updateFromForm();
   }
 });
@@ -52,7 +55,7 @@ form.addEventListener('submit', (event) => {
 });
 form.addEventListener('reset', () => {
   if (list.contains(document.activeElement)) {
-    form.elements.query.focus();
+    queryField.focus();
   }
   update(DEFAULT_STATE);
 });
