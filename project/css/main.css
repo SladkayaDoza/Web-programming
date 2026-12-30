@@ -601,3 +601,26 @@
     max-inline-size: 65ch;
   }
 }
+
+/* Темна тема */
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #13181b;
+      --color-surface: #1d2428;
+      --color-surface-alt: #2a3339;
+      --color-text: #e7ebed;
+      --color-muted: #aab5bd;
+      --color-accent: #62cf8d;
+      --color-accent-hover: #8be0ab;
+      --color-on-accent: #0c1f14;
+      --color-border: #81909b;
+      --color-focus: #8ab4ff;
+      --color-error: #ff8f85;
+      --color-badge-balls: #5c3a17;
+      --color-badge-fitness: #1f4468;
+      --color-badge-running: #473569;
+      --shadow-card: 0 2px 6px rgb(0 0 0 / 0.5);
+    }
+  }
+}
