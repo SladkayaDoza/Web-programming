@@ -27,12 +27,13 @@ export function fillFilterForm(form, state) {
 }
 export function buildFilterUrl(state, baseUrl) {
     const url = new URL(baseUrl);
-    url.search = '';
     for (const key of ['query', 'category', 'sort']) {
+        url.searchParams.delete(key);
         if (state[key] !== DEFAULT_STATE[key]) {
             url.searchParams.set(key, state[key]);
         }
     }
+    url.searchParams.delete('inStock');
     if (state.inStock) {
         url.searchParams.set('inStock', 'on');
     }

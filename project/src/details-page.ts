@@ -17,4 +17,4 @@ const view: DetailsView = {
 };
 
 const { search } = window.location;
-void showDetailsPage(createService(), view, new URLSearchParams(search).get('id'));
+void showDetailsPage(createService(search), view, new URLSearchParams(search).get('id'));

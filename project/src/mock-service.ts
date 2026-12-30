@@ -1,6 +1,7 @@
 import { filterByCategory, filterByQuery, findById } from './collection.js';
 import { delay } from './delay.js';
 import { NotFoundError, ServiceError } from './errors.js';
+import { parseOptionalNumber } from './form-values.js';
 import { isProduct, isReview, parseList, parseOne } from './parse.js';
 import type { ProductService } from './product-service.js';
 import type { Product } from './types/product.js';
@@ -58,5 +59,27 @@ export function createMockService(
       const found = reviews.filter((review) => review.itemId === itemId);
       return parseList(await respond(found, options, signal), isReview);
     },
+  };
+}
+
+function parseDelay(text: string): Pick<MockOptions, 'minDelayMs' | 'maxDelayMs'> | null {
+  const match = /^(\d+)(?:-(\d+))?$/.exec(text);
+  if (match === null) {
+    return null;
+  }
+  const minDelayMs = Number(match[1]);
+  const maxDelayMs = Number(match[2] ?? match[1]);
+  return minDelayMs > maxDelayMs ? null : { minDelayMs, maxDelayMs };
+}
+
+export function readMockOptions(search: string): MockOptions {
+  const params = new URLSearchParams(search);
+  const failureRate = parseOptionalNumber(params.get('failureRate') ?? '');
+  return {
+    ...DEFAULT_MOCK_OPTIONS,
+    ...parseDelay(params.get('delay') ?? ''),
+    failureRate: failureRate !== null && failureRate >= 0 && failureRate <= 1
+      ? failureRate
+      : DEFAULT_MOCK_OPTIONS.failureRate,
   };
 }

@@ -12,7 +12,7 @@ import type { FilterState } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
-const service = createService();
+const service = createService(window.location.search);
 const nextSignal = createLatestRequest();
 const queryField = requireElement('#filter-query', HTMLInputElement);
 const view: CatalogView = {

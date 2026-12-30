@@ -8,7 +8,7 @@ import { isFormField } from './form-fields.js';
 import { createLatestRequest } from './latest-request.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 const SEARCH_DELAY_MS = 250;
-const service = createService();
+const service = createService(window.location.search);
 const nextSignal = createLatestRequest();
 const queryField = requireElement('#filter-query', HTMLInputElement);
 const view = {

@@ -43,12 +43,13 @@ export function fillFilterForm(form: HTMLFormElement, state: FilterState): void 
 
 export function buildFilterUrl(state: FilterState, baseUrl: string): string {
   const url = new URL(baseUrl);
-  url.search = '';
   for (const key of ['query', 'category', 'sort'] as const) {
+    url.searchParams.delete(key);
     if (state[key] !== DEFAULT_STATE[key]) {
       url.searchParams.set(key, state[key]);
     }
   }
+  url.searchParams.delete('inStock');
   if (state.inStock) {
     url.searchParams.set('inStock', 'on');
   }
