@@ -1,11 +1,11 @@
+import { requireElement } from './dom.js';
 import { categoryLabel, formatPrice, formatRoundedPrice } from './format.js';
+import { CATEGORIES } from './types/product.js';
 function formatOrDash(value, format) {
     return value === null ? '-' : format(value);
 }
 function formatCategories(counts) {
-    return Object.entries(counts)
-        .map(([category, count]) => `${categoryLabel(category)}: ${count}`)
-        .join(', ');
+    return CATEGORIES.map((category) => `${categoryLabel(category)}: ${counts[category]}`).join(', ');
 }
 export function renderStats(container, stats, counts) {
     const values = {
@@ -16,8 +16,8 @@ export function renderStats(container, stats, counts) {
         inStock: String(stats.inStock),
         categories: formatCategories(counts),
     };
-    for (const element of container.querySelectorAll('[data-stat]')) {
-        element.textContent = values[element.dataset.stat];
+    for (const [name, value] of Object.entries(values)) {
+        requireElement(`[data-stat="${name}"]`, HTMLElement, container).textContent = value;
     }
 }
 //# sourceMappingURL=stats.js.map
