@@ -79,7 +79,9 @@ function fillReviews(content: ParentNode, reviews: readonly Review[] | null): vo
 }
 
 function fillRelated(content: ParentNode, related: readonly Product[], template: HTMLTemplateElement): void {
-  const cards = related.slice(0, RELATED_LIMIT).map((item) => createCard(item, template));
+  const cards = related
+    .slice(0, RELATED_LIMIT)
+    .map((item, index) => createCard(item, template, '', index));
   requireElement('#related', HTMLElement, content).hidden = cards.length === 0;
   requireElement('#related .catalog', HTMLUListElement, content).append(...cards);
 }

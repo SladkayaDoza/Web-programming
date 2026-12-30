@@ -2,6 +2,7 @@ import { requireElement } from './dom.js';
 import { buildDetailsUrl, categoryLabel, formatDate, formatPrice } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { showCardImage } from './image.js';
+import { getStaggerIndex } from './motion.js';
 import type { Product } from './types/product.js';
 
 const FIRST_CARDS = 3;
@@ -18,6 +19,7 @@ export function createCard(
   const detailsUrl = buildDetailsUrl(item.id, template.baseURI);
   const descriptionId = `description-${item.id}`;
 
+  listItem.style.setProperty('--index', String(getStaggerIndex(index)));
   card.id = item.id;
   card.dataset.id = item.id;
 

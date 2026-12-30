@@ -60,7 +60,9 @@ function fillReviews(content, reviews) {
     requireElement('.reviews__list', HTMLUListElement, content).append(...(reviews ?? []).map(createReviewItem));
 }
 function fillRelated(content, related, template) {
-    const cards = related.slice(0, RELATED_LIMIT).map((item) => createCard(item, template));
+    const cards = related
+        .slice(0, RELATED_LIMIT)
+        .map((item, index) => createCard(item, template, '', index));
     requireElement('#related', HTMLElement, content).hidden = cards.length === 0;
     requireElement('#related .catalog', HTMLUListElement, content).append(...cards);
 }

@@ -2,6 +2,7 @@ import { requireElement } from './dom.js';
 import { buildDetailsUrl, categoryLabel, formatDate, formatPrice } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { showCardImage } from './image.js';
+import { getStaggerIndex } from './motion.js';
 const FIRST_CARDS = 3;
 export function createCard(item, template, query = '', index = FIRST_CARDS) {
     const fragment = document.importNode(template.content, true);
@@ -9,6 +10,7 @@ export function createCard(item, template, query = '', index = FIRST_CARDS) {
     const card = requireElement('.card', HTMLElement, listItem);
     const detailsUrl = buildDetailsUrl(item.id, template.baseURI);
     const descriptionId = `description-${item.id}`;
+    listItem.style.setProperty('--index', String(getStaggerIndex(index)));
     card.id = item.id;
     card.dataset.id = item.id;
     const link = requireElement('.card__link', HTMLAnchorElement, card);
